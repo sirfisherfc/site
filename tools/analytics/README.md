@@ -1,5 +1,69 @@
 # Presença no Google e medição
 
+## Configurador de eventos (25/11/2026)
+
+`/eventos/` usa a propriedade GA4 `353205396` (`G-F40Z5Y9QT6`), com as
+preferências de publicidade já existentes em `google-ads.js` e a captura
+de origem de `atribuicao.js`. A tag inicia após a primeira pintura, com teto
+de 1 segundo para abas em segundo plano, sem esperar o visitante interagir.
+Há um único `config` GA4 e um único carregamento do SDK por página.
+
+| Evento | Quando acontece |
+| --- | --- |
+| `page_view` | Visita à página, pelo SDK GA4 |
+| `event_form_view` | Configurador pronto |
+| `event_form_start` | Primeiro preenchimento ou tentativa de avançar, uma vez por carregamento |
+| `event_step_view` | Etapa exibida, incluindo retornos; `step_number` de 1 a 4 |
+| `event_validation_blocked` | Avanço impedido; motivo fixo em `reason`, sem valor do campo |
+| `event_quote_attempt` | Pedido de cálculo enviado |
+| `event_quote_success` | Opções calculadas e exibidas |
+| `event_quote_error` | Falha no cálculo/exibição |
+| `event_option_selected` | Escolha ou troca de opção; repetir a mesma seleção não conta de novo |
+| `event_submit_attempt` | Contato válido enviado à API |
+| `event_submit_success` | API confirmou o pedido salvo, antes de exibir a confirmação |
+| `event_submit_error` | Envio falhou; não conta como pedido concluído |
+
+Os eventos personalizados têm `send_to` explícito apenas para GA4. Não
+configuram conversões em plataformas de anúncios nem comprovam contratação.
+Não levam nome, telefone, data do encontro, preços, código do pedido,
+configuração ou texto de erro. URL/referrer GA4 vão sem query e fragmento;
+os seis UTMs de campanha são passados nos campos nativos `campaign_*`.
+Sem UTM, a atribuição depende do referrer e da sessão disponíveis no GA4;
+não se inventa a origem de links sem identificação. Parâmetros arbitrários
+da URL não entram na configuração estatística da página.
+
+Para dia a dia e origem, consultar Data API com `date`, `eventName` e
+`sessionSourceMedium`, métricas `eventCount` e `totalUsers`, filtrando
+`pagePath = /eventos/` (e o hostname público). Para pessoas que simularam,
+usar usuários de `event_quote_success`; para pedidos concluídos, usuários
+e eventos de `event_submit_success`. Recalcular é outra simulação: não
+somar usuários por dia, origem ou etapa para obter usuários únicos do período.
+O funil e as origens básicas não exigem novas dimensões personalizadas.
+`step_number` e `reason` são parâmetros para diagnóstico; detalhá-los em
+relatórios exige seu cadastro como dimensões personalizadas no GA4.
+
+Os pedidos do painel continuam sendo a fonte operacional de verdade.
+Bloqueadores, falhas de rede e fechamento da aba podem impedir eventos do
+navegador; não calcular abandono como prova de que houve um problema ou
+atribuí-lo automaticamente a preço. Dados novos começam com a publicação
+de 25/11/2026; não recuperam visitas e simulações antigas. O banco e a
+Edge Function não foram alterados, e a origem dos registros antigos não foi
+reconstruída.
+
+Validação sem pedidos reais nem coleta externa (SDKs/API simulados no teste
+do configurador; coleta interceptada no teste de segurança com SDKs reais):
+
+```powershell
+python -X utf8 tools/analytics/eventos_browser_test.py
+python -X utf8 tools/seguranca/testar_navegador.py eventos/
+deno test --allow-read tools/analytics/marketing_loader_test.mjs tools/analytics/attribution_test.mjs tools/analytics/reservation_cta_test.mjs
+python tools/cache/versionar_assets.py --verificar
+python tools/seguranca/csp.py --verificar
+```
+
+Referência dos campos nativos de atribuição:
+https://developers.google.com/analytics/devguides/collection/ga4/reference/config
+
 ## Conteúdo e campanhas Meta (02/11/2026)
 
 O site e o portal usam `utm_content` como identificador rastreável do

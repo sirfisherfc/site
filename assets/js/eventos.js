@@ -8,6 +8,22 @@
   var step = 1;
   var quote = null;
   var selectedOptionId = null;
+  var formStarted = false;
+
+  // Somente eventos e categorias fixas: nunca contato, data do encontro,
+  // código do pedido, URL de WhatsApp ou mensagem recebida da API.
+  function measure(name, parameters) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name,
+        Object.assign({ send_to: 'G-F40Z5Y9QT6', transport_type: 'beacon' }, parameters || {}));
+    } catch (e) { /* A medição não pode impedir a simulação ou o envio. */ }
+  }
+
+  function startForm() {
+    if (formStarted) return;
+    formStarted = true;
+    measure('event_form_start');
+  }
 
   var money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var STEPS = 4;
@@ -46,6 +62,7 @@
     alertIn('form-alert', '');
     document.getElementById('configurator').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (moverFoco) focar(steps[step - 1].querySelector('legend'));
+    measure('event_step_view', { step_number: step });
   }
 
   var MIN_GUESTS = 30;
@@ -86,6 +103,7 @@
     if (step === 1) {
       var closed = dateMessage(new FormData(form).get('date'));
       if (closed) {
+        measure('event_validation_blocked', { step_number: step, reason: 'closed_date' });
         var box = document.getElementById('form-alert');
         box.innerHTML = closed;
         box.classList.add('form-alert--info');
@@ -96,6 +114,9 @@
     if (step === 2) {
       var limit = guestLimitMessage(Number(new FormData(form).get('guests') || 0));
       if (limit) {
+        var guests = Number(new FormData(form).get('guests'));
+        measure('event_validation_blocked', { step_number: step,
+          reason: guests < MIN_GUESTS ? 'below_guest_limit' : 'above_guest_limit' });
         var node = document.getElementById('form-alert');
         node.innerHTML = limit;
         node.classList.add('form-alert--info');
@@ -106,12 +127,14 @@
     var fields = Array.from(steps[step - 1].querySelectorAll('input,select'));
     for (var i = 0; i < fields.length; i++) {
       if (!fields[i].checkValidity()) {
+        measure('event_validation_blocked', { step_number: step, reason: 'invalid_field' });
         fields[i].reportValidity();
         return false;
       }
     }
     var data = new FormData(form);
     if (step === 2 && Number(data.get('children') || 0) > Number(data.get('guests') || 0)) {
+      measure('event_validation_blocked', { step_number: step, reason: 'children_exceed_guests' });
       alertIn('form-alert', 'A quantidade de crianças não pode ser maior que o total de convidados.');
       return false;
     }
@@ -189,25 +212,33 @@
     document.getElementById('success-card').hidden = true;
     document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     focar(document.querySelector('#results .results-head h2'));
+    measure('event_quote_success');
   }
 
-  document.getElementById('next-button').addEventListener('click', function () { if (validateStep()) showStep(step + 1, true); });
+  form.addEventListener('input', startForm);
+  form.addEventListener('change', startForm);
+  document.getElementById('next-button').addEventListener('click', function () { startForm(); if (validateStep()) showStep(step + 1, true); });
   document.getElementById('back-button').addEventListener('click', function () { showStep(step - 1, true); });
 
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
+    startForm();
     if (!validateStep()) return;
     var button = document.getElementById('calculate-button');
+    if (button.disabled) return;
     button.disabled = true; button.textContent = 'Calculando…'; alertIn('form-alert', '');
+    measure('event_quote_attempt');
     try { renderQuote(await callApi({ action: 'quote', configuration: configuration() })); }
-    catch (error) { alertIn('form-alert', error.message + ' Seus dados não foram enviados.'); }
+    catch (error) { measure('event_quote_error'); alertIn('form-alert', error.message + ' Seus dados não foram enviados.'); }
     finally { button.disabled = false; button.textContent = 'Ver opções'; }
   });
 
   document.getElementById('option-grid').addEventListener('click', function (event) {
     var button = event.target.closest('[data-select]');
     if (!button) return;
+    if (selectedOptionId === button.dataset.select) return;
     selectedOptionId = button.dataset.select;
+    measure('event_option_selected');
     document.querySelectorAll('.option-card').forEach(function (card) { card.classList.toggle('is-selected', card.dataset.option === selectedOptionId); });
     document.querySelectorAll('[data-select]').forEach(function (item) { item.textContent = item.dataset.select === selectedOptionId ? 'Opção escolhida' : 'Escolher ' + item.dataset.tier; });
     contactForm.hidden = false;
@@ -222,12 +253,15 @@
     var data = new FormData(contactForm);
     var config = configuration();
     var button = contactForm.querySelector('.submit-button');
+    if (button.disabled) return;
     button.disabled = true; button.textContent = 'Enviando…'; alertIn('contact-alert', '');
+    measure('event_submit_attempt');
     try {
       var response = await callApi({
         action: 'submit', configuration: config, selectedOptionId: selectedOptionId,
         name: data.get('name'), phone: data.get('phone'), acceptedPrivacy: data.get('acceptedPrivacy') === 'on', acceptedEstimate: data.get('acceptedEstimate') === 'on', website: data.get('website')
       });
+      measure('event_submit_success');
       contactForm.hidden = true;
       var success = document.getElementById('success-card');
       success.innerHTML = '<h3>Recebemos sua escolha.</h3><p>Código <strong>' + esc(response.publicCode) + '</strong>. Nossa equipe vai conferir data, cardápio e valores e enviar a proposta oficial. Até lá, os valores são uma estimativa e a data não está reservada.</p>' +
@@ -235,7 +269,7 @@
       success.hidden = false;
       success.scrollIntoView({ behavior: 'smooth', block: 'center' });
       focar(success.querySelector('h3'));
-    } catch (error) { alertIn('contact-alert', error.message); }
+    } catch (error) { measure('event_submit_error'); alertIn('contact-alert', error.message); }
     finally { button.disabled = false; button.textContent = 'Enviar para validação'; }
   });
 
@@ -243,5 +277,12 @@
   tomorrow.setDate(tomorrow.getDate() + 1);
   form.elements.date.min = tomorrow.toISOString().slice(0, 10);
   form.elements.startTime.value = '18:00';
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[data-evt]') : null;
+    if (!link) return;
+    var name = link.getAttribute('data-evt');
+    if (['click_reveillon', 'click_reservation', 'click_menu', 'click_whatsapp'].indexOf(name) !== -1) measure(name);
+  }, { passive: true });
+  measure('event_form_view');
   showStep(1);
 })();

@@ -29,7 +29,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 PAGINAS = ["", "en/", "conheca/", "cardapio/", "almoco-executivo/", "como-chegar/", "fish-and-chips/",
            "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/", "reveillon/", "eventos/",
            "privacidade/"]
-SEM_MARKETING = {"eventos/", "privacidade/"}
+SEM_MARKETING = {"privacidade/"}
 SEM_PIXEL_META = {"cardapio/"}
 UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/155.0.0.0 Mobile Safari/537.36")
