@@ -779,6 +779,20 @@ Sebrae/CE para gestão e qualidade dos serviços, e que Diamante é a categoria
 mais alta. Fonte primária vinculada ao lado da explicação:
 [Agência Sebrae/CE](https://ce.agenciasebrae.com.br/cultura-empreendedora/empresas-cearenses-recebem-certificacao-do-sebrae-pela-excelencia-da-qualidade-dos-servicos-oferecidos/).
 Não confundir com o Selo de Referência em Atendimento das Salas do Empreendedor.
+Na revisão de 30/11/2026, o proprietário pediu para preservar as três fotos,
+inclusive a entrega com Joaquim Cartaxo, identificado por ele como
+superintendente do Sebrae/CE. A legenda e o texto alternativo foram atualizados.
+O bloco também ganhou a arte oficial Diamante 2027–2028, vinculada à
+[ficha nominal do Sir Fisher](https://selosebrae.com.br/empresas/sir-fisher/),
+e um link para a
+[cobertura da premiação de 2026 na Agência Sebrae](https://ce.agenciasebrae.com.br/cultura-empreendedora/selo-sebrae-de-qualidade-empresarial-homenageia-empresas-que-se-destacam-em-2026-e-celebra-30-anos-do-programa/).
+A arte veio de `https://selosebrae.com.br/img/selo-diamante.png`, conferida em
+30/11/2026 e reduzida proporcionalmente para WebP sem perdas, sem reconstruir
+o selo ou alterar seus dizeres. A vigência 2027–2028 é a da arte e da ficha
+consultadas; o certificado fotografado continua identificado como 2024 e o
+troféu como 2025/2026. A notícia cobre a premiação geral, sem alegar uma
+reportagem específica sobre o restaurante.
+
 As informações práticas ficam em um `details`, acessível sem JavaScript.
 A home do QR não foi alterada. Em 07/10, o proprietário confirmou que a
 foto de terraço enviada em Downloads mostra o espaço real e foi fotografada
