@@ -754,9 +754,14 @@ o número informado pelo proprietário em 06/10, não uma leitura da API Meta.
 O proprietário forneceu fotos de reconhecimento pelo Sebrae no OneDrive
 pessoal. Foram inspecionadas: certificado Diamante com o ano 2024, registro
 da entrega e troféu com 2025/2026. A página mostra as datas legíveis nas fotos;
-nomes de arquivos com 2023/2024 não definem o ciclo do selo. A contagem de
-quatro anos consecutivos, inicialmente informada pelo proprietário, deixou
-de ser necessária no texto. Não inventar quatro premiações anuais.
+nomes de arquivos com 2023/2024 não definem o ciclo do selo. Em 30/11/2026,
+o proprietário esclareceu a sequência: a primeira inscrição foi em 2024,
+quando o selo ainda era anual, e já resultou na categoria Diamante. Depois,
+com a certificação bienal, o restaurante recebeu Diamante nos ciclos
+2025–2026 e 2027–2028, este último concedido em 2026. O texto destaca os
+cinco anos consecutivos de cobertura, de 2024 a 2028, e explica os três
+períodos certificados. Não apresentar essa sequência como cinco premiações
+anuais nem como cinco anos já decorridos na data da entrega de 2026.
 
 As fotografias reais usam miniaturas WebP sem retoque e links para
 ampliar os originais. Nenhum texto, rosto, certificado ou data foi reconstruído
