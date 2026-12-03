@@ -31,6 +31,31 @@ FORA = {"tools", "_materiais", "Fotos", "node_modules", ".git", ".github", ".git
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 MARCAS = re.compile(r"(?P<ind>[ \t]*)<!-- faq:inicio estilo=(?P<estilo>aberto|detalhes) -->(?P<corpo>.*?)<!-- faq:fim -->", re.S)
 ESTILOS = ("aberto", "detalhes")
+CONTATOS = re.compile(
+    r"(?<![\w@.])(?:contato@sirfisher\.com\.br|"
+    r"(?:reservas\.)?sirfisher\.com\.br(?:/[\w/?=&%-]*)?|"
+    r"(?:\+55\s+85\s+|\(85\)\s*)98854-4274)"
+)
+
+
+def texto_com_links(texto: str) -> str:
+    """Liga endereços e contatos oficiais sem alterar o texto do FAQPage."""
+    partes = []
+    inicio = 0
+    for match in CONTATOS.finditer(texto):
+        partes.append(html.escape(texto[inicio:match.start()], quote=False))
+        rotulo = match.group()
+        if rotulo.startswith("contato@"):
+            destino = "mailto:" + rotulo
+        elif "98854-4274" in rotulo:
+            destino = "https://wa.me/5585988544274"
+        else:
+            destino = "https://" + rotulo
+        partes.append('<a href="%s">%s</a>' % (
+            html.escape(destino, quote=True), html.escape(rotulo, quote=False)))
+        inicio = match.end()
+    partes.append(html.escape(texto[inicio:], quote=False))
+    return "".join(partes)
 
 
 def perguntas(pagina: str) -> list[tuple[str, str]] | None:
@@ -45,9 +70,9 @@ def perguntas(pagina: str) -> list[tuple[str, str]] | None:
 def renderizar(itens: list[tuple[str, str]], estilo: str, ind: str, nl: str) -> str:
     texto = lambda s: html.escape(s, quote=False)
     if estilo == "aberto":
-        blocos = [f"{ind}<h3>{texto(q)}</h3>{nl}{ind}<p>{texto(a)}</p>{nl}" for q, a in itens]
+        blocos = [f"{ind}<h3>{texto(q)}</h3>{nl}{ind}<p>{texto_com_links(a)}</p>{nl}" for q, a in itens]
         return nl + nl.join(blocos) + ind
-    blocos = [f"{ind}<details>{nl}{ind}  <summary>{texto(q)}</summary>{nl}{ind}  <p>{texto(a)}</p>{nl}{ind}</details>{nl}"
+    blocos = [f"{ind}<details>{nl}{ind}  <summary>{texto(q)}</summary>{nl}{ind}  <p>{texto_com_links(a)}</p>{nl}{ind}</details>{nl}"
               for q, a in itens]
     return nl + "".join(blocos) + ind
 
