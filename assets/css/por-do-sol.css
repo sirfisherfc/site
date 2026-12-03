@@ -109,7 +109,7 @@
   #tabela { grid-column: 1; grid-row: 1 / 3; }
   #por-que { grid-column: 2; grid-row: 1; }
   #quando-chegar { grid-column: 2; grid-row: 2; }
-  #onde-olhar, #daqui, #metodo { grid-column: 1 / -1; }
+  #onde-olhar, #daqui, #metodo, #duvidas { grid-column: 1 / -1; }
   #onde-olhar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; padding-top: 24px; }
   #onde-olhar > :not(figure) { grid-column: 1; }
   #onde-olhar > figure { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
