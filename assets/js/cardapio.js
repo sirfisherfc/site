@@ -98,7 +98,7 @@
     itens: 'itens',
     legendaTitulo: 'Legenda de alérgenos',
     legendaAtalho: 'Alérgenos',
-    legendaIntro: 'Identificação dos principais ingredientes presentes nos itens do cardápio:',
+    legendaIntro: 'Alérgenos indicados no cardápio.',
     legendaAviso: '<p><strong>ALERGIA? AVISE ANTES DO PEDIDO:</strong> pode ter contaminação cruzada.</p>',
     voltarTopo: 'Voltar ao começo do cardápio',
     rodapeCasa: '<p><strong>Informações da casa:</strong> Não aceitamos cheques. &bull; Taxa de serviço (10%) é opcional (Lei Federal nº 13.419/2017).</p>' +
@@ -111,7 +111,7 @@
     porcao: 'Porção',
     contemLista: 'Contém: ',
     confirmadoCozinha: 'Confirmado pela cozinha:',
-    alimentarPadrao: 'Em caso de alergias graves ou restrições alimentares, consulte sempre nossa equipe antes de fazer o pedido.',
+    alimentarPadrao: 'Se você tem alergia ou restrição alimentar, avise a equipe antes de pedir.',
     alimentarTitulo: 'Informação alimentar',
     precoConsulta: 'Preço sob consulta',
     jaVemCom: 'Já vem com',
@@ -121,9 +121,9 @@
     adicionais: 'Adicionais',
     adicionaisNota: 'Valor somado ao preço do prato, se você pedir.',
     nomeOriginal: '',
-    buscaCurta: 'Digite ao menos duas letras. Você também pode fechar a busca e rolar o cardápio inteiro.',
+    buscaCurta: 'Digite pelo menos duas letras.',
     buscaRestricao: '<p><b>Sobre alergias e restrições, fale com a equipe.</b></p><p>Nossos pratos são preparados na mesma cozinha e todos os fritos usam o mesmo óleo. Para sua segurança em casos de alergias ou intolerâncias alimentares, avise a equipe antes de fazer o pedido: a pedido, fritamos em panela separada.</p>',
-    buscaVazia: '<p><b>Não encontramos esse termo no cardápio.</b></p><p>Tente o nome de um ingrediente, como <i>camarão</i> ou <i>peixe</i>. Você também pode fechar a busca e ver os itens por categoria.</p>',
+    buscaVazia: '<p><b>Nenhum item encontrado.</b></p><p>Tente o nome do prato ou de um ingrediente.</p>',
     encontrado: 'item encontrado',
     encontrados: 'itens encontrados',
     hojeNaoTemos: 'hoje não temos',
@@ -165,7 +165,7 @@
       var tc = EN.categorias[c.id];
       if (tc) {
         c.nome = tc.nome || c.nome;
-        if (tc.resumo) c.resumo = tc.resumo;
+        if (tc.resumo !== undefined) c.resumo = tc.resumo;
       }
       (c.subgrupos || []).forEach(function (sub) {
         if (EN.subgrupos[sub.id]) sub.nome = EN.subgrupos[sub.id];
@@ -184,9 +184,7 @@
       p.nome = tp.nome || p.nome;
       if (tp.descritor !== undefined) p.descritor = tp.descritor;
       if (tp.descricao !== undefined) p.descricao = tp.descricao;
-      // O texto longo do detalhe so existe em portugues: no ingles vale a
-      // descricao traduzida.
-      p.detalhe = tp.descricao || '';
+      p.detalhe = tp.detalhe || tp.descricao || '';
       if (tp.inclui && p.inclui && tp.inclui.length === p.inclui.length) p.inclui = tp.inclui.slice();
       if (tp.opcoes && p.opcoes && tp.opcoes.length === p.opcoes.length) {
         p.opcoes = p.opcoes.map(function (o, i) { return Object.assign({}, o, { texto: tp.opcoes[i] }); });
@@ -800,6 +798,7 @@
     var preco = produto.preco.tipo === 'faixa'
       ? ''
       : (produto.preco.centavos !== null ? dinheiro(produto.preco.centavos) : T('precoConsulta'));
+    var descricao = produto.detalhe || produto.descricao;
 
     corpo.innerHTML =
       fotoHTML(produto, true) +
@@ -814,8 +813,7 @@
       (!produto.disponivel
         ? '<p><span class="selo selo--esgotado">' + esc(T('semEstoqueItem')) + '</span></p>' : '') +
       '</div>' +
-      '<div class="detalhe__texto"><p>' +
-      esc(produto.detalhe || produto.descricao || '') + '</p></div>' +
+      (descricao ? '<div class="detalhe__texto"><p>' + esc(descricao) + '</p></div>' : '') +
       blocoPorcao(produto) +
       blocoLista(T('jaVemCom'), produto.inclui) +
       blocoLista(T('voceEscolhe'), produto.opcoes.map(function (o) { return o.texto; })) +
