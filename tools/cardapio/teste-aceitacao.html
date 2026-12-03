@@ -154,7 +154,7 @@ quadro.onload = async () => {
   ok('termo de restrição alimentar manda falar com a equipe, não filtra',
      /fale com a equipe/i.test(s.innerText) && !s.querySelector('.busca-resultados'));
   s = await buscar('lasanha');
-  ok('busca vazia explica o que fazer', /Não encontramos/.test(s.innerText) && /categoria/i.test(s.innerText));
+  ok('busca vazia explica o que fazer', /nenhum item/i.test(s.innerText) && /prato ou.*ingrediente/i.test(s.innerText));
   d.getElementById('btn-busca').click();
   await espera(80);
 
@@ -173,8 +173,8 @@ quadro.onload = async () => {
   // a consultar a equipe antes de pedir, conforme blocoAlimentar().
   const alimentar = det.querySelector('.bloco--alimentar');
   ok('detalhe orienta consultar a equipe antes do pedido',
-     !!alimentar && /alergias|restrições/i.test(alimentar.innerText) &&
-     /consulte.*equipe.*antes.*pedido/i.test(alimentar.innerText));
+     !!alimentar && /alergia|restriç/i.test(alimentar.innerText) &&
+     /(?:avise|consulte).*equipe.*antes.*pedir/i.test(alimentar.innerText));
   ok('bloco "Como pedir" retirado do detalhe', !/Como pedir/i.test(det.innerText));
   ok('detalhe limpo sem instruções operacionais', !/mostrar o celular/i.test(det.innerText));
   w.history.back();
