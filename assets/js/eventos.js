@@ -78,7 +78,7 @@
         '<br><a href="https://reservas.sirfisher.com.br/">Reservar mesa</a><a href="../cardapio/">Ver o cardápio</a>';
     }
     if (guests && guests < MIN_GUESTS) {
-      return '<strong>Para ' + guests + ' pessoas, você não precisa de pacote.</strong> A gente junta as mesas para o grupo e cada um escolhe do cardápio, sem pagamento antecipado e sem risco de sobrar comida. ' +
+      return '<strong>Para ' + guests + ' pessoas, juntamos as mesas para o grupo.</strong> Cada um escolhe do cardápio e não há pagamento antecipado. ' +
         '<br><a href="' + whatsapp('Olá! Quero reservar mesas para um grupo de ' + guests + ' pessoas.') + '" target="_blank" rel="noopener">Reservar mesas pelo WhatsApp</a><a href="../cardapio/">Ver o cardápio</a>';
     }
     if (guests > MAX_GUESTS) {
