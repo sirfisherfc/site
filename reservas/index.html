@@ -78,6 +78,7 @@
 
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css?v=5329d228ba" />
+  <link rel="stylesheet" href="../assets/css/editorial.css?v=f747a596d1" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sir Fisher" />
@@ -226,32 +227,41 @@
 </head>
 <body>
 
-  <div class="shell">
-    <button class="theme-toggle" type="button" aria-label="Mudar para o tema escuro" aria-pressed="false">
-      <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+  <div class="shell shell--editorial">
+    <header class="editorial-header">
+      <a class="editorial-brand" href="../">Sir Fisher</a>
+      <nav class="editorial-nav" aria-label="Nesta página">
+        <a href="#regras">Regras</a>
+        <a href="#duvidas">Perguntas frequentes</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Mudar para o tema escuro" aria-pressed="false">
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </header>
     <main>
 
-      <header class="board">
-        <p class="eyebrow">Av. Beira Mar 3421 &middot; Meireles</p>
-        <h1>Reservar mesa no Sir Fisher</h1>
-        <p class="board__sub">Você faz a reserva gratuitamente em menos de um minuto. O restaurante não exige consumo mínimo.</p>
-      </header>
+      <div class="editorial-intro editorial-intro--action editorial-intro--booking">
+        <header class="board">
+          <p class="eyebrow">Av. Beira Mar 3421 &middot; Meireles</p>
+          <h1>Reservar mesa no Sir Fisher</h1>
+          <p class="board__sub">Você faz a reserva gratuitamente em menos de um minuto. O restaurante não exige consumo mínimo.</p>
+        </header>
 
-      <section class="sec">
-        <a class="btn btn--solid" href="https://reservas.sirfisher.com.br/?sf_origin=pagina_reservas&amp;sf_cta=abertura" target="_blank" rel="noopener" data-evt="click_reservation" data-position="abertura">
-          Reservar agora
-        </a>
-        <figure class="wide">
-          <picture>
-            <source type="image/avif" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.avif?v=68bf45c943 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.avif?v=1cdec975e6 720w" sizes="(max-width:460px) 100vw, 416px" />
-            <source type="image/webp" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.webp?v=d565df6131 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.webp?v=230de8d4d0 720w" sizes="(max-width:460px) 100vw, 416px" />
-            <img src="../assets/img/mesa-grupo-recifes-sir-fisher-460.jpg?v=c39761a460" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.jpg?v=c39761a460 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.jpg?v=50a7735a9e 720w" sizes="(max-width:460px) 100vw, 416px" alt="Grupo de amigos à mesa sob os guarda-sóis do Sir Fisher, com o mar e os recifes ao fundo" width="460" height="307" loading="lazy" decoding="async" />
-          </picture>
-          <figcaption>Mesa de frente para o mar, no fim da tarde. Foto: Luisa Dörr.</figcaption>
-        </figure>
-      </section>
+        <section class="sec editorial-action">
+          <a class="btn btn--solid" href="https://reservas.sirfisher.com.br/?sf_origin=pagina_reservas&amp;sf_cta=abertura" target="_blank" rel="noopener" data-evt="click_reservation" data-position="abertura">
+            Reservar agora
+          </a>
+          <figure class="wide">
+            <picture>
+              <source type="image/avif" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.avif?v=68bf45c943 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.avif?v=1cdec975e6 720w" sizes="(min-width:1184px) 532px, (min-width:1000px) calc((100vw - 120px) / 2), (min-width:700px) calc(100vw - 64px), (max-width:460px) 100vw, 416px" />
+              <source type="image/webp" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.webp?v=d565df6131 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.webp?v=230de8d4d0 720w" sizes="(min-width:1184px) 532px, (min-width:1000px) calc((100vw - 120px) / 2), (min-width:700px) calc(100vw - 64px), (max-width:460px) 100vw, 416px" />
+              <img src="../assets/img/mesa-grupo-recifes-sir-fisher-460.jpg?v=c39761a460" srcset="../assets/img/mesa-grupo-recifes-sir-fisher-460.jpg?v=c39761a460 460w, ../assets/img/mesa-grupo-recifes-sir-fisher-720.jpg?v=50a7735a9e 720w" sizes="(min-width:1184px) 532px, (min-width:1000px) calc((100vw - 120px) / 2), (min-width:700px) calc(100vw - 64px), (max-width:460px) 100vw, 416px" alt="Grupo de amigos à mesa sob os guarda-sóis do Sir Fisher, com o mar e os recifes ao fundo" width="460" height="307" fetchpriority="high" />
+            </picture>
+            <figcaption>Mesa de frente para o mar, no fim da tarde. Foto: Luisa Dörr.</figcaption>
+          </figure>
+        </section>
+      </div>
 
       <section class="sec">
         <h2>Quando vale reservar</h2>
@@ -259,7 +269,7 @@
         <p>Pelo portal, você escolhe uma data e um horário disponível para grupos de até dez pessoas.</p>
       </section>
 
-      <section class="sec">
+      <section class="sec" id="regras">
         <h2>As cinco regras</h2>
         <ul>
           <li><strong>15 minutos de tolerância.</strong> Depois disso a mesa pode ser liberada. Atrasou? Avise no WhatsApp que a gente segura o que der.</li>
