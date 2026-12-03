@@ -82,6 +82,7 @@
 
   <link rel="preload" href="../../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../assets/css/style.css?v=5329d228ba" />
+  <link rel="stylesheet" href="../../assets/css/editorial.css?v=d9131c8145" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sir Fisher" />
@@ -265,43 +266,52 @@
 </head>
 <body>
 
-  <div class="shell">
-    <!-- A bandeira mostra o destino do clique, nao o idioma atual: quem esta
-         nesta pagina ja sabe que ela esta em ingles. -->
-    <a class="lang-toggle" href="../../fish-and-chips/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: ler esta página em português">
-      <svg class="flag" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="bandeira-br"><circle cx="12" cy="12" r="12"/></clipPath>
-          <clipPath id="bandeira-br-globo"><circle cx="12" cy="12" r="4.1"/></clipPath>
-        </defs>
-        <g clip-path="url(#bandeira-br)">
-          <rect width="24" height="24" fill="#009b3a"/>
-          <path d="M12 2.4 21.6 12 12 21.6 2.4 12Z" fill="#fedf00"/>
-          <circle cx="12" cy="12" r="4.1" fill="#002776"/>
-          <path d="M7.9 10.4a8.4 8.4 0 0 1 8.2 2.3" fill="none" stroke="#fff" stroke-width="1.15" clip-path="url(#bandeira-br-globo)"/>
-        </g>
-      </svg>
-      PT
-    </a>
-    <button class="theme-toggle" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
-      <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+  <div class="shell shell--editorial">
+    <header class="editorial-header">
+      <a class="editorial-brand" href="../../en/">Sir Fisher</a>
+      <nav class="editorial-nav" aria-label="On this page">
+        <a href="#visit">Plan your visit</a>
+        <a href="#choose">Menu</a>
+      </nav>
+      <!-- A bandeira mostra o destino do clique, nao o idioma atual: quem esta
+           nesta pagina ja sabe que ela esta em ingles. -->
+      <a class="lang-toggle" href="../../fish-and-chips/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: ler esta página em português">
+        <svg class="flag" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="bandeira-br"><circle cx="12" cy="12" r="12"/></clipPath>
+            <clipPath id="bandeira-br-globo"><circle cx="12" cy="12" r="4.1"/></clipPath>
+          </defs>
+          <g clip-path="url(#bandeira-br)">
+            <rect width="24" height="24" fill="#009b3a"/>
+            <path d="M12 2.4 21.6 12 12 21.6 2.4 12Z" fill="#fedf00"/>
+            <circle cx="12" cy="12" r="4.1" fill="#002776"/>
+            <path d="M7.9 10.4a8.4 8.4 0 0 1 8.2 2.3" fill="none" stroke="#fff" stroke-width="1.15" clip-path="url(#bandeira-br-globo)"/>
+          </g>
+        </svg>
+        PT
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </header>
     <main>
 
-      <div class="hero">
-        <picture>
-          <source type="image/avif" srcset="../../assets/img/prato-800.avif?v=595c3ee448 800w, ../../assets/img/prato-1200.avif?v=555b1999d6 1200w" sizes="(max-width:460px) 100vw, 460px" />
-          <source type="image/webp" srcset="../../assets/img/prato-800.webp?v=9ecb41bc8b 800w, ../../assets/img/prato-1200.webp?v=6d8fc1ab53 1200w" sizes="(max-width:460px) 100vw, 460px" />
-          <img class="hero__img" src="../../assets/img/prato-800.jpg?v=d8119a9901" alt="Fish and chips served at Sir Fisher: battered fish with chips, on the seafront in Fortaleza" width="800" height="640" fetchpriority="high" />
-        </picture>
-      </div>
+      <div class="editorial-intro">
+        <div class="hero">
+          <picture>
+            <source type="image/avif" srcset="../../assets/img/prato-800.avif?v=595c3ee448 800w, ../../assets/img/prato-1200.avif?v=555b1999d6 1200w" sizes="(min-width:1184px) 532px, (min-width:1000px) calc((100vw - 120px) / 2), (min-width:700px) calc(100vw - 64px), (max-width:460px) 100vw, 460px" />
+            <source type="image/webp" srcset="../../assets/img/prato-800.webp?v=9ecb41bc8b 800w, ../../assets/img/prato-1200.webp?v=6d8fc1ab53 1200w" sizes="(min-width:1184px) 532px, (min-width:1000px) calc((100vw - 120px) / 2), (min-width:700px) calc(100vw - 64px), (max-width:460px) 100vw, 460px" />
+            <img class="hero__img" src="../../assets/img/prato-800.jpg?v=d8119a9901" alt="Fish and chips served at Sir Fisher: battered fish with chips, on the seafront in Fortaleza" width="800" height="640" fetchpriority="high" />
+          </picture>
+        </div>
 
-      <header class="board">
-        <p class="eyebrow">Beira-Mar seafront · Fortaleza, Brazil</p>
-        <h1>Fish and chips in <em>Fortaleza</em>, on the Beira-Mar.</h1>
-        <p class="board__sub">A British plate made with Brazilian white fish on Fortaleza's main seafront avenue. Find our location and opening hours below. Check the English menu for current fish and chips prices.</p>
-      </header>
+        <header class="board">
+          <p class="eyebrow">Beira-Mar seafront · Fortaleza, Brazil</p>
+          <h1>Fish and chips in <em>Fortaleza</em>, on the Beira-Mar.</h1>
+          <p class="board__sub">A British plate made with Brazilian white fish on Fortaleza's main seafront avenue. Find our location and opening hours below. Check the English menu for current fish and chips prices.</p>
+        </header>
+      </div>
 
       <section class="sec" id="visit">
         <h2>The practical bit</h2>
@@ -337,14 +347,16 @@
         <p style="margin-top:12px">Part of the room is kept for walk-ins. Booking helps at sunset and at weekends. The booking page opens in English and accepts phone numbers from any country.</p>
       </section>
 
-      <section class="sec" id="choose">
-        <h2>Choose your fish and chips</h2>
-        <ul>
-          <li><a href="../../cardapio/?lang=en#p-sir-fisher-fish-n-chips" data-evt="click_menu" data-position="pratos">Sir Fisher fish and chips</a>: fish in a panko crust, served with chips.</li>
-          <li><a href="../../cardapio/?lang=en#p-london-fish-n-chips" data-evt="click_menu" data-position="pratos">London fish and chips</a>: fish in beer batter, served with chips.</li>
-        </ul>
-        <p>Open each dish for its current price, serving size and ingredient notes. The menu shows the Portuguese name too, so you can use it when ordering.</p>
-        <p>If you have a food allergy or a dietary restriction, check the menu notes and speak to the team before ordering.</p>
+      <section class="sec editorial-split" id="choose">
+        <div class="editorial-copy">
+          <h2>Choose your fish and chips</h2>
+          <ul>
+            <li><a href="../../cardapio/?lang=en#p-sir-fisher-fish-n-chips" data-evt="click_menu" data-position="pratos">Sir Fisher fish and chips</a>: fish in a panko crust, served with chips.</li>
+            <li><a href="../../cardapio/?lang=en#p-london-fish-n-chips" data-evt="click_menu" data-position="pratos">London fish and chips</a>: fish in beer batter, served with chips.</li>
+          </ul>
+          <p>Open each dish for its current price, serving size and ingredient notes. The menu shows the Portuguese name too, so you can use it when ordering.</p>
+          <p>If you have a food allergy or a dietary restriction, check the menu notes and speak to the team before ordering.</p>
+        </div>
         <figure class="wide">
           <picture>
             <source type="image/avif" srcset="../../assets/img/fish-and-chips-na-mesa-sir-fisher-460.avif?v=3232088535 460w, ../../assets/img/fish-and-chips-na-mesa-sir-fisher-720.avif?v=c2f0a1ce99 720w" sizes="(max-width:460px) 100vw, 416px" />
@@ -355,11 +367,12 @@
         </figure>
       </section>
 
-      <section class="sec" id="the-fish">
-        <h2>Why we use pescada amarela</h2>
-        <p>In Britain, fish and chips usually means cod or haddock. Both are cold-water North Atlantic fish. The cod sold in Brazil commonly arrives <strong>salted and dried</strong>, with a different texture from fresh fish in batter.</p>
-        <p>We use <strong>pescada amarela</strong>, or acoupa weakfish, caught off the coast of Ceará. It is white, firm and mild, with large flakes that hold together in the fryer.</p>
-
+      <section class="sec editorial-split" id="the-fish">
+        <div class="editorial-copy">
+          <h2>Why we use pescada amarela</h2>
+          <p>In Britain, fish and chips usually means cod or haddock. Both are cold-water North Atlantic fish. The cod sold in Brazil commonly arrives <strong>salted and dried</strong>, with a different texture from fresh fish in batter.</p>
+          <p>We use <strong>pescada amarela</strong>, or acoupa weakfish, caught off the coast of Ceará. It is white, firm and mild, with large flakes that hold together in the fryer.</p>
+        </div>
         <div class="grid">
           <figure>
             <picture>
@@ -387,11 +400,12 @@
         <p>The dish became popular among workers and was sold hot in newspaper. The British government kept it outside food rationing during the Second World War. The printed paper under our plate refers to that history.</p>
       </section>
 
-      <section class="sec" id="sunset">
-        <h2>Come for the late afternoon</h2>
-        <p>Fortaleza sits three degrees below the equator, so the sun sets between <strong>5:25 pm and 5:56 pm</strong> throughout the year. The light starts turning about forty minutes earlier.</p>
-        <p>The tables face the water. Check the sunset time to plan your visit. The team assigns tables on arrival according to availability, and the weather affects visibility.</p>
-
+      <section class="sec editorial-split" id="sunset">
+        <div class="editorial-copy">
+          <h2>Come for the late afternoon</h2>
+          <p>Fortaleza sits three degrees below the equator, so the sun sets between <strong>5:25 pm and 5:56 pm</strong> throughout the year. The light starts turning about forty minutes earlier.</p>
+          <p>The tables face the water. Check the sunset time to plan your visit. The team assigns tables on arrival according to availability, and the weather affects visibility.</p>
+        </div>
         <figure class="wide">
           <picture>
             <source type="image/avif" srcset="../../assets/img/fim-de-tarde-varanda-sir-fisher-460.avif?v=feef4d4bd5 460w, ../../assets/img/fim-de-tarde-varanda-sir-fisher-720.avif?v=269567096a 720w" sizes="(max-width:460px) 100vw, 416px" />
