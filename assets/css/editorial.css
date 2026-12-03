@@ -56,6 +56,9 @@
     line-height: 1.08;
   }
   .editorial-intro .board__sub { max-width: 54ch; margin: 16px 0 0; font-size: 1.08rem; line-height: 1.6; }
+  .editorial-intro--guide nav a { text-underline-offset: 3px; }
+  .shell--reading > main { max-width: 820px; }
+  .shell--reading .sec :is(p, ul) { max-width: 72ch; }
 
   .shell--editorial .sec { padding: 0; margin-top: 42px; }
   .shell--editorial .sec h2 { font-size: clamp(1.65rem, 2.4vw, 2rem); }
@@ -85,6 +88,17 @@
   .editorial-intro .hero__img { height: auto; aspect-ratio: 4 / 3; }
   .editorial-intro .board { grid-column: 1; grid-row: 1; }
   .editorial-intro .eyebrow { margin-top: 0; }
+  .editorial-intro__lead { grid-column: 1; grid-row: 1; }
+  .editorial-intro--guide h1 span { white-space: nowrap; }
+  .editorial-intro--reading { display: block; }
+  .editorial-intro--action { grid-template-rows: repeat(2, auto); }
+  .editorial-intro--action .board { align-self: end; }
+  .editorial-intro--action .hero,
+  .editorial-intro--booking .wide { grid-column: 2; grid-row: 1 / 3; }
+  .editorial-intro--action .editorial-action { grid-column: 1; grid-row: 2; margin: 0; align-self: start; }
+  .editorial-intro--booking .editorial-action { display: contents; }
+  .editorial-intro--booking .editorial-action > .btn { grid-column: 1; grid-row: 2; align-self: start; }
+  .editorial-intro--booking .wide { margin: 0; }
   .editorial-intro--offer { grid-template-rows: auto 1fr; align-items: start; }
   .editorial-intro--offer .hero { grid-row: 1 / 3; align-self: center; }
   .editorial-intro--offer .hero__img { aspect-ratio: 5 / 4; object-position: center 58%; }

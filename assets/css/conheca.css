@@ -80,12 +80,17 @@
   .discovery-intro h1 { font-size: 1.7rem; }
 }
 @media (min-width: 760px) {
-  .shell--discovery { margin: 24px auto; border-radius: 24px; overflow: hidden; }
-  .discovery-header { padding: 20px 36px; }
-  .discovery-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 12px 36px 36px; }
+  body:has(> .shell--discovery)::before { content: none; }
+  .shell--discovery { max-width: none; box-shadow: none; }
+  .shell--discovery > main { max-width: 1184px; margin-inline: auto; }
+  .discovery-header {
+    padding: 14px max(32px, calc((100% - 1120px) / 2));
+    border-bottom: 1px solid var(--hairline);
+  }
+  .discovery-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 36px 32px; }
   .discovery-visual { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; }
   .discovery-copy { grid-column: 1; grid-row: 1; }
-  .shell--discovery .sec { padding: 30px 36px; }
+  .shell--discovery .sec { padding: 30px 32px; }
   .shell--discovery h2 { font-size: 2rem; }
   .discovery-dishes, .discovery-moments { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; overflow-x: visible; gap: 18px; padding-bottom: 0; }
   .discovery-dishes picture, .discovery-moments picture { height: 360px; }
