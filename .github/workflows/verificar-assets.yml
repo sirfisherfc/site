@@ -21,6 +21,8 @@ jobs:
         run: python tools/seguranca/csp.py --verificar
       - name: FAQ visivel igual ao FAQPage de cada pagina
         run: python tools/faq/sincronizar_faq.py --verificar
+      - name: Links dos contatos e enderecos do FAQ
+        run: python -B -m unittest discover -s tools/faq -p test_sincronizar_faq.py
       - name: Perfil QR, escrita administrativa restrita e limites dos relatórios
         run: python -B -m unittest discover -s tools/analytics -p test_perfil_qr.py
       - name: Alergenos no cardapio do Google e suas opcoes
