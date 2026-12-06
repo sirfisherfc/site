@@ -1,0 +1,8 @@
+# O GitHub Pages publica o repositório inteiro. Até 06/12/2026 o .nojekyll
+# desligava o Jekyll e tudo ia ao ar, inclusive tools/ e os arquivos .git*.
+# Com o Jekyll ligado, os nomes iniciados por "." ou "_" já ficam de fora,
+# e esta lista tira as ferramentas locais. Nenhuma página do site tem front
+# matter, então o Jekyll só copia os arquivos. Auditoria de segurança de
+# 06/12/2026, regra F1.
+exclude:
+  - tools
