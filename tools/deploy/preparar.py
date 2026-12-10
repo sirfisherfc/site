@@ -9,6 +9,7 @@ import subprocess
 RAIZ = Path(__file__).resolve().parents[2]
 ARQUIVOS_PUBLICOS = {
     "404.html",
+    "_headers",
     "ed1696d31429991f6623a6aca21321e9.txt",  # Chave pública do IndexNow.
     "index.html",
     "llms.txt",

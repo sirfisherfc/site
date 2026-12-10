@@ -1,0 +1,74 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: Enviar todas as URLs do sitemap ao IndexNow
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-publico
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar conteúdo e preparar arquivos públicos
+        run: |
+          python tools/cardapio/prerenderizar.py --verificar
+          python tools/cache/versionar_assets.py --verificar
+          python tools/seguranca/csp.py --verificar
+          python tools/faq/sincronizar_faq.py --verificar
+          python tools/deploy/preparar.py "$RUNNER_TEMP/site-publico"
+      - name: Publicar revisão atual do site no Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          main_atual=$(git ls-remote origin refs/heads/main | cut -f 1)
+          test -n "$main_atual"
+          if [ "$main_atual" != "$GITHUB_SHA" ]; then
+            echo 'A revisão já foi substituída na main.'
+            exit 0
+          fi
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.173.0 pages deploy "$RUNNER_TEMP/site-publico" \
+            --project-name=sirfisher-site --branch=main --commit-hash="$GITHUB_SHA"
+          echo 'publicado=true' >> "$GITHUB_OUTPUT"
+      - name: Conferir publicação
+        if: steps.deploy.outputs.publicado == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 5 --max-time 20 \
+            "https://sirfisher-site.pages.dev/cardapio/?deploy=$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/cardapio-publicado.html"
+          cmp "$RUNNER_TEMP/site-publico/cardapio/index.html" "$RUNNER_TEMP/cardapio-publicado.html"
+      - name: Avisar buscadores
+        if: steps.deploy.outputs.publicado == 'true'
+        env:
+          ANTES: ${{ github.event.before }}
+          TODAS: ${{ inputs.todas || 'false' }}
+        run: |
+          python -B -m unittest discover -s tools/indexnow -p 'test_*.py'
+          python tools/indexnow/avisar.py --desde "$ANTES" --todas "$TODAS"
