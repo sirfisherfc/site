@@ -27,7 +27,9 @@
 (function () {
   'use strict';
 
-  var CAMINHO_ESTATICO = './dados/cardapio.json';
+  var PAGINA_INGLESA = document.documentElement.dataset.menuLanguage === 'en';
+  var RAIZ_SITE = PAGINA_INGLESA ? '../../' : '../';
+  var CAMINHO_ESTATICO = PAGINA_INGLESA ? '../../cardapio/dados/cardapio.json' : './dados/cardapio.json';
   var SUPABASE_URL = 'https://lucpxoynpvogkvzepagi.supabase.co';
   // Chave anonima para a publicacao ativa e os IDs dos itens esgotados.
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1Y3B4b3lucHZvZ2t2emVwYWdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MDYxNzQsImV4cCI6MjA5OTE4MjE3NH0.r0XGYX1KqAXQA4g9uoUAFLFTEaWUEXobWqyKVe0_SnE';
@@ -215,7 +217,15 @@
     var troca = $('#trocar-idioma');
     if (troca) {
       troca.textContent = T('trocarIdioma');
-      troca.setAttribute('href', '?lang=' + (LANG === 'en' ? 'pt' : 'en'));
+      if (PAGINA_INGLESA) {
+        var portugues = new URL('../../cardapio/', location.href);
+        portugues.search = location.search;
+        portugues.searchParams.set('lang', 'pt');
+        portugues.hash = location.hash;
+        troca.href = portugues.href;
+      } else {
+        troca.setAttribute('href', '?lang=' + (LANG === 'en' ? 'pt' : 'en'));
+      }
       troca.setAttribute('hreflang', LANG === 'en' ? 'pt-BR' : 'en');
       troca.setAttribute('lang', LANG === 'en' ? 'pt-BR' : 'en');
     }
@@ -271,6 +281,11 @@
     'AMÊNDOAS': '<image href="../assets/img/alergenos/amendoas.455034c890.png" x="-5.383178" y="-7.850467" width="89.719626" height="44.859813"/>',
     'CORANTES': '<image href="../assets/img/alergenos/corantes.2edec260a3.png" x="-5.383178" y="-7.850467" width="89.719626" height="44.859813"/>'
   };
+  if (PAGINA_INGLESA) {
+    Object.keys(GLIFOS).forEach(function (rotulo) {
+      GLIFOS[rotulo] = GLIFOS[rotulo].replace('../assets/', RAIZ_SITE + 'assets/');
+    });
+  }
 
   // Termos que descrevem restricao alimentar, nao ingrediente. Buscar por
   // "gluten" nao pode devolver uma lista que pareca uma classificacao segura:
@@ -402,7 +417,7 @@
         '<img src="' + esc(f.url) + '" alt="' + esc(f.alt || '') + '" ' +
         'loading="lazy" decoding="async"></div>';
     }
-    var base = '../assets/img/' + f.base + '-';
+    var base = RAIZ_SITE + 'assets/img/' + f.base + '-';
     var larguras = f.larguras;
     // A miniatura tem 112 px: toda foto antiga de 440 tem tambem uma versao de
     // 240 (assets/img/*-240.*), que o navegador escolhe pelo sizes abaixo.
@@ -714,7 +729,7 @@
 
     var en = LANG === 'en';
     partes.push('<div class="rodape__links">' +
-      '<a href="' + (en ? '../en/' : '../') + '">' + esc(T('linkRestaurante')) + '</a>' +
+      '<a href="' + RAIZ_SITE + (en ? 'en/' : '') + '">' + esc(T('linkRestaurante')) + '</a>' +
       '<a href="https://reservas.sirfisher.com.br/?sf_cta=cardapio_rodape' + (en ? '&amp;lang=en' : '') + '" data-evt="click_reservation" data-position="cardapio_rodape">' + esc(T('linkReservar')) + '</a>' +
       '<a href="' + (en ? 'https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Beira+Mar%2C+3421%2C+Meireles%2C+Fortaleza+-+CE' : '../como-chegar/') + '"' +
       (en ? ' target="_blank" rel="noopener" data-evt="click_maps" data-position="cardapio_rodape"' : '') + '>' + esc(T('linkChegar')) + '</a>' +
@@ -883,6 +898,11 @@
     painel.hidden = true;
     document.body.style.overflow = '';
     window.scrollTo(0, estado.rolagemGuardada);
+  }
+
+  function voltarAoCatalogo() {
+    if (history.state && history.state.sfDetalheDoCatalogo) history.back();
+    else fecharDetalhe(true);
   }
 
   function tratarHash() {
@@ -1131,6 +1151,13 @@
     document.addEventListener('click', function (e) {
       var alvo = e.target.closest ? e.target.closest('a') : null;
       if (!alvo) return;
+      if (alvo.classList.contains('item__link') && alvo.hash.indexOf('#p-') === 0 &&
+          e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        if (alvo.hash !== location.hash) history.pushState({ sfDetalheDoCatalogo: true }, '', alvo.href);
+        tratarHash();
+        return;
+      }
       var nome = alvo.getAttribute('data-evt');
       if (nome) {
         var rotulo = (alvo.getAttribute('aria-label') || alvo.textContent || '')
@@ -1154,15 +1181,12 @@
       }
     });
 
-    $('#detalhe-voltar').addEventListener('click', function () {
-      if (history.length > 1) history.back();
-      else fecharDetalhe(true);
-    });
+    $('#detalhe-voltar').addEventListener('click', voltarAoCatalogo);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('#detalhe').hidden) {
-        if (history.length > 1) history.back(); else fecharDetalhe(true);
+        voltarAoCatalogo();
         return;
       }
       fecharPaineis();

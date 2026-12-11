@@ -32,7 +32,7 @@ Preços, horários e regras mudam: as páginas abaixo têm a informação atual 
 
 - [Sir Fisher in English](https://www.sirfisher.com.br/en/): seafront restaurant in Fortaleza, Brazil
 - [Fish and chips in Fortaleza](https://www.sirfisher.com.br/en/fish-and-chips/)
-- [Menu in English](https://www.sirfisher.com.br/cardapio/?lang=en)
+- [Menu in English](https://www.sirfisher.com.br/en/menu/)
 
 ## Optional
 
