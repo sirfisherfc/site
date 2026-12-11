@@ -31,7 +31,6 @@
   var SUPABASE_URL = 'https://lucpxoynpvogkvzepagi.supabase.co';
   // Chave anonima para a publicacao ativa e os IDs dos itens esgotados.
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1Y3B4b3lucHZvZ2t2emVwYWdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MDYxNzQsImV4cCI6MjA5OTE4MjE3NH0.r0XGYX1KqAXQA4g9uoUAFLFTEaWUEXobWqyKVe0_SnE';
-  var DIAS_COPIA_VELHA = 7;
 
   // Origem autorizada a mandar uma previa para esta pagina. E o painel de
   // gestao, que embute o portal num iframe para o operador ver o rascunho
@@ -43,6 +42,8 @@
     pendente: null,        // publicacao mais nova, esperando o cliente aceitar
     esgotados: null,
     consultandoEstoque: false,
+    referenciaEstatica: null,
+    falhaAtualizacao: false,
     rolagemGuardada: 0,
     origemCopia: 'estatica',
     carregadoEm: null
@@ -180,13 +181,20 @@
       if (p.alimentar) p.alimentar.texto = traduzirFrase(p.alimentar.texto);
       var tp = EN.produtos[p.id];
       if (!tp) return;
-      if (tp.nome && tp.nome !== p.nome) p.nome_original = p.nome;
-      p.nome = tp.nome || p.nome;
-      if (tp.descritor !== undefined) p.descritor = tp.descritor;
-      if (tp.descricao !== undefined) p.descricao = tp.descricao;
-      p.detalhe = tp.detalhe || tp.descricao || '';
-      if (tp.inclui && p.inclui && tp.inclui.length === p.inclui.length) p.inclui = tp.inclui.slice();
-      if (tp.opcoes && p.opcoes && tp.opcoes.length === p.opcoes.length) {
+      var base = estado.referenciaEstatica && estado.referenciaEstatica.get(p.id);
+      function traducaoEmDia(campo) {
+        return base && JSON.stringify(base[campo] ?? null) === JSON.stringify(p[campo] ?? null);
+      }
+      var descricaoEmDia = traducaoEmDia('descricao');
+      if (tp.nome && tp.nome !== p.nome && traducaoEmDia('nome')) {
+        p.nome_original = p.nome;
+        p.nome = tp.nome;
+      }
+      if (tp.descritor !== undefined && traducaoEmDia('descritor')) p.descritor = tp.descritor;
+      if (descricaoEmDia && traducaoEmDia('detalhe')) p.detalhe = tp.detalhe || tp.descricao || '';
+      if (tp.descricao !== undefined && descricaoEmDia) p.descricao = tp.descricao;
+      if (tp.inclui && p.inclui && traducaoEmDia('inclui') && tp.inclui.length === p.inclui.length) p.inclui = tp.inclui.slice();
+      if (tp.opcoes && p.opcoes && traducaoEmDia('opcoes') && tp.opcoes.length === p.opcoes.length) {
         p.opcoes = p.opcoes.map(function (o, i) { return Object.assign({}, o, { texto: tp.opcoes[i] }); });
       }
       (p.variantes || []).forEach(function (v) {
@@ -674,6 +682,14 @@
   // ligarPrevia().
   function desenharAviso() {
     var alvo = $('#aviso-estado');
+    if (estado.falhaAtualizacao && estado.origemCopia === 'estatica') {
+      alvo.hidden = false;
+      var mensagem = LANG === 'en'
+        ? 'We could not load the latest menu. Please confirm prices and availability with the team.'
+        : 'Não foi possível carregar a versão atualizada. Confirme preços e disponibilidade com a equipe.';
+      alvo.innerHTML = '<div><span>' + esc(mensagem) + '</span></div>';
+      return;
+    }
     if (estado.origemCopia !== 'previa' || !estado.dados.aviso_estado) { alvo.hidden = true; return; }
     alvo.hidden = false;
     alvo.innerHTML = '<div>' +
@@ -808,7 +824,7 @@
       corpo + '</section>';
   }
 
-  function abrirDetalhe(id) {
+  function abrirDetalhe(id, atualizando) {
     var produto = produtosVisiveis().find(function (p) { return p.id === id; });
     if (!produto) { fecharDetalhe(true); return; }
 
@@ -817,6 +833,7 @@
     })[0] || { nome: '' };
 
     var painel = $('#detalhe');
+    var rolagemDetalhe = atualizando ? painel.scrollTop : 0;
     var corpo = $('#detalhe-corpo');
 
     var preco = produto.preco.tipo === 'faixa'
@@ -845,14 +862,16 @@
       blocoPrecos(T('adicionais'), produto.adicionais, T('adicionaisNota')) +
       blocoAlimentar(produto);
 
-    estado.rolagemGuardada = window.scrollY;
+    if (!atualizando) estado.rolagemGuardada = window.scrollY;
     painel.hidden = false;
     document.body.style.overflow = 'hidden';
-    painel.scrollTop = 0;
-    $('#detalhe-voltar').focus();
-    sinal('cardapio_detalhe_aberto', {
-      produto_id: produto.id, categoria: produto.categoria
-    });
+    painel.scrollTop = rolagemDetalhe;
+    if (!atualizando) {
+      $('#detalhe-voltar').focus();
+      sinal('cardapio_detalhe_aberto', {
+        produto_id: produto.id, categoria: produto.categoria
+      });
+    }
   }
 
   function fecharDetalhe(semHistorico) {
@@ -944,6 +963,18 @@
   // Atualizacao sem sobressalto
   // -------------------------------------------------------------------------
 
+  function aplicarVersaoPublicada(dados) {
+    var detalheAberto = !$('#detalhe').hidden;
+    estado.dados = dados;
+    estado.origemCopia = 'aovivo';
+    estado.falhaAtualizacao = false;
+    desenharCatalogo();
+    if (detalheAberto && location.hash.indexOf('#p-') === 0) {
+      abrirDetalhe(location.hash.slice(3), true);
+    }
+    if (!$('#painel-busca').hidden) buscar($('#busca').value, false);
+  }
+
   function ofereceAtualizacao(novo) {
     estado.pendente = novo;
     var barra = $('#atualizacao');
@@ -953,11 +984,9 @@
       '<button class="botao" id="aplicar-atualizacao" type="button">' + esc(T('verAtualizado')) + '</button>' +
       '</div>';
     $('#aplicar-atualizacao').addEventListener('click', function () {
-      estado.dados = estado.pendente;
+      aplicarVersaoPublicada(estado.pendente);
       estado.pendente = null;
-      estado.origemCopia = 'aovivo';
       barra.hidden = true;
-      desenharCatalogo();
       window.scrollTo(0, 0);
       sinal('cardapio_atualizado_aplicado', { versao: estado.dados.versao });
     });
@@ -965,32 +994,22 @@
 
   function conferirAoVivo() {
     lerAoVivo().then(localizar).then(function (novo) {
+      if (estado.origemCopia === 'previa') return;
       estado.carregadoEm = Date.now();
-      if (!estado.dados) {
-        estado.dados = novo;
-        estado.origemCopia = 'aovivo';
-        desenharCatalogo();
+      if (estado.origemCopia === 'estatica') {
+        aplicarVersaoPublicada(novo);
         return;
       }
       if (novo.versao && estado.dados.versao && novo.versao > estado.dados.versao) {
         // Nada se move sozinho embaixo de quem esta lendo: o cliente decide
         // quando trocar.
         ofereceAtualizacao(novo);
-      } else {
-        estado.origemCopia = 'aovivo';
-        desenharRodape();
       }
     }).catch(function () {
-      // Sem rede ou sem publicacao ativa: a copia estatica ja esta na tela e
-      // o rodape diz de quando ela e.
+      if (estado.origemCopia !== 'estatica' || !estado.dados) return;
+      estado.falhaAtualizacao = true;
+      desenharAviso();
     });
-  }
-
-  function copiaVelha() {
-    var quando = estado.dados && estado.dados.publicado_em;
-    if (!quando) return false;
-    var dias = (Date.now() - new Date(quando).getTime()) / 86400000;
-    return dias > DIAS_COPIA_VELHA;
   }
 
   // -------------------------------------------------------------------------
@@ -1156,7 +1175,7 @@
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState !== 'visible') return;
       conferirEstoque();
-      if (!estado.carregadoEm || Date.now() - estado.carregadoEm > 600000) {
+      if (estado.origemCopia === 'estatica' || !estado.carregadoEm || Date.now() - estado.carregadoEm > 600000) {
         conferirAoVivo();
       }
     });
@@ -1199,19 +1218,20 @@
     });
 
     lerEstatico().then(function (dados) {
+      if (estado.origemCopia === 'previa') return;
+      estado.referenciaEstatica = new Map(dados.produtos.map(function (p) { return [p.id, p]; }));
       estado.dados = localizar(dados);
       estado.origemCopia = 'estatica';
       estado.carregadoEm = Date.now();
       desenharCatalogo();
       if (location.hash) tratarHash();
-      if (copiaVelha()) conferirAoVivo();
-      else setTimeout(conferirAoVivo, 1200);
+      conferirAoVivo();
     }).catch(function () {
+      if (estado.origemCopia === 'previa') return;
       lerAoVivo().then(function (dados) {
-        estado.dados = localizar(dados);
-        estado.origemCopia = 'aovivo';
+        if (estado.origemCopia === 'previa') return;
+        aplicarVersaoPublicada(localizar(dados));
         estado.carregadoEm = Date.now();
-        desenharCatalogo();
         if (location.hash) tratarHash();
       }).catch(mostrarFalha);
     });
