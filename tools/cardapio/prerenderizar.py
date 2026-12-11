@@ -281,7 +281,7 @@ def traduzir_html(pagina: str, traducao: dict) -> str:
                     '<script>try { localStorage.setItem("sf-lang", "en"); } catch (e) {}</script>',
                     pagina, count=1, flags=re.S)
     pagina = re.sub(r'[ \t]*<!-- Dados estruturados do cardápio\..*?<!-- MENU-JSONLD:FIM -->\n', '', pagina, flags=re.S)
-    pagina = re.sub(r'(\bdata-i18n="(\w+)">)[^<]*', lambda m: m[1] + esc(ui[m[2]]), pagina)
+    pagina = re.sub(r'(\bdata-i18n(?:-en)?="(\w+)">)[^<]*', lambda m: m[1] + esc(ui[m[2]]), pagina)
     for atributo, chave in (("aria-label", "aria"), ("placeholder", "placeholder")):
         padrao = rf'({atributo}=")[^"]*("[^>]*\bdata-i18n-{chave}="(\w+)")'
         pagina = re.sub(padrao, lambda m: m[1] + esc(ui[m[3]]) + m[2], pagina)

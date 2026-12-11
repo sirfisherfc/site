@@ -408,6 +408,20 @@ main { padding-bottom: 40px; }
   font-weight: 700; letter-spacing: -0.2px;
 }
 .secao__resumo { margin: 0; font-size: 15.5px; color: var(--on-card-soft); }
+
+.indicacoes { max-width: var(--wrap); margin: 0 auto; }
+.indicacoes__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.indicacoes__lista li { padding: 8px 12px; border-radius: 10px; background: var(--card); color: var(--on-card); }
+.indicacoes__lista a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.indicacoes__lista span { display: block; padding-bottom: 4px; font-size: 15px; }
+
 /* Ajuda quem chega com um orcamento na cabeca. Sai inteiro dos
    precos cadastrados: nao diz que algo e barato nem vantajoso. */
 .secao__faixa {
