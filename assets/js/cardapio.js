@@ -29,9 +29,7 @@
 
   var CAMINHO_ESTATICO = './dados/cardapio.json';
   var SUPABASE_URL = 'https://lucpxoynpvogkvzepagi.supabase.co';
-  // Chave anonima, de leitura, a mesma ja publicada no painel. Ela so alcanca
-  // a view cardapio_publico, que por construcao devolve unicamente a
-  // publicacao ativa. Nenhuma chave privilegiada vem para o navegador.
+  // Chave anonima para a publicacao ativa e os IDs dos itens esgotados.
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1Y3B4b3lucHZvZ2t2emVwYWdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MDYxNzQsImV4cCI6MjA5OTE4MjE3NH0.r0XGYX1KqAXQA4g9uoUAFLFTEaWUEXobWqyKVe0_SnE';
   var DIAS_COPIA_VELHA = 7;
 
@@ -43,6 +41,8 @@
   var estado = {
     dados: null,
     pendente: null,        // publicacao mais nova, esperando o cliente aceitar
+    esgotados: null,
+    consultandoEstoque: false,
     rolagemGuardada: 0,
     origemCopia: 'estatica',
     carregadoEm: null
@@ -315,24 +315,22 @@
       });
   }
 
-  // Le a publicacao ativa. A view cardapio_publico so devolve o que foi
-  // publicado: rascunho, custo, margem e usuario interno nao passam por aqui.
-  // A chave e a anonima, de leitura; nenhuma chave privilegiada vai ao
-  // navegador.
-  function lerAoVivo() {
+  function lerDadosPublicos(caminho) {
     if (!SUPABASE_ANON) return Promise.reject(new Error('sem chave publica'));
-    var url = SUPABASE_URL + '/rest/v1/cardapio_publico?select=versao,publicado_em,conteudo';
     var controle = new AbortController();
     var prazo = setTimeout(function () { controle.abort(); }, 6000);
-    return fetch(url, {
+    return fetch(SUPABASE_URL + '/rest/v1/' + caminho, {
       headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON },
       signal: controle.signal,
       cache: 'no-store'
     }).then(function (r) {
-      clearTimeout(prazo);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    }).then(function (linhas) {
+    }).finally(function () { clearTimeout(prazo); });
+  }
+
+  function lerAoVivo() {
+    return lerDadosPublicos('cardapio_publico?select=versao,publicado_em,conteudo').then(function (linhas) {
       if (!linhas || !linhas.length) throw new Error('sem publicacao ativa');
       var linha = linhas[0];
       var conteudo = linha.conteudo;
@@ -340,6 +338,33 @@
       conteudo.publicado_em = linha.publicado_em;
       return conteudo;
     });
+  }
+
+  function produtosVisiveis() {
+    var produtos = estado.dados.produtos;
+    if (estado.origemCopia === 'previa') return produtos;
+    if (estado.esgotados === null) return produtos.filter(function (p) { return p.disponivel !== false; });
+    return produtos.filter(function (p) { return !estado.esgotados.has(p.id); })
+      .map(function (p) { return p.disponivel ? p : Object.assign({}, p, { disponivel: true }); });
+  }
+
+  function conferirEstoque() {
+    if (document.hidden || estado.origemCopia === 'previa' || estado.consultandoEstoque) return;
+    estado.consultandoEstoque = true;
+    lerDadosPublicos('cardapio_esgotados?select=produto_id').then(function (linhas) {
+      if (estado.origemCopia === 'previa') return;
+      var anterior = estado.esgotados;
+      var ids = linhas.map(function (linha) { return linha.produto_id; });
+      var esgotados = new Set(ids);
+      if (anterior && anterior.size === esgotados.size && ids.every(function (id) { return anterior.has(id); })) return;
+      estado.esgotados = esgotados;
+      if (!estado.dados) return;
+      desenharCatalogo();
+      if (location.hash.indexOf('#p-') === 0 && esgotados.has(location.hash.slice(3))) fecharDetalhe(true);
+      if (!$('#painel-busca').hidden) buscar($('#busca').value, false);
+    }).catch(function () {
+      // Mantem o ultimo estoque conhecido se a rede da mesa cair.
+    }).finally(function () { estado.consultandoEstoque = false; });
   }
 
   // -------------------------------------------------------------------------
@@ -579,11 +604,10 @@
   var bloqueioRolagemClique = false;
   var timeoutClique = null;
 
-  function desenharAbasCategorias() {
-    var dados = estado.dados;
+  function desenharAbasCategorias(categorias) {
     var trilha = $('#abas-trilha');
     if (!trilha) return;
-    trilha.innerHTML = dados.categorias.map(function (cat, i) {
+    trilha.innerHTML = categorias.map(function (cat, i) {
       var ativa = i === 0;
       return '<a href="#c-' + esc(cat.id) + '" class="aba-cat' + (ativa ? ' aba-cat--ativa' : '') +
         '" data-cat="' + esc(cat.id) + '" role="tab" aria-selected="' + (ativa ? 'true' : 'false') + '">' +
@@ -624,10 +648,12 @@
   }
 
   function desenharCatalogo() {
-    var dados = estado.dados;
+    var produtos = produtosVisiveis();
+    var presentes = new Set(produtos.map(function (p) { return p.categoria; }));
+    var categorias = estado.dados.categorias.filter(function (cat) { return presentes.has(cat.id); });
     var main = $('#catalogo');
-    main.innerHTML = dados.categorias.map(function (cat) {
-      return secaoHTML(cat, dados.produtos);
+    main.innerHTML = categorias.map(function (cat) {
+      return secaoHTML(cat, produtos);
     }).join('') +
       legendaAlergenosHTML() +
       '<a class="voltar-topo" href="#topo" id="btn-voltar-topo">' +
@@ -635,8 +661,8 @@
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>' +
       esc(T('voltarTopo')) + '</a>';
 
-    desenharAbasCategorias();
-    desenharAtalhos();
+    desenharAbasCategorias(categorias);
+    desenharAtalhos(categorias, produtos);
     desenharAviso();
     desenharRodape();
     observarSecoes();
@@ -657,12 +683,10 @@
       '<span>' + esc(estado.dados.aviso_estado) + '</span></div>';
   }
 
-  function desenharAtalhos() {
-    var dados = estado.dados;
+  function desenharAtalhos(categorias, produtos) {
     var lista = $('#atalhos');
-    lista.innerHTML = dados.categorias.map(function (cat) {
-      var n = dados.produtos.filter(function (p) { return p.categoria === cat.id; }).length;
-      if (!n) return '';
+    lista.innerHTML = categorias.map(function (cat) {
+      var n = produtos.filter(function (p) { return p.categoria === cat.id; }).length;
       return '<li><a href="#c-' + esc(cat.id) + '">' + esc(cat.nome) +
         '<span class="conta">' + n + ' ' + (n === 1 ? T('item') : T('itens')) + '</span></a></li>';
     }).join('');
@@ -785,7 +809,7 @@
   }
 
   function abrirDetalhe(id) {
-    var produto = estado.dados.produtos.filter(function (p) { return p.id === id; })[0];
+    var produto = produtosVisiveis().find(function (p) { return p.id === id; });
     if (!produto) { fecharDetalhe(true); return; }
 
     var cat = estado.dados.categorias.filter(function (c) {
@@ -833,12 +857,12 @@
 
   function fecharDetalhe(semHistorico) {
     var painel = $('#detalhe');
-    if (painel.hidden) return;
-    painel.hidden = true;
-    document.body.style.overflow = '';
     if (semHistorico) {
       history.replaceState(null, '', location.pathname + location.search);
     }
+    if (painel.hidden) return;
+    painel.hidden = true;
+    document.body.style.overflow = '';
     window.scrollTo(0, estado.rolagemGuardada);
   }
 
@@ -872,7 +896,7 @@
     if (abrindo && painel.id === 'painel-busca') $('#busca').focus();
   }
 
-  function buscar(consulta) {
+  function buscar(consulta, registrar) {
     var alvo = $('#busca-saida');
     var termo = consulta.trim();
 
@@ -885,16 +909,16 @@
     // nada como seguro: manda falar com quem tem a ficha.
     if (ehTermoDeRestricao(termo)) {
       alvo.innerHTML = '<div class="busca-vazia">' + T('buscaRestricao') + '</div>';
-      sinal('cardapio_busca', { resultados: 0, tipo: 'restricao_alimentar' });
+      if (registrar !== false) sinal('cardapio_busca', { resultados: 0, tipo: 'restricao_alimentar' });
       return;
     }
 
     var palavras = semAcento(termo).split(/\s+/).filter(Boolean);
-    var achados = estado.dados.produtos.filter(function (p) {
+    var achados = produtosVisiveis().filter(function (p) {
       return palavras.every(function (w) { return p.busca.indexOf(w) !== -1; });
     });
 
-    sinal('cardapio_busca', { resultados: achados.length, tipo: 'produto' });
+    if (registrar !== false) sinal('cardapio_busca', { resultados: achados.length, tipo: 'produto' });
 
     if (!achados.length) {
       alvo.innerHTML = '<div class="busca-vazia">' + T('buscaVazia') + '</div>';
@@ -1131,6 +1155,7 @@
     // publicacao nova antes que o cliente leia um preco vencido.
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState !== 'visible') return;
+      conferirEstoque();
       if (!estado.carregadoEm || Date.now() - estado.carregadoEm > 600000) {
         conferirAoVivo();
       }
@@ -1166,6 +1191,8 @@
     aplicarIdiomaEstatico();
     ligarControles();
     ligarPrevia();
+    conferirEstoque();
+    setInterval(conferirEstoque, 30000);
     sinal('cardapio_aberto', {
       origem: new URLSearchParams(location.search).get('utm_source') || 'direto',
       idioma: LANG
