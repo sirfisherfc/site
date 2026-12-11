@@ -92,7 +92,6 @@
   var UI_PT = {
     secaoPadrao: 'Cardápio',
     cabecalho: 'Cardápio do Sir Fisher',
-    indicacoes: 'O que pedir no Sir Fisher',
     trocarIdioma: 'Menu in English →',
     semEstoque: 'Hoje não temos',
     semEstoqueItem: 'Hoje não temos este item',
@@ -235,9 +234,6 @@
     var meta = $('meta[name="description"]');
     if (meta) meta.setAttribute('content', T('descricao'));
     $$('[data-i18n]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n')); });
-    if (LANG === 'en') {
-      $$('[data-i18n-en]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n-en')); });
-    }
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-i18n-aria'))); });
     $$('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', T(el.getAttribute('data-i18n-placeholder'))); });
   }
@@ -678,16 +674,6 @@
     var produtos = produtosVisiveis();
     var presentes = new Set(produtos.map(function (p) { return p.categoria; }));
     var categorias = estado.dados.categorias.filter(function (cat) { return presentes.has(cat.id); });
-    var indicacoes = $('#indicacoes');
-    if (indicacoes) {
-      var disponiveis = new Set(produtos.filter(function (p) { return p.disponivel !== false; })
-        .map(function (p) { return p.id; }));
-      var itens = $$('[data-indicacao]', indicacoes);
-      itens.forEach(function (item) {
-        item.hidden = !disponiveis.has(item.dataset.indicacao);
-      });
-      indicacoes.hidden = itens.every(function (item) { return item.hidden; });
-    }
     var main = $('#catalogo');
     main.innerHTML = categorias.map(function (cat) {
       return secaoHTML(cat, produtos);
