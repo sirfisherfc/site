@@ -4,7 +4,7 @@ python -X utf8 tools/analytics/google_ads_browser_test.py
 Os hosts publicos sao simulados por arquivos locais em um contexto isolado.
 """
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import parse_qs, urlparse, unquote
 import mimetypes
 
 from playwright.sync_api import sync_playwright
@@ -172,6 +172,26 @@ def main():
         page.locator('.sf-gads-allow').click()
         assert consent(page)['ad_storage'] == 'granted'
         assert len(ads_config(page)) == 1
+
+        page.goto('https://www.sirfisher.com.br/en/menu/?lang=pt&utm_source=chatgpt'
+                  '&utm_medium=paid&utm_campaign=fixture#c-fish-and-chips')
+        page.wait_for_url('**/cardapio/**')
+        menu = urlparse(page.url)
+        assert parse_qs(menu.query) == {
+            'lang': ['en'], 'utm_source': ['chatgpt'],
+            'utm_medium': ['paid'], 'utm_campaign': ['fixture'],
+        }
+        assert menu.fragment == 'c-fish-and-chips'
+        assert page.locator('#c-fish-and-chips').is_visible()
+
+        ready(page, 'https://www.sirfisher.com.br/por-do-sol/?utm_source=chatgpt&utm_medium=paid')
+        booking = page.locator('.sunset-invite a[data-evt="click_reservation"]')
+        assert booking.is_visible()
+        booking_url = urlparse(booking.get_attribute('href'))
+        assert booking_url.hostname == 'reservas.sirfisher.com.br'
+        booking_query = parse_qs(booking_url.query)
+        assert booking_query['sf_origin'] == ['por_do_sol']
+        assert booking_query['sf_cta'] == ['abertura']
         mobile.close()
 
         for width in [320, 360, 390, 430]:

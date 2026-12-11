@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-U0t1pesVpyFwaf4CWUrHTsRVDOV5T1ymN6b+J5n/7N0=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fY7yVuTGH9RFVAae7CT58ATFyK6jERjnA/+QJktaN2M=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -25,8 +25,14 @@
        layout, fotos e busca). Este endereco ficou so para links antigos. -->
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://www.sirfisher.com.br/cardapio/?lang=en" />
-  <meta http-equiv="refresh" content="0; url=../../cardapio/?lang=en" />
-  <script>location.replace('../../cardapio/?lang=en' + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=../../cardapio/?lang=en" /></noscript>
+  <script>
+    const menu = new URL('../../cardapio/', location.href);
+    menu.search = location.search;
+    menu.searchParams.set('lang', 'en');
+    menu.hash = location.hash;
+    location.replace(menu.href);
+  </script>
 </head>
 <body>
   <p><a href="../../cardapio/?lang=en">Open the menu in English</a></p>
