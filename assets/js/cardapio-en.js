@@ -236,7 +236,7 @@
     atualizado: 'The restaurant has updated the menu.',
     verAtualizado: 'See the updated menu',
     falhaTitulo: 'We couldn’t load the menu',
-    falhaTexto: 'Check your phone’s connection and try again. Your server can also bring the printed menu.',
+    falhaTexto: 'Check your connection and try again. Please ask our team if you need help.',
     tentarDeNovo: 'Try again'
   };
 

@@ -133,7 +133,7 @@
     atualizado: 'O cardápio foi atualizado pelo restaurante.',
     verAtualizado: 'Ver o cardápio atualizado',
     falhaTitulo: 'Não conseguimos carregar o cardápio',
-    falhaTexto: 'Verifique a conexão do celular e tente novamente. O garçom também pode trazer o cardápio impresso.',
+    falhaTexto: 'Verifique a conexão e tente novamente. Se precisar, peça ajuda à equipe.',
     tentarDeNovo: 'Tentar de novo'
   };
 
