@@ -122,7 +122,11 @@
     'molho-extra': { nome: 'Extra Sauce', descritor: 'extra portion of sauce' },
     'arroz-extra': { nome: 'Extra Rice', descritor: 'extra portion of rice' },
     'adicional-salada': { nome: 'Extra Salad', descritor: 'extra portion of salad' },
-    'rolha': { nome: 'Corkage', descritor: 'fee for drinks brought by guests' },
+    'rolha': {
+      nome: 'Corkage',
+      descritor: 'For outside drinks in categories we serve, such as spirits, beer and soft drinks.',
+      detalhe: 'You can bring wine or sparkling wine free of corkage. Please bring your own glasses, ice bucket and ice for these drinks.'
+    },
     'pacote-gelo': { nome: 'Bag of Ice', descritor: 'bag of ice' },
     'embalagem-viagem': { nome: 'Take-away Container', descritor: 'container to take food home' }
   };
