@@ -31,6 +31,47 @@ function run({ search = '', stored = null, cookieStored = stored, blocked = fals
 const QR = '?utm_source=qr_code&utm_medium=offline&utm_campaign=cardapio_restaurante';
 const visitaQr = (calls) => calls.filter((c) => c[0] === 'trackCustom' && c[1] === 'VisitaQR').length;
 
+for (const id of ['gclid', 'gbraid', 'wbraid']) {
+  Deno.test(id + ' com aceite chega ao portal sem inventar campanha ou herdar a anterior', () => {
+    const { url, written } = run({ search: '?' + id + '=example-id', details: true,
+      stored: { utm_source: 'instagram', utm_campaign: 'antiga', ad_id: 'antigo', captured_at: '2026-10-06T12:00:00Z' } });
+    if (written.utm_source || written.utm_medium || written.utm_campaign || written.ad_id ||
+        url.searchParams.has('utm_source') || url.searchParams.has('utm_medium') ||
+        url.searchParams.get(id) !== 'example-id') throw new Error('Ponte de origem incorreta');
+  });
+  Deno.test(id + ' sem aceite sai do armazenamento e dos links com os IDs de publicidade', () => {
+    const ids = [id, 'campaign_id', 'ad_id', 'utm_id', 'ad_group_id'];
+    const query = ids.map((k) => k + '=example-id').join('&');
+    const result = run({ search: '?' + query, details: true, consent: false,
+      stored: { [id]: 'example-id', utm_id: 'example-id', captured_at: '2026-10-06T12:00:00Z' } });
+    if (result.written.utm_source || result.url.searchParams.has('utm_medium') ||
+        ids.some(k => result.url.searchParams.has(k) || result.written[k])) throw new Error('ID sem permissao');
+  });
+}
+Deno.test('nova referencia externa e clique sem aceite encerram a campanha anterior', () => {
+  const stored = { utm_source: 'instagram', utm_campaign: 'antiga', ad_id: 'antigo', captured_at: '2026-10-06T12:00:00Z' };
+  for (const input of [{ referrer: 'https://www.google.com/search' }, { search: '?gclid=exemplo', consent: false }]) {
+    const result = run({ ...input, stored, details: true });
+    if (result.written.utm_source || result.url.searchParams.has('ad_id') || result.written.utm_campaign)
+      throw new Error('Creditaria uma campanha antiga');
+  }
+});
+Deno.test('nao repassa marcador do Google sem expansao', () => {
+  const result = run({ search: '?gclid=%7Bgclid%7D', details: true });
+  if (result.written.gclid || result.url.searchParams.has('gclid')) throw new Error('Placeholder de clique aceito');
+});
+Deno.test('marcacao explicita conserva canal e nome da campanha com e sem publicidade', () => {
+  for (const consent of [true, false]) {
+    const { url, written } = run({ consent, details: true,
+      search: '?utm_source=instagram&utm_medium=paid_social&utm_campaign=sf_criativos_jan27&utm_id=123&gbraid=abc' });
+    if (written.utm_source !== 'instagram' || written.utm_medium !== 'paid_social' ||
+        url.searchParams.get('utm_campaign') !== 'sf_criativos_jan27' ||
+        url.searchParams.has('utm_id') !== consent || url.searchParams.has('campaign_id') !== consent) {
+      throw new Error('UTMs explicitas ou consentimento perdidos');
+    }
+  }
+});
+
 Deno.test('chegada pelo QR com permissao avisa a Meta uma vez', () => {
   const { metaCalls } = run({ search: QR, meta: true, details: true, referrer: '' });
   if (visitaQr(metaCalls) !== 1) throw new Error('VisitaQR deveria sair uma vez: ' + JSON.stringify(metaCalls));

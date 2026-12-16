@@ -173,16 +173,22 @@ def main():
         assert consent(page)['ad_storage'] == 'granted'
         assert len(ads_config(page)) == 1
 
-        page.goto('https://www.sirfisher.com.br/en/menu/?lang=pt&utm_source=chatgpt'
+        # A página inglesa agora tem URL própria. Verificar o botão de reserva
+        # depois de o cardápio redesenhar o rodapé com os cookies bloqueados.
+        page.goto('https://www.sirfisher.com.br/en/menu/?utm_source=chatgpt'
                   '&utm_medium=paid&utm_campaign=fixture#c-fish-and-chips')
-        page.wait_for_url('**/cardapio/**')
         menu = urlparse(page.url)
+        assert menu.path == '/en/menu/' and page.locator('html').get_attribute('lang') == 'en'
         assert parse_qs(menu.query) == {
-            'lang': ['en'], 'utm_source': ['chatgpt'],
+            'utm_source': ['chatgpt'],
             'utm_medium': ['paid'], 'utm_campaign': ['fixture'],
         }
         assert menu.fragment == 'c-fish-and-chips'
-        assert page.locator('#c-fish-and-chips').is_visible()
+        page.locator('#c-fish-and-chips').wait_for(state='visible')
+        link = page.locator('#rodape [data-evt="click_reservation"][href*="utm_campaign=fixture"]')
+        link.wait_for(state='attached')
+        params = parse_qs(urlparse(link.get_attribute('href')).query)
+        assert params['lang'] == ['en'] and params['sf_cta'] == ['cardapio_rodape']
 
         ready(page, 'https://www.sirfisher.com.br/por-do-sol/?utm_source=chatgpt&utm_medium=paid')
         booking = page.locator('.sunset-invite a[data-evt="click_reservation"]')
@@ -192,6 +198,7 @@ def main():
         booking_query = parse_qs(booking_url.query)
         assert booking_query['sf_origin'] == ['por_do_sol']
         assert booking_query['sf_cta'] == ['abertura']
+        assert booking_query['utm_source'] == ['chatgpt'] and booking_query['utm_medium'] == ['paid']
         mobile.close()
 
         for width in [320, 360, 390, 430]:

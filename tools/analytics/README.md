@@ -1,5 +1,31 @@
 # Presença no Google e medição
 
+## Campanhas e origem das reservas (16/12/2026)
+
+Nas páginas com carregamento adiado, a visita com marcador do Google Ads,
+`oppref` ou mídia paga reconhecida inicia a medição após a primeira pintura.
+O temporizador de um segundo cobre abas sem pintura. A escolha de publicidade
+continua valendo. Em caso de recusa, os links de reserva preservam as UTMs
+descritivas e removem identificadores de campanha, grupo, anúncio e clique.
+
+Com aceite, o portal pode reconhecer `google/cpc` por `gclid`, `gbraid` ou
+`wbraid` na ausência de uma origem explícita. Uma visita de outra referência
+externa sem marcação deixa de herdar a campanha anterior. O portal envia ao
+GA4 o canal registrado na reserva (`sf_booking_channel`) e, para as campanhas
+previstas, `sf_booking_campaign`. Para conferir a visita à casa, use esses campos
+no evento de comparecimento. A origem da sessão pode divergir, especialmente
+quando a visita ocorre mais de [24 horas após o início da sessão](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events).
+
+Na raiz do site, com o repositório `reservas` ao lado, Playwright e Edge
+instalados, execute os testes em navegador. Eles usam os arquivos locais e
+bloqueiam envios externos. O segundo verifica o clique até a preparação do
+evento de confirmação, inclusive a deduplicação, sem gravar uma reserva.
+
+```powershell
+python -X utf8 tools/analytics/google_ads_browser_test.py
+python -X utf8 tools/analytics/paid_route_browser_test.py
+```
+
 ## Configurador de eventos (25/11/2026)
 
 `/eventos/` usa a propriedade GA4 `353205396` (`G-F40Z5Y9QT6`), com as

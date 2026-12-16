@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-aNjaVLI++yziKytBgwPWcKxqgzsGx6MnwlS7ouFImbc=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-vEDRowFDXHq1e5c95rtWO9pKxuE4TkxsCZwM3b891bg=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-z5eXfITgkmOHhFKZG6+/qf4Lfatr+0EdXt9eeaAqPKA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -203,7 +203,8 @@
       GATILHOS.forEach(function (n) { w.addEventListener(n, gatilho, { capture: true, passive: true }); });
       function depoisDoLoad() { espera = setTimeout(run, 7000); }
       var params = new URLSearchParams(w.location ? w.location.search : '');
-      var pago = params.has('oppref') || /^(paid|cpc|ppc|paid_social|display)$/i.test(params.get('utm_medium') || '');
+      var pago = ['gclid', 'gbraid', 'wbraid', 'oppref'].some(function (key) { return !!params.get(key); }) ||
+        /^(paid|cpc|ppc|paid_social|display)$/i.test(params.get('utm_medium') || '');
       if (pago) {
         teto = setTimeout(run, 1000);
         if (w.requestAnimationFrame) w.requestAnimationFrame(function () { w.requestAnimationFrame(run); });
@@ -462,7 +463,7 @@
        body o DOM ja esta pronto, como antes com defer. -->
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
-     '../assets/js/atribuicao.js?v=6c38b8b7d5'].forEach(function (src) {
+     '../assets/js/atribuicao.js?v=c71f743e62'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src;
       s.async = false;

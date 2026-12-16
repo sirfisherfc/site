@@ -8,7 +8,8 @@
   var COOKIE_KEY = 'sf_attribution_v1';
   var ATTRIBUTION_TTL_MS = 90 * 24 * 60 * 60 * 1000;
   var PIXEL_ID = 'EeuuYrh8KtQu1TPmmwWctv';
-  var advertisingKeys = ['oppref', 'fbclid', 'gclid', 'campaign_id', 'ad_group_id', 'ad_id'];
+  var googleClickKeys = ['gclid', 'gbraid', 'wbraid'];
+  var advertisingKeys = ['oppref', 'fbclid', 'utm_id', 'campaign_id', 'ad_group_id', 'ad_id'].concat(googleClickKeys);
   var measuredPage = false;
   function advertisingAllowed() {
     return !!(window.sfGoogleAds && window.sfGoogleAds.getChoice() === 'granted');
@@ -16,14 +17,16 @@
   function safeUrl(value) {
     try { var u = new URL(value); return u.origin + u.pathname; } catch (e) { return null; }
   }
-  var tracked = [
-    'oppref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
-    'campaign_id', 'ad_group_id', 'ad_id', 'fbclid', 'gclid'
-  ];
+  var tracked = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].concat(advertisingKeys);
 
   function readCookie(name) {
     var prefix = name + '=';
-    var entries = document.cookie ? document.cookie.split('; ') : [];
+    var entries;
+    try {
+      entries = (document.cookie || '').split('; ');
+    } catch (e) {
+      return null;
+    }
     for (var i = 0; i < entries.length; i += 1) {
       if (entries[i].indexOf(prefix) !== 0) continue;
       try {
@@ -80,8 +83,12 @@
       : '';
     var remaining = Math.max(0, Math.floor((Date.parse(attribution.captured_at) +
       ATTRIBUTION_TTL_MS - Date.now()) / 1000));
-    document.cookie = COOKIE_KEY + '=' + encodeURIComponent(value) +
-      '; Max-Age=' + remaining + '; Path=/' + domain + '; SameSite=Lax' + secure;
+    try {
+      document.cookie = COOKIE_KEY + '=' + encodeURIComponent(value) +
+        '; Max-Age=' + remaining + '; Path=/' + domain + '; SameSite=Lax' + secure;
+    } catch (e) {
+      // Com cookies bloqueados, os links de reserva ainda levam a origem.
+    }
   }
 
   function limited(value, max) {
@@ -99,30 +106,38 @@
     }
   }
 
+  var firstCapture = true;
   function capture() {
     var params = new URLSearchParams(window.location.search);
     var incoming = {};
+    var allowed = advertisingAllowed();
+    var externalArrival = firstCapture && externalReferrer();
+    var untrackedClick = firstCapture && !allowed && advertisingKeys.some(function (key) {
+      return params.has(key);
+    });
+    firstCapture = false;
     tracked.forEach(function (key) {
-      if (!advertisingAllowed() && advertisingKeys.indexOf(key) !== -1) return;
+      if (!allowed && advertisingKeys.indexOf(key) !== -1) return;
       var value = limited(params.get(key), key === 'oppref' ? 1024 : 255);
+      if (googleClickKeys.indexOf(key) !== -1 && !/^[a-zA-Z0-9_-]{1,255}$/.test(value || '')) return;
       if (value) incoming[key] = value;
     });
+    // O portal identifica o canal no envio da reserva, apos conferir o aceite.
+    // Assim uma revogacao tambem retira a origem que dependia do clique.
     // O GA4 usa utm_id; o portal guarda o mesmo ID em campaign_id.
-    if (advertisingAllowed() && incoming.utm_id && !incoming.campaign_id) incoming.campaign_id = incoming.utm_id;
+    if (incoming.utm_id && !incoming.campaign_id) incoming.campaign_id = incoming.utm_id;
 
     var stored = loadStored();
-    if (!advertisingAllowed()) advertisingKeys.forEach(function (key) { delete stored[key]; });
+    if (!allowed) advertisingKeys.forEach(function (key) { delete stored[key]; });
     if (stored.landing_url) stored.landing_url = safeUrl(stored.landing_url);
     if (stored.referrer) stored.referrer = safeUrl(stored.referrer);
-    if (stored.captured_at) persist(stored);
     if (stored.utm_source === 'site' && stored.utm_medium === 'organic') {
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
         delete stored[key];
       });
-      persist(stored);
     }
     if (Object.keys(incoming).length) {
-      if (!externalReferrer() && Object.keys(incoming).every(function (key) { return incoming[key] === stored[key]; })) {
+      if (!externalArrival && Object.keys(incoming).every(function (key) { return incoming[key] === stored[key]; })) {
         // Um link interno decorado nao e um novo clique de anuncio.
         persist(stored);
         return stored;
@@ -137,14 +152,14 @@
       return current;
     }
 
-    if (!stored.captured_at) {
+    if (!stored.captured_at || externalArrival || untrackedClick) {
       stored = {
         landing_url: safeUrl(window.location.href),
         referrer: safeUrl(document.referrer),
         captured_at: new Date().toISOString()
       };
-      persist(stored);
     }
+    persist(stored);
     return stored;
   }
 

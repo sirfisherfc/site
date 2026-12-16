@@ -14,6 +14,7 @@ const assert = (condition, message) => { if (!condition) throw new Error(message
 function linkFromTag(tag) {
   const attrs = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2].replaceAll('&amp;', '&')]));
   return { href: attrs.href, textContent: 'Reservar mesa', nodeType: 1,
+    classList: { contains(name) { return (attrs.class || '').split(/\s+/).includes(name); } },
     getAttribute(name) { return attrs[name] ?? null; },
     hasAttribute(name) { return name in attrs; },
     closest() { return null; } };
@@ -123,7 +124,8 @@ function runCardapio(en, gtag) {
     if (!nodes.has(key)) nodes.set(key, { style: {}, addEventListener() {} });
     return nodes.get(key);
   };
-  const document = { readyState: 'loading', documentElement: { getAttribute() { return en ? 'en' : 'pt'; } },
+  const document = { readyState: 'loading', documentElement: {
+    dataset: en ? { menuLanguage: 'en' } : {}, getAttribute() { return en ? 'en' : 'pt'; } },
     querySelector(selector) { return node(selector); }, querySelectorAll() { return []; },
     addEventListener(name, callback) { listeners.push([name, callback]); } };
   const window = { gtag, addEventListener() {} };

@@ -1,7 +1,8 @@
 // deno test tools/analytics/marketing_loader_test.mjs
 const PAGINAS = ['index.html', 'en/index.html', 'conheca/index.html', 'almoco-executivo/index.html',
   'cardapio/index.html', 'como-chegar/index.html', 'en/fish-and-chips/index.html', 'fish-and-chips/index.html',
-  'guia/beira-mar/index.html', 'jardim-japones/index.html', 'por-do-sol/index.html', 'reservas/index.html', 'reveillon/index.html']
+  'guia/beira-mar/index.html', 'jardim-japones/index.html', 'por-do-sol/index.html', 'reservas/index.html',
+  'en/menu/index.html', 'sobre/index.html', 'reveillon/index.html']
   .map((p) => '../../' + p);
 
 async function blocoMarketing(pagina) {
@@ -92,6 +93,19 @@ for (const pagina of PAGINAS) {
   // O cardapio nao tem o Pixel da Meta: so o gtag entra.
   const pixel = block.includes("fbq('init'");
   const sdks = pixel ? 2 : 1;
+
+  Deno.test(`${pagina}: visita paga mede uma vez, sem esperar clique ou load`, () => {
+    for (const query of ['?gclid=fixture', '?gbraid=fixture', '?wbraid=fixture', '?oppref=fixture',
+        '?utm_medium=paid_social', '?utm_medium=cpc', '?utm_medium=paid']) {
+      const s = setup(block, 'loading', query);
+      if (s.scripts.length) throw new Error('SDK antes da pintura');
+      s.disparar(1000);
+      if (s.scripts.length !== sdks) throw new Error('Nao mediu a chegada ' + query);
+      s.frames.shift()(); s.frames.shift()();
+      s.disparar(15000);
+      if (s.scripts.length !== sdks) throw new Error('Mediu a visita duas vezes');
+    }
+  });
 
   Deno.test(`${pagina}: enfileira eventos e so baixa SDKs 7 s depois do load`, () => {
     const s = setup(block);
