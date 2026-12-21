@@ -6,7 +6,7 @@
   Teste de aceitacao do portal do cardapio.
 
   Roda no navegador contra /cardapio/ e confere os criterios que nao podem
-  regredir: os 80 registros na pagina, nome/preco/porcao/descricao na propria
+  regredir: os registros disponiveis na pagina, nome/preco/porcao/descricao na propria
   listagem, adicional nunca como preco do produto, faixa de preco nas
   variantes, porcao divergente sem numero, atalhos, busca sem acento, termo de
   restricao alimentar mandando falar com a equipe, detalhe com endereco
@@ -38,7 +38,14 @@ quadro.onload = async () => {
 
   // --- Catálogo completo e alcançável só rolando ---------------------------
   const itens = d.querySelectorAll('.item');
-  ok('80 registros renderizados na página', itens.length === 80, itens.length);
+  const idsNoCatalogo = new Set(dados.produtos.filter(p => p.disponivel !== false).map(p => 'item-' + p.id));
+  const idsNaPagina = new Set([...itens].map(li => li.id));
+  ok('cada item disponível do catálogo aparece uma vez',
+     itens.length === idsNaPagina.size && idsNaPagina.size === idsNoCatalogo.size &&
+     [...idsNaPagina].every(id => idsNoCatalogo.has(id)), itens.length);
+  const cajuina = d.querySelector('#c-sem-alcool #item-cajuina-select-gourmet');
+  ok('Cajuína em Bebidas sem álcool, 330 mL por R$ 10,00',
+     !!cajuina && /330 mL/.test(cajuina.innerText) && /R\$\s*10,00/.test(cajuina.innerText));
   ok('10 categorias com título escrito', d.querySelectorAll('.secao h2').length === 10);
   ok('nenhum carrossel na página', d.querySelectorAll('[class*=carrossel],[class*=carousel],[class*=slider]').length === 0);
 

@@ -103,6 +103,7 @@
     'energetico-red-bull': { nome: 'Red Bull Energy Drink' },
     'soda-italiana': { nome: 'Italian Soda', descritor: 'alcohol-free, choose a flavour', opcoes: ['Green apple, tangerine, ginger, grenadine or cranberry'] },
     'sumo-de-limao': { nome: 'Lime Juice Shot', descritor: '50 mL' },
+    'cajuina-select-gourmet': { nome: 'Cajuína Select Gourmet', descritor: 'bottle' },
     'teachers': { nome: "Teacher's" },
     'black-white': { nome: 'Black & White' },
     'red-label': { nome: 'Red Label' },
