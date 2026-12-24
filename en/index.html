@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-jvqg7Dri0BsQH/JHSa+fqoVOxGgv64+zcaB+zDU8NCA=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-DxlP85mZHNJxIvJjokYNv1zQHf2U+PVeNcDQEpLHJaM=' 'sha256-yRPJRT2KBb/64FKNT2ToFHWZ4h0HatM0qQYfyAhFpqc=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -82,8 +82,8 @@
 
   <!-- Fontes da primeira dobra: preload evita o texto piscar antes do swap. -->
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/style.css?v=5329d228ba" />
-  <link rel="stylesheet" href="../assets/css/desktop.css?v=75b44d5941" media="(min-width: 1024px)" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=36194e4f33" />
+  <link rel="stylesheet" href="../assets/css/desktop.css?v=53d52ed165" media="(min-width: 1024px)" />
 
   <!-- "restaurant" nao existe no vocabulario Open Graph; o valor invalido cai
        em "website" de qualquer forma, so que com aviso no validador. -->
@@ -156,6 +156,7 @@
       }
     ],
     "specialOpeningHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-24", "validThrough": "2026-12-25" },
       { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "02:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" }
     ],
     "sameAs": [
@@ -219,6 +220,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Every day from 9:00 am. Sunday to Thursday until 10:15 pm, Friday and Saturday until 11:00 pm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Sir Fisher open at Christmas and New Year's Eve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We close on 24 and 25 December. On 31 December 2026 we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Tables for the party are sold out."
         }
       },
       {
@@ -413,6 +422,23 @@
         <h1>A seafront restaurant worth a stop on the Beira-Mar.</h1>
         <p class="board__sub">Fish, prawns and Brazilian dishes at tables facing the sea.</p>
         <p class="board__proof"><a href="https://maps.google.com/?cid=11176340545794629736" target="_blank" rel="noopener" data-evt="click_reviews" data-position="abertura"><strong>★</strong> Google reviews</a></p>
+        <p class="board__aviso" data-de="2026-12-24" data-ate="2026-12-25" hidden>Closed on 24 and 25 December. We reopen on the 26th at 9 am.</p>
+        <script>
+          // Avisos com data: so aparecem entre data-de e data-ate (dias de
+          // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
+          (function () {
+            try {
+              var p = {};
+              new Intl.DateTimeFormat('en', {
+                timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+              }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+              var hoje = p.year + '-' + p.month + '-' + p.day;
+              document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+              });
+            } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+          })();
+        </script>
       </header>
 
       <!-- Ações principais: o cardápio é a primeira coisa alcançável (QR Code) -->
@@ -609,6 +635,7 @@
         <dl class="hours">
           <div><dt>Sunday to Thursday</dt><dd>9:00 am – 10:15 pm</dd></div>
           <div><dt>Friday and Saturday</dt><dd>9:00 am – 11:00 pm</dd></div>
+          <div><dt>24 and 25 December 2026</dt><dd>Closed</dd></div>
           <div><dt>31 December 2026</dt><dd>9:00 am – 2:00 am on 1 January</dd></div>
         </dl>
         <p class="hours-note">Times are Fortaleza local time (UTC−3, no daylight saving).</p>
@@ -639,6 +666,9 @@
 
         <h3>What are the opening hours?</h3>
         <p>Every day from 9:00 am. Sunday to Thursday until 10:15 pm, Friday and Saturday until 11:00 pm.</p>
+
+        <h3>Is Sir Fisher open at Christmas and New Year's Eve?</h3>
+        <p>We close on 24 and 25 December. On 31 December 2026 we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Tables for the party are sold out.</p>
 
         <h3>Is English spoken at Sir Fisher?</h3>
         <p>Service is mainly in Portuguese. The menu is available in English at <a href="https://sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>, the booking site works in English, and visitors can message <a href="https://wa.me/5585988544274">+55 85 98854-4274</a> on WhatsApp before arriving.</p>
@@ -755,9 +785,17 @@
       var sub = row ? row.querySelector('.link-row__sub') : null;
       if (!row && !cta) return;
 
+      // O executivo nao e servido em feriado, e a casa fecha em 24 e 25/12.
+      // Mesmos dias de gestao/scripts/gbp/gbp.py; os moveis levam o ano.
+      var SEM_EXECUTIVO = ['01-01', '03-19', '03-25', '04-13', '04-21', '05-01', '08-15', '09-07',
+        '10-12', '11-02', '11-15', '11-20', '12-24', '12-25',
+        '2027-02-08', '2027-02-09', '2027-03-26', '2027-05-27',
+        '2028-02-28', '2028-02-29', '2028-04-14', '2028-06-15'];
+
       function isLunchNow() {
         var parts = new Intl.DateTimeFormat('en-US', {
           timeZone: 'America/Fortaleza',
+          year: 'numeric', month: '2-digit', day: '2-digit',
           weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
         }).formatToParts(new Date());
         var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
@@ -766,6 +804,8 @@
         var m = parseInt(get('minute'), 10);
         var mins = h * 60 + m;
         var isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) !== -1;
+        var dia = get('month') + '-' + get('day');
+        if (SEM_EXECUTIVO.indexOf(dia) !== -1 || SEM_EXECUTIVO.indexOf(get('year') + '-' + dia) !== -1) return false;
         return isWeekday && mins >= 600 && mins < 840; // 10:00–14:00
       }
 
