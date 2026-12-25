@@ -27,6 +27,7 @@ class VerificarTest(unittest.TestCase):
             ('rel="canonical" href="https://www.sirfisher.com.br/sobre/"', 'rel="canonical" href="/x/"', "canonical"),
             ('href="#casa"', 'href="#nao-ha"', "ancora inexistente"),
             ('href="../cardapio/"', 'href="../nao-ha/"', "link quebrado"),
+            ('href="../cardapio/"', 'href="../cardapio/?lang=en"', "link interno com parametro"),
             ('alt="" width="1" height="1"', "", "imagem sem alt"),
             ("favicon.png", "nao-ha.png", "imagem de compartilhamento"),
             ("</head>", '<link rel="alternate" hreflang="en" href="https://www.sirfisher.com.br/en/" /></head>', "hreflang"),

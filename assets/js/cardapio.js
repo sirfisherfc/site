@@ -81,7 +81,7 @@
   // -------------------------------------------------------------------------
   // Idioma
   // -------------------------------------------------------------------------
-  // Portugues e o padrao. Ingles so com ?lang=en ou com a escolha salva (o
+  // Portugues e o padrao. Ingles so em /en/menu/ ou com a escolha salva (o
   // script do <head> decide e marca data-lang), nunca pelo idioma do
   // navegador: o Google le esta pagina com navegador em ingles e precisa
   // continuar vendo o cardapio em portugues. Os textos em ingles ficam em
@@ -224,7 +224,7 @@
         portugues.hash = location.hash;
         troca.href = portugues.href;
       } else {
-        troca.setAttribute('href', '?lang=' + (LANG === 'en' ? 'pt' : 'en'));
+        troca.setAttribute('href', LANG === 'en' ? '?lang=pt' : '../en/menu/');
       }
       troca.setAttribute('hreflang', LANG === 'en' ? 'pt-BR' : 'en');
       troca.setAttribute('lang', LANG === 'en' ? 'pt-BR' : 'en');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-1cY8xa6j+faDhQ+tNfvsb8+lLeAGKzFIWj1LbKEWFdI=' 'sha256-TOYqio9y72EuKJLOaALOk4ceTq3T+WCptE8XxOOfld4=' 'sha256-3nEv4YSDpN5LtL2ToAUpMHoiIPZV+IdO0dfLM8qA2CM=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-+hAQCfoPognUed58tH0e56xuYBuhfzM/H/rqaDfHETs=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-1cY8xa6j+faDhQ+tNfvsb8+lLeAGKzFIWj1LbKEWFdI=' 'sha256-9K+x7rs7x7LzI2/nvkAvN5tdYdFV4Iknn2EJhu9vndI=' 'sha256-3nEv4YSDpN5LtL2ToAUpMHoiIPZV+IdO0dfLM8qA2CM=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-K8xNrcU5NFunFPmjWgs0K451NY8xI5L9/URpey45/Uw=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -46,15 +46,20 @@
   })();
   </script>
 
-  <!-- Idioma: ingles so com ?lang=en ou com a escolha salva pelo link de
+  <!-- Idioma: o cardapio em ingles fica em /en/menu/, e o endereco antigo
+       ?lang=en leva para la. Aqui, ingles so com a escolha salva pelo link de
        troca. Nunca pelo idioma do navegador, para o Google (que le com
        navegador em ingles) continuar vendo o cardapio em portugues. -->
   <script>
   (function () {
     var l = 'pt';
     try {
-      var q = new URLSearchParams(location.search).get('lang');
-      if (q === 'en' || q === 'pt') { l = q; localStorage.setItem('sf-lang', q); }
+      var p = new URLSearchParams(location.search), q = p.get('lang');
+      if (q === 'en') {
+        p.delete('lang');
+        location.replace('../en/menu/' + (p.toString() ? '?' + p : '') + location.hash);
+      }
+      else if (q === 'pt') localStorage.setItem('sf-lang', 'pt');
       else if (localStorage.getItem('sf-lang') === 'en') l = 'en';
     } catch (e) {}
     document.documentElement.setAttribute('data-lang', l);
@@ -186,7 +191,7 @@
   <div class="aviso-estado" id="aviso-estado" hidden></div>
   <p class="aviso-idioma">
     <a href="#legenda-alergenos" data-i18n="legendaAtalho">Alérgenos</a>
-    <a id="trocar-idioma" href="?lang=en" hreflang="en" lang="en" data-evt="click_menu_lang" data-position="cardapio_cabecalho">Menu in English →</a>
+    <a id="trocar-idioma" href="../en/menu/" hreflang="en" lang="en" data-evt="click_menu_lang" data-position="cardapio_cabecalho">Menu in English →</a>
   </p>
 
   <h1 class="visivel-so-leitor" data-i18n="cabecalho">Cardápio do Sir Fisher</h1>
@@ -316,8 +321,8 @@
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
      '../assets/js/atribuicao.js?v=c71f743e62',
-     '../assets/js/cardapio-en.js?v=057d5070f7',
-     '../assets/js/cardapio.js?v=383f6030f6',
+     '../assets/js/cardapio-en.js?v=301f2c5637',
+     '../assets/js/cardapio.js?v=076fb2c246',
      '../assets/js/contador-visitas.js?v=b52f8d7f9e'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src;

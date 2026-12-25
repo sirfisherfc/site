@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-DxlP85mZHNJxIvJjokYNv1zQHf2U+PVeNcDQEpLHJaM=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -83,7 +83,7 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=4f3d157572" />
 
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/style.css?v=7b85597f9d" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/editorial.css?v=5187d32079" />
 
   <meta property="og:type" content="website" />
@@ -363,16 +363,20 @@
           // Avisos com data: so aparecem entre data-de e data-ate (dias de
           // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
           (function () {
-            try {
-              var p = {};
-              new Intl.DateTimeFormat('en', {
-                timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
-              }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-              var hoje = p.year + '-' + p.month + '-' + p.day;
-              document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
-                a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
-              });
-            } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+            function conferir() {
+              try {
+                var p = {};
+                new Intl.DateTimeFormat('en', {
+                  timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+                }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                var hoje = p.year + '-' + p.month + '-' + p.day;
+                document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                  a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+                });
+              } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+            }
+            conferir();
+            document.addEventListener('DOMContentLoaded', conferir);
           })();
         </script>
           <a class="btn btn--solid" href="https://reservas.sirfisher.com.br/?sf_origin=pagina_reveillon&amp;sf_cta=abertura" target="_blank" rel="noopener" data-evt="click_reservation" data-position="abertura">

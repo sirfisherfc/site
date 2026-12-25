@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-DxlP85mZHNJxIvJjokYNv1zQHf2U+PVeNcDQEpLHJaM=' 'sha256-yRPJRT2KBb/64FKNT2ToFHWZ4h0HatM0qQYfyAhFpqc=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-yRPJRT2KBb/64FKNT2ToFHWZ4h0HatM0qQYfyAhFpqc=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -83,7 +83,7 @@
 
   <!-- Fontes da primeira dobra: preload evita o texto piscar antes do swap. -->
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/style.css?v=7b85597f9d" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/desktop.css?v=5923c9fb73" media="(min-width: 1024px)" />
 
   <!-- "restaurant" nao existe no vocabulario Open Graph; o valor invalido cai
@@ -237,7 +237,7 @@
         "name": "Is Sir Fisher open at Christmas and New Year's Eve?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We close on 24 and 25 December. On 31 December 2026 we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Tables for the party are sold out."
+          "text": "We close on 24 and 25 December. On 31 December we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Party tables are sold separately, and sirfisher.com.br/reveillon/ shows availability (in Portuguese)."
         }
       },
       {
@@ -437,16 +437,20 @@
           // Avisos com data: so aparecem entre data-de e data-ate (dias de
           // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
           (function () {
-            try {
-              var p = {};
-              new Intl.DateTimeFormat('en', {
-                timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
-              }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-              var hoje = p.year + '-' + p.month + '-' + p.day;
-              document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
-                a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
-              });
-            } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+            function conferir() {
+              try {
+                var p = {};
+                new Intl.DateTimeFormat('en', {
+                  timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+                }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                var hoje = p.year + '-' + p.month + '-' + p.day;
+                document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                  a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+                });
+              } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+            }
+            conferir();
+            document.addEventListener('DOMContentLoaded', conferir);
           })();
         </script>
       </header>
@@ -645,8 +649,8 @@
         <dl class="hours">
           <div><dt>Sunday to Thursday</dt><dd>9:00 am – 10:15 pm</dd></div>
           <div><dt>Friday and Saturday</dt><dd>9:00 am – 11:00 pm</dd></div>
-          <div><dt>24 and 25 December 2026</dt><dd>Closed</dd></div>
-          <div><dt>31 December 2026</dt><dd>9:00 am – 2:00 am on 1 January</dd></div>
+          <div><dt>24 and 25 December</dt><dd>Closed</dd></div>
+          <div data-de="2026-12-01" data-ate="2027-01-01"><dt>31 December 2026</dt><dd>9:00 am – 2:00 am on 1 January</dd></div>
         </dl>
         <p class="hours-note">Times are Fortaleza local time (UTC−3, no daylight saving).</p>
 
@@ -678,7 +682,7 @@
         <p>Every day from 9:00 am. Sunday to Thursday until 10:15 pm, Friday and Saturday until 11:00 pm.</p>
 
         <h3>Is Sir Fisher open at Christmas and New Year's Eve?</h3>
-        <p>We close on 24 and 25 December. On 31 December 2026 we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Tables for the party are sold out.</p>
+        <p>We close on 24 and 25 December. On 31 December we open at 9 am and stay open until 2 am, with a New Year's Eve party from 8 pm. Party tables are sold separately, and <a href="https://www.sirfisher.com.br/reveillon/">sirfisher.com.br/reveillon/</a> shows availability (in Portuguese).</p>
 
         <h3>Is English spoken at Sir Fisher?</h3>
         <p>Service is mainly in Portuguese. The menu is available in English at <a href="https://www.sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>, the booking site works in English, and visitors can message <a href="https://wa.me/5585988544274">+55 85 98854-4274</a> on WhatsApp before arriving.</p>

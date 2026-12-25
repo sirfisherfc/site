@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-/eGqW0V1398+BrftdaszkWe5X4O0FCHLd+ijJBotVag=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-z5eXfITgkmOHhFKZG6+/qf4Lfatr+0EdXt9eeaAqPKA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-MMHNX4cFSWUjUEI12PBoMH1fU+WG96sckxb0Ftv0UhY=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-z5eXfITgkmOHhFKZG6+/qf4Lfatr+0EdXt9eeaAqPKA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -82,7 +82,7 @@
   <link rel="preload" as="image" type="image/avif" href="../assets/img/terraco-por-do-sol-sir-fisher-960.avif?v=6eae7d1a09" imagesrcset="../assets/img/terraco-por-do-sol-sir-fisher-640.avif?v=f82929df8f 640w, ../assets/img/terraco-por-do-sol-sir-fisher-960.avif?v=6eae7d1a09 960w" imagesizes="(min-width: 760px) 500px, (max-width: 359px) calc(100vw - 32px), calc(100vw - 44px)" fetchpriority="high" />
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
   <!-- ?v= força o celular a baixar o CSS novo junto com o HTML novo. Mude a cada alteração. -->
-  <link rel="stylesheet" href="../assets/css/style.css?v=7b85597f9d" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/conheca.css?v=6088cca010" />
 
   <!-- "restaurant" nao existe no vocabulario Open Graph; o valor invalido cai
@@ -270,16 +270,20 @@
             // Avisos com data: so aparecem entre data-de e data-ate (dias de
             // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
             (function () {
-              try {
-                var p = {};
-                new Intl.DateTimeFormat('en', {
-                  timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
-                }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-                var hoje = p.year + '-' + p.month + '-' + p.day;
-                document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
-                  a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
-                });
-              } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+              function conferir() {
+                try {
+                  var p = {};
+                  new Intl.DateTimeFormat('en', {
+                    timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+                  }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                  var hoje = p.year + '-' + p.month + '-' + p.day;
+                  document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                    a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+                  });
+                } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+              }
+              conferir();
+              document.addEventListener('DOMContentLoaded', conferir);
             })();
           </script>
           <div class="btn-pair">

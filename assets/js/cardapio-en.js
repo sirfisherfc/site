@@ -1,7 +1,7 @@
 /* ===========================================================================
    Sir Fisher | Cardapio em ingles
    ---------------------------------------------------------------------------
-   Traducao do MESMO cardapio de /cardapio/, aberto com ?lang=en. Aqui ficam
+   Traducao do MESMO cardapio de /cardapio/, aberto em /en/menu/. Aqui ficam
    so textos: preco, porcao, foto, disponibilidade e ordem continuam vindo da
    publicacao do painel, entao a versao em ingles nunca fica desatualizada.
 

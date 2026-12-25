@@ -255,7 +255,7 @@ a { color: inherit; }
   background: color-mix(in srgb, var(--coral) 8%, transparent);
   color: var(--on-card); font-size: 0.92rem; font-weight: 600; line-height: 1.4;
 }
-.board__aviso[hidden] { display: none; }
+[data-ate][hidden] { display: none !important; }
 
 /* Sugestao de versao em ingles para navegador em ingles (index.html). */
 .lang-hint {

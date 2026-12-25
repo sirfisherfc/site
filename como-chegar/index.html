@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -78,7 +78,7 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=4f3d157572" />
 
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/style.css?v=7b85597f9d" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/editorial.css?v=5187d32079" />
 
   <meta property="og:type" content="website" />
@@ -341,8 +341,28 @@
 
         <p>Reservamos parte da casa e o restante funciona por ordem de chegada. Antes de sair, consulte os horários disponíveis no portal. Para o mesmo dia, as reservas encerram às 15h30. Veja as <a href="../reservas/">regras de reserva</a>.</p>
 
-        <p>Em <strong>24 e 25/12/2026</strong> a casa fecha. Em 31/12/2026, abrimos às 9h e seguimos até as 2h de 01/01, com a festa de Réveillon a partir das 20h.</p>
-        <p>As mesas da festa estão esgotadas. Quem já tem mesa encontra horário e regras na página do <a href="../reveillon/" data-evt="click_reveillon" data-position="visita">Réveillon 2027 na Beira-Mar de Fortaleza</a>.</p>
+        <p>A casa fecha em <strong>24 e 25 de dezembro</strong>.</p>
+        <p data-de="2026-12-01" data-ate="2027-01-01">Em 31/12/2026, abrimos às 9h e seguimos até as 2h de 01/01, com a festa de Réveillon a partir das 20h. As mesas da festa estão esgotadas. Quem já tem mesa encontra horário e regras na página do <a href="../reveillon/" data-evt="click_reveillon" data-position="visita">Réveillon 2027 na Beira-Mar de Fortaleza</a>.</p>
+        <script>
+          // Avisos com data: so aparecem entre data-de e data-ate (dias de
+          // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
+          (function () {
+            function conferir() {
+              try {
+                var p = {};
+                new Intl.DateTimeFormat('en', {
+                  timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+                }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                var hoje = p.year + '-' + p.month + '-' + p.day;
+                document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                  a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+                });
+              } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+            }
+            conferir();
+            document.addEventListener('DOMContentLoaded', conferir);
+          })();
+        </script>
 
         <a class="btn btn--primary" href="https://reservas.sirfisher.com.br/?sf_origin=como_chegar&amp;sf_cta=visita" target="_blank" rel="noopener" data-evt="click_reservation" data-position="visita">
           Reservar mesa

@@ -6,9 +6,13 @@
     compartilhamento existente;
   - sitemap com todas as paginas indexaveis e nenhuma outra;
   - hreflang reciproco, com a propria pagina no conjunto;
-  - links internos que levam a um arquivo e a uma ancora existentes;
+  - links internos que levam a um arquivo e a uma ancora existentes, sem
+    parametro (?lang=en divide a pagina em dois enderecos no Google);
   - <img> com alt, width e height; JSON-LD valido, com a trilha terminando na
     propria pagina.
+
+Trecho com data-ate vencido ja some sozinho para quem visita; aqui sai so um
+aviso de que o HTML pode ser limpo.
 
 Uso: python tools/seo/verificar.py     # lista os problemas e sai com 1 se houver
 """
@@ -19,6 +23,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -35,13 +40,15 @@ class Leitor(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.metas, self.links, self.ancoras, self.imagens, self.ids = {}, [], [], [], set()
-        self.titulos, self.h1, self.ld = [], 0, []
+        self.titulos, self.h1, self.ld, self.prazos = [], 0, [], []
         self._texto = None
 
     def handle_starttag(self, tag, attrs):
         a = {k: v or "" for k, v in attrs}
         if a.get("id"):
             self.ids.add(a["id"])
+        if a.get("data-ate"):
+            self.prazos.append(a["data-ate"])
         if tag == "meta":
             self.metas.setdefault(a.get("name") or a.get("property") or "", []).append(a.get("content", ""))
         elif tag == "link":
@@ -117,6 +124,9 @@ def conferir_pagina(url: str, p: Leitor, paginas: dict[str, Leitor], sitemap: se
             continue
         arquivo = arquivo_da(alvo)
         exigir(arquivo.is_file(), f"link quebrado: {href}")
+        # "?lang=pt" desfaz a escolha de ingles salva no aparelho.
+        if indexavel and arquivo.name == "index.html" and partes.query != "lang=pt":
+            exigir(not partes.query, f"link interno com parametro: {href}")
         destino = paginas.get(SITE + partes.path.lstrip("/"))
         if partes.fragment and destino:
             # "#p-<prato>" abre a ficha por JavaScript: vale se a lista do cardapio tem o prato.
@@ -170,6 +180,10 @@ def main() -> int:
         for e in dict.fromkeys(lista):
             print(f"{onde.replace(SITE, '/')}: {e}", file=sys.stderr)
             total += 1
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    for url, p in paginas.items():
+        for prazo in sorted({d for d in p.prazos if d < hoje}):
+            print(f"aviso: {url.replace(SITE, '/')}: trecho com prazo ate {prazo} ja venceu e pode sair do HTML")
     if total:
         return 1
     print(f"SEO das paginas em dia: {len(paginas)} paginas, {len(sitemap)} no sitemap.")
