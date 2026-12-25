@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-MMHNX4cFSWUjUEI12PBoMH1fU+WG96sckxb0Ftv0UhY=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -255,6 +255,27 @@
           <p class="eyebrow">Av. Beira Mar 3421 &middot; Meireles</p>
           <h1>Reservar mesa no Sir Fisher</h1>
           <p class="board__sub">Você faz a reserva gratuitamente em menos de um minuto. O restaurante não exige consumo mínimo.</p>
+          <p class="board__aviso" data-de="2026-12-25" data-ate="2027-01-02">Em 1º e 2 de janeiro, abrimos das 9h às 23h, por ordem de chegada, sem reservas.</p>
+          <script>
+            // Avisos com data: so aparecem entre data-de e data-ate (dias de
+            // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
+            (function () {
+              function conferir() {
+                try {
+                  var p = {};
+                  new Intl.DateTimeFormat('en', {
+                    timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+                  }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+                  var hoje = p.year + '-' + p.month + '-' + p.day;
+                  document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                    a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+                  });
+                } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+              }
+              conferir();
+              document.addEventListener('DOMContentLoaded', conferir);
+            })();
+          </script>
         </header>
 
         <section class="sec editorial-action">

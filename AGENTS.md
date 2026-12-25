@@ -73,6 +73,9 @@ Páginas nos dois idiomas apontam uma para a outra com `hreflang`.
 - 02/01/2027: a `/reveillon/` passa a dizer que a festa já aconteceu.
   Combinar com o proprietário o que a página será até a próxima edição e
   tirar o Réveillon da resposta sobre feriados na home, em português e inglês.
+- 03/01/2027: tirar a frase sobre 1º e 2 de janeiro do FAQ (home em português
+  e inglês, `/reveillon/`) e do `llms.txt`. O aviso e os horários com
+  `data-ate` somem sozinhos.
 - 01/02/2027: acaba a pausa do "executivo em dobro". O texto dela continua
   no FAQ da home e do almoço, na faixa da oferta e no `og:description` do
   `almoco-executivo/`.
