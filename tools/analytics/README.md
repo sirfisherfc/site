@@ -563,18 +563,19 @@ a partir de 13/10/2026 as sessões e PageViews de rejeição imediata caem.
 
 ## Página de pôr do sol: linha de base de 20/10/2026
 
-A melhoria de conversão preserva URL, canonical, title, description, H1 e as
-12 linhas da tabela mensal. CSS e cálculo diário ficam em `por-do-sol.css` e
-`por-do-sol.js`, exclusivos da página. O cálculo NOAA/Meeus usa as coordenadas
-da casa, horário `America/Fortaleza`, horizonte padrão e arredondamento para
-minuto; não consulta serviço externo nem localização do visitante. Depois do
-horário de hoje, mostra também o de amanhã. Sem JavaScript, faixa e tabela
-continuam disponíveis. Nuvens, prédios e atmosfera afetam a visibilidade real.
+Desde 24/12/2026 a página traz os 365 dias (nascer e pôr do sol), a curva do
+ano e a hora em que escurece. O cálculo NOAA/Meeus fica em `tools/sol/sol.mjs`
+e não roda no navegador: `tools/sol/gerar.mjs` escreve na página a tabela, a
+curva e os horários que o cartão "hoje" lê. Cada dia é a média de 2027 a 2030 e
+serve para qualquer ano com um minuto de folga, então não há rotina anual. O
+CSS (`style.css` + `por-do-sol.css`) vai embutido por `tools/css/embutir_css.py`.
+Sem JavaScript, faixa e tabela continuam disponíveis. Nuvens, prédios e
+atmosfera afetam a visibilidade real.
 
-Testes de datas de referência, fuso, virada do dia/ano e ano bissexto:
+Testes (NOAA, PyEphem, 2026 a 2040, números citados no texto, bairros e direção):
 
 ```powershell
-node --test tools/analytics/sunset_test.mjs
+node --test tools/sol/sol_test.mjs
 ```
 
 O ambiente local também tem Node no driver do Playwright, em
@@ -634,8 +635,8 @@ celular 64/100/100/100 (desempenho, acessibilidade, boas práticas, SEO).
 CrUX de campo no celular: LCP 1,6 s, INP 155 ms, CLS 0, todos bons.
 
 Correções publicadas: SDKs de marketing adiados (acima); CSS da home embutido
-e minificado por `tools/css/embutir_css.py` (rodar após editar `style.css`
-ou `desktop.css`; `--verificar` acusa bloco velho); `--sea` clara passou a
+e minificado por `tools/css/embutir_css.py` (o pre-commit refaz o bloco;
+`--verificar` acusa bloco velho); `--sea` clara passou a
 #226861 (contraste 4,5:1 sobre todos os fundos claros); variantes 340 px das
 seis fotos da galeria, `prato-480` e emblema 64 px/AVIF.
 

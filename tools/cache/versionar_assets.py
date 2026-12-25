@@ -7,7 +7,7 @@ uma foto, uma fonte, um CSS ou um JS muda o hash, e o navegador baixa a
 versao nova sem que ninguem precise lembrar de nada. Referencias sem ?v=
 (como as fotos que o cardapio.js monta) seguem com o cache curto da origem.
 
-Ordem: url() dentro de assets/css/*.css, depois o CSS embutido da home
+Ordem: url() dentro de assets/css/*.css, depois o CSS embutido nas paginas
 (tools/css/embutir_css.py), depois src/href/srcset de todas as paginas.
 
 Roda sozinho antes de cada commit (.githooks/pre-commit) e e conferido no
@@ -89,14 +89,14 @@ class Versionador:
         for css in sorted((RAIZ / "assets" / "css").glob("*.css")):
             self.propor(css, self.trocar(self.ler(css), css.parent, REF_CSS, css))
 
-        # CSS embutido da home, refeito a partir do CSS ja versionado.
+        # CSS embutido nas paginas, refeito a partir do CSS ja versionado.
         embutir = carregar_embutir()
-        home = RAIZ / "index.html"
-        html = self.ler(home)
-        bloco = embutir.BLOCO.search(html)
-        if bloco:
-            css = "".join(embutir.minificar(self.ler(p).replace("\r\n", "\n")) for p in embutir.ORIGENS)
-            self.propor(home, html[: bloco.start(2)] + css + html[bloco.end(2):])
+        for pagina in embutir.PAGINAS:
+            html = self.ler(pagina)
+            bloco = embutir.BLOCO.search(html)
+            if bloco:
+                css = embutir.gerar(pagina, lambda p: self.ler(p).replace("\r\n", "\n"))
+                self.propor(pagina, html[: bloco.start(2)] + css + html[bloco.end(2):])
 
         paginas = [p for p in RAIZ.rglob("*.html")
                    if not FORA.intersection(p.relative_to(RAIZ).parts)]

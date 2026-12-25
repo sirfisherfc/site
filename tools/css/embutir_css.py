@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Embute o CSS da home dentro do index.html, minificado.
+"""Embute o CSS dentro do HTML, minificado, nas paginas que recebem mais gente.
 
-A home e a pagina que o PageSpeed mede e a porta de entrada do QR Code. Com o
-CSS dentro do HTML, a primeira pintura nao espera mais dois arquivos externos
-(o GitHub Pages so deixa o navegador guardar cada arquivo por 10 minutos).
+A home e a porta de entrada do QR Code; o por do sol recebe a maior parte das
+visitas que vem do Google, quase sempre num celular que nunca abriu o site. Com
+o CSS dentro do HTML, a primeira pintura nao espera mais dois arquivos.
 
-Os arquivos de origem continuam sendo assets/css/style.css e desktop.css, que
-as outras paginas carregam por <link>. Depois de editar qualquer um deles,
-rode:
+Os arquivos de origem continuam em assets/css/, e as outras paginas os carregam
+por <link>. Para incluir uma pagina, ponha nela <style id="css-embutido"></style>
+no lugar dos <link> e acrescente-a em PAGINAS. Depois de editar um CSS de
+origem, rode (o pre-commit tambem roda):
 
-    python tools/css/embutir_css.py             # regrava o bloco no index.html
-    python tools/css/embutir_css.py --verificar # falha se o bloco estiver velho
+    python tools/css/embutir_css.py             # regrava os blocos
+    python tools/css/embutir_css.py --verificar # falha se algum estiver velho
 """
 
 from __future__ import annotations
@@ -21,23 +22,27 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-PAGINA = RAIZ / "index.html"
-ORIGENS = (RAIZ / "assets/css/style.css", RAIZ / "assets/css/desktop.css")
+CSS = RAIZ / "assets" / "css"
+PAGINAS = {
+    RAIZ / "index.html": (CSS / "style.css", CSS / "desktop.css"),
+    RAIZ / "por-do-sol" / "index.html": (CSS / "style.css", CSS / "por-do-sol.css"),
+}
 BLOCO = re.compile(r'(<style id="css-embutido">)(.*?)(</style>)', re.S)
 
 
-def minificar(css: str) -> str:
+def minificar(css: str, pagina: Path) -> str:
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
     css = css.replace(";}", "}")
-    # O CSS mora em assets/css/; embutido, os caminhos partem da raiz.
-    css = css.replace('url("../', 'url("./assets/')
+    # O CSS mora em assets/css/; embutido, os caminhos partem da pagina.
+    raiz = "../" * (len(pagina.relative_to(RAIZ).parts) - 1) or "./"
+    css = css.replace('url("../', f'url("{raiz}assets/')
     return css.strip()
 
 
-def gerar() -> str:
-    return "".join(minificar(p.read_text(encoding="utf-8")) for p in ORIGENS)
+def gerar(pagina: Path, ler=lambda p: p.read_text(encoding="utf-8")) -> str:
+    return "".join(minificar(ler(p), pagina) for p in PAGINAS[pagina])
 
 
 def main() -> int:
@@ -45,22 +50,27 @@ def main() -> int:
     parser.add_argument("--verificar", action="store_true", help="So confere se o bloco embutido esta atualizado.")
     args = parser.parse_args()
 
-    html = PAGINA.read_text(encoding="utf-8")
-    achado = BLOCO.search(html)
-    if not achado:
-        print('index.html sem <style id="css-embutido">.', file=sys.stderr)
-        return 1
-    css = gerar()
-    if achado.group(2) == css:
-        print("CSS embutido atualizado.")
-        return 0
-    if args.verificar:
-        print("CSS embutido desatualizado: rode python tools/css/embutir_css.py", file=sys.stderr)
-        return 1
-    novo = html[: achado.start(2)] + css + html[achado.end(2):]
-    PAGINA.write_text(novo, encoding="utf-8", newline="")
-    print(f"CSS embutido regravado ({len(css)} bytes).")
-    return 0
+    falhas = 0
+    for pagina in PAGINAS:
+        nome = pagina.relative_to(RAIZ).as_posix()
+        with open(pagina, encoding="utf-8", newline="") as f:
+            html = f.read()
+        achado = BLOCO.search(html)
+        if not achado:
+            print(f'{nome} sem <style id="css-embutido">.', file=sys.stderr)
+            falhas += 1
+            continue
+        css = gerar(pagina)
+        if achado.group(2) == css:
+            print(f"{nome}: CSS embutido em dia.")
+        elif args.verificar:
+            print(f"{nome}: CSS embutido velho. Rode python tools/css/embutir_css.py", file=sys.stderr)
+            falhas += 1
+        else:
+            with open(pagina, "w", encoding="utf-8", newline="") as f:
+                f.write(html[: achado.start(2)] + css + html[achado.end(2):])
+            print(f"{nome}: CSS embutido regravado ({len(css)} bytes).")
+    return 1 if falhas else 0
 
 
 if __name__ == "__main__":

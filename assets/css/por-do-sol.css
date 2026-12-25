@@ -18,23 +18,28 @@
 .sunset-intro .hero picture { display: block; }
 .sunset-intro .hero__img { height: 205px; object-position: center 65%; border-radius: 13px; }
 .sunset-intro .hero figcaption { margin-top: 5px; font-size: 0.78rem; line-height: 1.4; color: var(--on-card-soft); }
+/* Hoje: o horario em destaque e, embaixo, nascer do sol, escurece e amanha. */
 .sunset-today {
-  /* As colunas se empilham quando o texto ampliado precisa de mais espaco. */
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 0 12px; align-items: center;
-  margin: 14px 22px 0; padding: 11px 14px; border-radius: 12px;
+  margin: 14px 22px 0; padding: 14px 16px 12px; border-radius: 14px;
   background: var(--card-2); border: 1px solid var(--hairline);
 }
-.sunset-today__context { min-width: 0; overflow-wrap: anywhere; }
-.sunset-today__label { margin: 0; font-size: 0.86rem; font-weight: 600; }
-.sunset-today__date { display: block; color: var(--on-card-soft); font-size: 0.75rem; margin-top: 2px; line-height: 1.4; }
+.sunset-today p { margin: 0; }
+.sunset-today p.sunset-today__label { margin-bottom: 2px; font-size: 0.92rem; font-weight: 600; }
 .sunset-today__time {
-  display: flex; align-items: center; min-height: 2.05rem;
-  font-family: var(--font-display); font-weight: 600;
-  font-size: 1rem; line-height: 1; margin: 0; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums;
+  /* A altura fixa segura a troca da faixa do ano pelo horario de hoje. */
+  display: flex; align-items: center; min-height: 3.6rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1;
 }
-.sunset-today[data-sunset-ready] .sunset-today__time { font-size: 2.05rem; }
-.sunset-today__next { grid-column: 1 / -1; margin: 8px 0 0; font-size: 0.86rem; font-weight: 600; }
-.sunset-today__next[hidden] { display: none; }
+.sunset-today[data-pronto] .sunset-today__time { font-size: 3.4rem; letter-spacing: -0.02em; }
+.sunset-today__wait { font-size: 0.92rem; color: var(--on-card-soft); }
+.sunset-today__facts {
+  /* As colunas se empilham quando o texto ampliado precisa de mais espaco. */
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4rem), 1fr)); gap: 8px 14px;
+  margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--hairline);
+}
+.sunset-today__facts dt { font-size: 0.8rem; color: var(--on-card-soft); }
+.sunset-today__facts dd { margin: 0; font-size: 0.86rem; font-weight: 600; min-height: 1.6rem; }
+.sunset-today[data-pronto] .sunset-today__facts dd { font-size: 1.06rem; }
 .sunset-page .sunset-invite { margin-top: 14px; }
 .sunset-invite h2 { font-size: 1.25rem; margin-bottom: 7px; }
 .sunset-invite > p { line-height: 1.5; margin-bottom: 14px; }
@@ -52,11 +57,81 @@
 .sunset-dishes a { text-decoration: none; }
 .sunset-page .sunset-proof { margin-top: 14px; font-size: 0.9rem; }
 .sunset-proof small { display: block; color: var(--on-card-soft); font-size: 0.75rem; }
-.sunset-page .sunset-rule { font-size: 0.86rem; }
+.sunset-guide .sec .sunset-rule { margin-top: 14px; font-size: 0.86rem; }
 .sunset-page :is(a, button):focus-visible { outline: 3px solid var(--sea); outline-offset: 4px; }
-.sunset-page :is(#tabela, #daqui, #metodo) { scroll-margin-top: 20px; }
+.sunset-page :is(#tabela, #onde-ver, #daqui, #metodo) { scroll-margin-top: 20px; }
+
+/* A curva do ano: linha em SVG esticada na largura; textos e ponto em HTML,
+   para nao deformarem. O <input type="range"> invisivel cobre a area e da
+   toque, mouse e teclado. */
+.sol-ano { margin: 20px 0 18px; }
+.sol-ano figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-bottom: 10px; font-size: 0.9rem; color: var(--on-card-soft); }
+.sol-ano figcaption strong { color: var(--on-card); font-variant-numeric: tabular-nums; }
+.sol-ano__area { position: relative; height: 170px; margin-left: 46px; border-radius: 4px; }
+.sol-ano__area:has(input:focus-visible) { outline: 3px solid var(--sea); outline-offset: 6px; }
+.sol-ano__area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sol-ano__area path { fill: none; vector-effect: non-scaling-stroke; }
+.sol-ano__grade { stroke: var(--hairline); stroke-width: 1; }
+.sol-ano__linha { stroke: var(--coral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sol-ano__hora {
+  position: absolute; right: calc(100% + 8px); transform: translateY(-50%);
+  font-size: 0.75rem; line-height: 1; color: var(--on-card-soft); font-variant-numeric: tabular-nums;
+}
+/* O fundo na cor da pagina faz a linha do dia passar por tras do rotulo. */
+.sol-ano__extremo { position: absolute; z-index: 1; padding: 0 5px; font-size: 0.8rem; line-height: 1.3; white-space: nowrap; color: var(--on-card); background: var(--card); }
+.sol-ano__extremo--tarde { left: 18%; top: 13%; }
+.sol-ano__extremo--cedo { right: 5%; bottom: 1%; }
+.sol-ano__dia { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--on-card-soft); }
+.sol-ano__dia[hidden] { display: none; }
+.sol-ano__dia i {
+  position: absolute; left: -7px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%;
+  background: var(--coral); box-shadow: 0 0 0 2px var(--card);
+}
+.sol-ano__area input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  -webkit-appearance: none; appearance: none; background: transparent;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y;
+}
+.sol-ano__area input[hidden] { display: none; }
+.sol-ano__area input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 170px; }
+.sol-ano__area input::-moz-range-thumb { width: 1px; height: 170px; border: 0; }
+.sol-ano__meses {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: 7px 0 0 46px;
+  font-size: 0.72rem; text-align: center; color: var(--on-card-soft);
+}
+.sunset-guide .sec .sol-ano__dica, .sunset-guide .sec .sol-nota { font-size: 0.84rem; line-height: 1.5; }
+.sunset-guide .sec .sol-ano__dica { margin: 10px 0 0; }
+
+/* Um <details> por mes, com os dias em tabela. */
+.sol-meses { margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+.sol-meses details { border-bottom: 1px solid var(--hairline); }
+.sol-meses summary {
+  display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 8px 2px;
+  list-style: none; cursor: pointer;
+}
+.sol-meses summary::-webkit-details-marker { display: none; }
+.sol-meses summary h3 { flex: 1; margin: 0; }
+.sol-meses summary span { font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--on-card-soft); }
+.sol-meses summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px;
+  border-right: 2px solid var(--coral); border-bottom: 2px solid var(--coral);
+  transform: translateY(-3px) rotate(45deg); transition: transform 0.2s ease;
+}
+.sol-meses details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.sol-meses summary:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; border-radius: 4px; }
+.sol-meses table { width: 100%; margin: 0 0 18px; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.sol-meses :is(th, td) { padding: 6px 8px; text-align: left; font-weight: 400; border-bottom: 1px solid var(--hairline); }
+.sol-meses tr:last-child > * { border-bottom: 0; }
+.sol-meses thead th { font-size: 0.8rem; color: var(--on-card-soft); }
+.sol-meses td:last-child { font-weight: 600; }
+.sol-meses .hoje > * { background: color-mix(in srgb, var(--coral) 12%, transparent); font-weight: 600; }
+.sol-meses .hoje th::after { content: " · hoje"; }
+
+.sol-lugares { display: grid; gap: 4px 0; margin-top: 4px; }
+.sol-lugares h3 { margin: 14px 0 4px; }
 .sunset-page .hours div { flex-wrap: wrap; }
 .sunset-page .hours dd { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .sol-meses summary::after { transition: none; } }
 
 @media (max-height: 650px) and (max-width: 699px) {
   .sunset-intro .board { padding-top: 12px; }
@@ -86,6 +161,7 @@
   .sunset-venue__photo { margin-top: 0; }
   .sunset-venue__copy .place { margin-top: 0; }
   .sunset-page .foot { margin-top: 48px; padding: 30px 32px; }
+  .sol-lugares { grid-template-columns: 1fr 1fr; gap: 8px 40px; }
 }
 
 @media (min-width: 1000px) {
@@ -102,20 +178,26 @@
   .sunset-intro .board__sub { margin-left: 0; font-size: 1.02rem; }
   .sunset-today { grid-column: 1; grid-row: 2; margin: 0; width: 100%; max-width: none; }
   .sunset-intro .sunset-invite { grid-column: 1; grid-row: 3; margin: 0; max-width: none; }
-  .sunset-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; padding-top: 64px; }
+  .sunset-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px 56px; padding-top: 72px; }
   .sunset-guide > .sec { margin: 0; }
-  .sunset-guide .sec h2 { font-size: 1.65rem; }
+  .sunset-guide .sec h2 { font-size: 1.75rem; }
   .sunset-guide .sec p { font-size: 1rem; }
-  #tabela { grid-column: 1; grid-row: 1 / 3; }
-  #por-que { grid-column: 2; grid-row: 1; }
-  #quando-chegar { grid-column: 2; grid-row: 2; }
-  #onde-olhar, #daqui, #metodo, #duvidas { grid-column: 1 / -1; }
-  #onde-olhar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; padding-top: 24px; }
-  #onde-olhar > :not(figure) { grid-column: 1; }
-  #onde-olhar > figure { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
-  #daqui { padding-top: 24px; }
+  .sunset-guide .sec .sol-ano__dica, .sunset-guide .sec .sol-nota { font-size: 0.88rem; }
+  #tabela, #onde-ver, #daqui, #duvidas { grid-column: 1 / -1; }
+  /* Texto e curva parados a esquerda enquanto os meses rolam a direita. */
+  #tabela { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+  .sol-texto { position: sticky; top: 28px; }
+  .sol-ano__area { height: 200px; }
+  #onde-ver { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 56px; align-items: start; }
+  #onde-ver > h2 { grid-column: 1 / -1; }
+  .sol-lugares { margin-top: 0; }
+  .sol-lugares > :nth-child(-n + 2) h3 { margin-top: 0; }
   .sunset-venue__grid { gap: 56px; margin-top: 24px; }
-  #metodo { padding-top: 24px; }
+  /* Perguntas em duas colunas de leitura. */
+  #duvidas { columns: 2; column-gap: 56px; }
+  #duvidas h2 { column-span: all; }
+  #duvidas h3 { margin-top: 0; break-after: avoid; }
+  #duvidas p { margin-bottom: 24px; break-inside: avoid; }
   .shell--sunset > main > .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 32px; }
   .shell--sunset .links__label { grid-column: 1 / -1; }
 }
