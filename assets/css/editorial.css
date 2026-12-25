@@ -141,3 +141,7 @@
   .shell--editorial .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shell--editorial .menu:has(> :last-child:nth-child(3)) { gap: 20px; }
 }
+
+/* Selo ao lado do texto que o explica. */
+.selo { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-items: start; }
+.selo img { width: 92px; height: auto; }
