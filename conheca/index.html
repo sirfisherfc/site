@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-MMHNX4cFSWUjUEI12PBoMH1fU+WG96sckxb0Ftv0UhY=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-z5eXfITgkmOHhFKZG6+/qf4Lfatr+0EdXt9eeaAqPKA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-37GgZKESePET+GKxZs6Q88S3F7xIa1Dq8nx7Sp9U1/w=' 'sha256-DBA6lmbLWQPBabyOhmH7OrJjMhcuYMmx1r97M4HVnMg=' 'sha256-z5eXfITgkmOHhFKZG6+/qf4Lfatr+0EdXt9eeaAqPKA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -83,7 +83,7 @@
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
   <!-- ?v= força o celular a baixar o CSS novo junto com o HTML novo. Mude a cada alteração. -->
   <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
-  <link rel="stylesheet" href="../assets/css/conheca.css?v=6088cca010" />
+  <link rel="stylesheet" href="../assets/css/conheca.css?v=094d57e39c" />
 
   <!-- "restaurant" nao existe no vocabulario Open Graph; o valor invalido cai
        em "website" de qualquer forma, so que com aviso no validador. -->
@@ -254,6 +254,28 @@
       </button>
     </header>
     <main>
+      <!-- Antes da abertura: no meio dela, a foto aparecia e depois descia. -->
+      <p class="board__aviso" data-de="2026-12-24" data-ate="2026-12-25" hidden>Fechado em 24 e 25 de dezembro. Voltamos no dia 26, às 9h.</p>
+      <script>
+        // Avisos com data: so aparecem entre data-de e data-ate (dias de
+        // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
+        (function () {
+          function conferir() {
+            try {
+              var p = {};
+              new Intl.DateTimeFormat('en', {
+                timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+              }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+              var hoje = p.year + '-' + p.month + '-' + p.day;
+              document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
+                a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
+              });
+            } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
+          }
+          conferir();
+          document.addEventListener('DOMContentLoaded', conferir);
+        })();
+      </script>
       <section class="discovery-intro" aria-labelledby="titulo">
         <div class="discovery-visual">
           <picture class="discovery-visual__main">
@@ -265,27 +287,6 @@
           <p class="eyebrow">Beira-Mar · Fortaleza</p>
           <h1 id="titulo">Peixes, camarões<br />e vista pro mar.</h1>
           <p class="discovery-tagline">Uma mesa ao ar livre, em frente ao Jardim Japonês.</p>
-          <p class="board__aviso" data-de="2026-12-24" data-ate="2026-12-25" hidden>Fechado em 24 e 25 de dezembro. Voltamos no dia 26, às 9h.</p>
-          <script>
-            // Avisos com data: so aparecem entre data-de e data-ate (dias de
-            // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
-            (function () {
-              function conferir() {
-                try {
-                  var p = {};
-                  new Intl.DateTimeFormat('en', {
-                    timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
-                  }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-                  var hoje = p.year + '-' + p.month + '-' + p.day;
-                  document.querySelectorAll('[data-de][data-ate]').forEach(function (a) {
-                    a.hidden = hoje < a.getAttribute('data-de') || hoje > a.getAttribute('data-ate');
-                  });
-                } catch (e) { /* sem Intl, fica o que esta escrito no HTML */ }
-              }
-              conferir();
-              document.addEventListener('DOMContentLoaded', conferir);
-            })();
-          </script>
           <div class="btn-pair">
             <a class="btn btn--solid" href="../cardapio/" data-evt="click_menu" data-position="abertura">Ver cardápio</a>
             <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Beira+Mar%2C+3421%2C+Meireles%2C+Fortaleza+-+CE" target="_blank" rel="noopener" data-evt="click_maps" data-position="abertura">Como chegar</a>
