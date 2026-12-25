@@ -47,6 +47,14 @@ class PratosTest(unittest.TestCase):
         self.assertEqual([i["offers"]["price"] for i in itens], ["47.00", "18.50"])
         self.assertEqual(processar("pasta/index.html", novo, CARDAPIO, VALIDOS)[0], novo)
 
+    def test_pagina_em_ingles(self):
+        novo, avisos, erros = processar("en/pasta/index.html", PAGINA, CARDAPIO, VALIDOS)
+        self.assertEqual((avisos, erros), ([], []))
+        self.assertIn('href="../../en/menu/#p-camarao"', novo)
+        self.assertIn("R$&nbsp;18.50", novo)
+        self.assertIn('"inLanguage": "en"', novo)
+        self.assertTrue(processar("en/a/index.html", PAGINA.replace("R$ 47.", "R$ 47.50."), CARDAPIO, VALIDOS)[2])
+
     def test_mantem_fim_de_linha(self):
         novo = processar("pasta/index.html", PAGINA.replace("\n", "\r\n"), CARDAPIO, VALIDOS)[0]
         self.assertEqual(novo.count("\n"), novo.count("\r\n"))

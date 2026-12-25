@@ -104,7 +104,7 @@ class Catalogo:
                     'loading="lazy" decoding="async"></div>')
         base = self.assets + "img/" + f["base"] + "-"
         larguras = f["larguras"]
-        candidatas = [240] + larguras if larguras[0] == 440 else larguras
+        candidatas = [240, 440] + [w for w in larguras if w > 440]  # igual ao cardapio.js
 
         def conj(ext):
             return ", ".join(f"{base}{w}.{ext} {w}w" for w in candidatas)

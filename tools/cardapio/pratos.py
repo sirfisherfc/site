@@ -14,6 +14,9 @@ e, se a pagina tiver os marcadores abaixo, o Menu (JSON-LD) com as mesmas secoes
     <!-- pratos-ld:inicio nome="Peixes e frutos do mar do Sir Fisher" -->
     <!-- pratos-ld:fim -->
 
+Nas paginas de en/, nome e descricao vem do dicionario do cardapio em ingles
+(localizar_snapshot.cjs) e os links vao para en/menu/.
+
 Prato retirado do cardapio ou indisponivel sai da pagina, com um aviso. Os
 precos escritos a mao no resto da pagina (texto e FAQ) sao conferidos: cada
 "R$ 47" precisa ser preco atual de algum prato do cardapio ou do almoco
@@ -32,6 +35,7 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,12 +50,19 @@ BLOCO = re.compile(
     r"ids=(?P<ids>[a-z0-9,-]+) -->(?P<corpo>.*?)<!-- pratos:fim -->", re.S)
 BLOCO_LD = re.compile(
     r'(?P<ind>[ \t]*)<!-- pratos-ld:inicio nome="(?P<nome>[^"]*)" -->(?P<corpo>.*?)<!-- pratos-ld:fim -->', re.S)
-PRECO = re.compile(r"R\$(?:\s|&nbsp;)*(\d+(?:,\d\d)?)")
+PRECO = re.compile(r"R\$(?:\s|&nbsp;)*(\d+(?:[,.]\d\d)?)(?!\d)")
 
 # O nome do cardapio usa travessao; fora dele, fica por extenso.
 NOMES = {"sir-fisher-fish-n-chips": "Fish and chips Sir Fisher", "london-fish-n-chips": "Fish and chips London"}
+NOMES_EN = {"sir-fisher-fish-n-chips": "Sir Fisher fish and chips", "london-fish-n-chips": "London fish and chips"}
 # A foto mostra um copo; o texto alternativo do cardapio diz cumbuca.
 ALTS = {"caldo-de-peixe": "Caldo de peixe cremoso, com cheiro-verde, servido em copo"}
+# O dicionario em ingles usa so o nome do prato como texto alternativo.
+ALTS_EN = {
+    "sir-fisher-fish-n-chips": "Panko-breaded fish fillets and chips on a board with a small Union Jack",
+    "london-fish-n-chips": "Beer-battered fish served with chips",
+    "fisher-burger": "Fisher Burger: breaded fish in a brioche bun",
+}
 
 LARGURAS = (240, 340, 440, 480, 660, 800, 1200)
 TAMANHOS = {
@@ -66,22 +77,31 @@ def produtos() -> dict[str, dict]:
     return {p["id"]: p for p in dados["produtos"]}
 
 
-def dinheiro(centavos: int) -> str:
-    """4500 -> R$ 45 (espaco que nao quebra); 4550 -> R$ 45,50."""
+def produtos_en() -> dict[str, dict]:
+    """O mesmo cardapio, com nome, descricao e porcao em ingles."""
+    fonte = (RAIZ / "cardapio" / "dados" / "cardapio.json").read_text(encoding="utf-8")
+    saida = subprocess.run(["node", str(Path(__file__).with_name("localizar_snapshot.cjs"))], input=fonte,
+                           encoding="utf-8", stdout=subprocess.PIPE, check=True).stdout
+    return {p["id"]: p for p in json.loads(saida)["dados"]["produtos"]}
+
+
+def dinheiro(centavos: int, en: bool = False) -> str:
+    """4500 -> R$ 45 (espaco que nao quebra); 4550 -> R$ 45,50 (R$ 45.50 em ingles)."""
     reais, resto = divmod(centavos, 100)
-    return f"R$\u00a0{reais}" + (f",{resto:02d}" if resto else "")
+    return f"R$\u00a0{reais}" + (f"{'.' if en else ','}{resto:02d}" if resto else "")
 
 
-def nome(p: dict) -> str:
-    return NOMES.get(p["id"], p["nome"])
+def nome(p: dict, en: bool = False) -> str:
+    return (NOMES_EN if en else NOMES).get(p["id"], p["nome"])
 
 
-def descricao(p: dict) -> str:
+def descricao(p: dict, en: bool = False) -> str:
     """Descricao do cardapio, com o que acompanha e a porcao."""
-    texto = p.get("descricao") or p.get("detalhe") or ""
+    texto = p.get("descricao") or ("" if en else p.get("detalhe")) or ""
     if p.get("descritor") and texto:
         texto = p["descritor"][0].upper() + p["descritor"][1:] + ", " + texto[0].lower() + texto[1:]
-    if p["categoria"] == "para-dividir" and p.get("inclui"):
+    # Os acompanhamentos ainda nao tem traducao no dicionario do cardapio.
+    if p["categoria"] == "para-dividir" and p.get("inclui") and not en:
         itens = [i[0].lower() + i[1:] for i in p["inclui"]]
         texto += " Acompanha " + ", ".join(itens[:-1]) + " e " + itens[-1] + "."
     porcao = (p.get("porcao") or {}).get("texto")
@@ -104,7 +124,7 @@ def candidatas(base: str, ext: str, estilo: str) -> list[int]:
     return [w for w in existentes if w >= 440] or existentes
 
 
-def figura(p: dict, estilo: str, prefixo: str, ind: str) -> list[str]:
+def figura(p: dict, estilo: str, prefixo: str, ind: str, en: bool = False) -> list[str]:
     foto = p.get("foto")
     if not foto or not foto.get("base"):
         return []
@@ -120,38 +140,38 @@ def figura(p: dict, estilo: str, prefixo: str, ind: str) -> list[str]:
     largura = candidatas(base, "jpg", estilo)[0]
     classe = ' class="menu__img"' if estilo == "cartoes" else ""
     medida = (440, 342) if estilo == "cartoes" else (96, 96)
-    alt = html.escape(ALTS.get(p["id"], foto["alt"]), quote=True)
+    alt = html.escape((ALTS_EN if en else ALTS).get(p["id"], foto["alt"]), quote=True)
     linhas.append(f'{ind}  <img{classe} src="{endereco(largura, "jpg")}" alt="{alt}" '
                   f'width="{medida[0]}" height="{medida[1]}" loading="lazy" decoding="async" />')
     return linhas + [f"{ind}</picture>"]
 
 
-def renderizar(itens: list[dict], estilo: str, prefixo: str) -> list[str]:
+def renderizar(itens: list[dict], estilo: str, prefixo: str, en: bool = False) -> list[str]:
     texto = lambda s: html.escape(s, quote=False)
     linhas = ['<div class="menu">' if estilo == "cartoes" else '<ul class="pratos">']
     for p in itens:
-        link = (f'<a href="{prefixo}cardapio/#p-{p["id"]}" data-evt="click_menu" data-position="pratos">'
-                f"{texto(nome(p))}</a>")
-        preco = dinheiro(p["preco"]["centavos"]).replace("\u00a0", "&nbsp;")
+        link = (f'<a href="{prefixo}{"en/menu" if en else "cardapio"}/#p-{p["id"]}" data-evt="click_menu" '
+                f'data-position="pratos">{texto(nome(p, en))}</a>')
+        preco = dinheiro(p["preco"]["centavos"], en).replace("\u00a0", "&nbsp;")
         if estilo == "cartoes":
-            linhas += ['  <article class="menu__item">'] + figura(p, estilo, prefixo, "    ") + [
+            linhas += ['  <article class="menu__item">'] + figura(p, estilo, prefixo, "    ", en) + [
                 '    <div class="menu__body">',
                 f'      <h3 class="menu__name">{link}</h3>',
                 f'      <span class="menu__price">{preco}</span>',
-                f'      <p class="menu__desc">{texto(descricao(p))}</p>',
+                f'      <p class="menu__desc">{texto(descricao(p, en))}</p>',
                 "    </div>", "  </article>"]
         else:
-            linhas += ['  <li class="prato">'] + figura(p, estilo, prefixo, "    ") + [
+            linhas += ['  <li class="prato">'] + figura(p, estilo, prefixo, "    ", en) + [
                 f'    <h3 class="prato__nome">{link}</h3>',
                 f'    <span class="prato__preco">{preco}</span>',
-                f'    <p class="prato__desc">{texto(descricao(p))}</p>',
+                f'    <p class="prato__desc">{texto(descricao(p, en))}</p>',
                 "  </li>"]
     return linhas + ["</div>" if estilo == "cartoes" else "</ul>"]
 
 
-def menu_ld(titulo: str, url: str, secoes: list[tuple[str, list[dict]]]) -> dict:
+def menu_ld(titulo: str, url: str, secoes: list[tuple[str, list[dict]]], en: bool = False) -> dict:
     def item(p: dict) -> dict:
-        saida = {"@type": "MenuItem", "name": nome(p), "description": descricao(p)}
+        saida = {"@type": "MenuItem", "name": nome(p, en), "description": descricao(p, en)}
         base = (p.get("foto") or {}).get("base")
         if base:
             maior = [w for w in LARGURAS if (IMG / f"{base}-{w}.jpg").is_file()][-1]
@@ -160,7 +180,7 @@ def menu_ld(titulo: str, url: str, secoes: list[tuple[str, list[dict]]]) -> dict
         return saida
 
     return {"@context": "https://schema.org", "@type": "Menu", "@id": url + "#pratos", "name": titulo,
-            "inLanguage": "pt-BR", "url": url,
+            "inLanguage": "en" if en else "pt-BR", "url": url,
             "hasMenuSection": [{"@type": "MenuSection", "name": s, "hasMenuItem": [item(p) for p in itens]}
                                for s, itens in secoes]}
 
@@ -184,6 +204,7 @@ def processar(caminho: str, pagina: str, cardapio: dict[str, dict], validos: set
     avisos, erros, secoes = [], [], []
     nl = "\r\n" if "\r\n" in pagina else "\n"
     prefixo = "../" * caminho.count("/") or "./"
+    en = caminho.startswith("en/")
 
     def bloco(m: re.Match) -> str:
         itens = []
@@ -198,7 +219,7 @@ def processar(caminho: str, pagina: str, cardapio: dict[str, dict], validos: set
             return m.group(0)
         if m["secao"]:
             secoes.append((m["secao"], itens))
-        corpo = "".join(m["ind"] + linha + nl for linha in renderizar(itens, m["estilo"], prefixo))
+        corpo = "".join(m["ind"] + linha + nl for linha in renderizar(itens, m["estilo"], prefixo, en))
         return m.group(0)[: m.start("corpo") - m.start()] + nl + corpo + m["ind"] + "<!-- pratos:fim -->"
 
     novo, n = BLOCO.subn(bloco, pagina)
@@ -207,7 +228,7 @@ def processar(caminho: str, pagina: str, cardapio: dict[str, dict], validos: set
 
     def bloco_ld(m: re.Match) -> str:
         url = SITE + caminho.removesuffix("index.html")
-        dado = json.dumps(menu_ld(m["nome"], url, secoes), ensure_ascii=False, indent=2)
+        dado = json.dumps(menu_ld(m["nome"], url, secoes, en), ensure_ascii=False, indent=2)
         corpo = "".join(m["ind"] + linha + nl for linha in
                         ['<script type="application/ld+json">', *dado.split("\n"), "</script>"])
         return m.group(0)[: m.start("corpo") - m.start()] + nl + corpo + m["ind"] + "<!-- pratos-ld:fim -->"
@@ -230,12 +251,15 @@ def main() -> int:
 
     cardapio = produtos()
     validos = precos_validos(cardapio)
+    ingles = None
     erros, alterados = [], []
     for arquivo in sorted(p for p in RAIZ.rglob("*.html") if not FORA.intersection(p.relative_to(RAIZ).parts)):
         with open(arquivo, encoding="utf-8", newline="") as f:
             atual = f.read()
         caminho = arquivo.relative_to(RAIZ).as_posix()
-        novo, avisos, problemas = processar(caminho, atual, cardapio, validos)
+        if caminho.startswith("en/") and "<!-- pratos" in atual and ingles is None:
+            ingles = produtos_en()
+        novo, avisos, problemas = processar(caminho, atual, ingles if caminho.startswith("en/") else cardapio, validos)
         for a in avisos:
             print(f"aviso: {caminho}: {a}", file=sys.stderr)
         erros += [f"{caminho}: {p}" for p in problemas]

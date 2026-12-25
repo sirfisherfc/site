@@ -419,9 +419,9 @@
     }
     var base = RAIZ_SITE + 'assets/img/' + f.base + '-';
     var larguras = f.larguras;
-    // A miniatura tem 112 px: toda foto antiga de 440 tem tambem uma versao de
-    // 240 (assets/img/*-240.*), que o navegador escolhe pelo sizes abaixo.
-    var candidatas = !grande && larguras[0] === 440 ? [240].concat(larguras) : larguras;
+    // A miniatura tem 112 px: toda foto do site tem tambem versoes de 240 e 440
+    // (assets/img/*-240.*), que o navegador escolhe pelo sizes abaixo.
+    var candidatas = grande ? larguras : [240, 440].concat(larguras.filter(function (w) { return w > 440; }));
     function conj(ext) {
       return candidatas.map(function (w) { return base + w + '.' + ext + ' ' + w + 'w'; }).join(', ');
     }
