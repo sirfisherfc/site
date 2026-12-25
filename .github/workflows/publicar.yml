@@ -35,6 +35,7 @@ jobs:
       - name: Verificar conteúdo e preparar arquivos públicos
         run: |
           python tools/cardapio/prerenderizar.py --verificar
+          python tools/cardapio/pratos.py --verificar
           python tools/rodape/sincronizar_rodape.py --verificar
           python tools/cache/versionar_assets.py --verificar
           python tools/seguranca/csp.py --verificar
@@ -61,10 +62,19 @@ jobs:
           echo 'publicado=true' >> "$GITHUB_OUTPUT"
       - name: Conferir publicação
         if: steps.deploy.outputs.publicado == 'true'
+        # O Cloudflare leva alguns segundos para trocar a versão: tenta por até
+        # um minuto antes de dizer que a página publicada é outra.
         run: |
-          curl --fail --silent --show-error --retry 5 --max-time 20 \
-            "https://sirfisher-site.pages.dev/cardapio/?deploy=$GITHUB_SHA" \
-            --output "$RUNNER_TEMP/cardapio-publicado.html"
+          for tentativa in $(seq 1 12); do
+            curl --fail --silent --show-error --retry 5 --max-time 20 \
+              "https://sirfisher-site.pages.dev/cardapio/?deploy=$GITHUB_SHA-$tentativa" \
+              --output "$RUNNER_TEMP/cardapio-publicado.html"
+            if cmp --silent "$RUNNER_TEMP/site-publico/cardapio/index.html" "$RUNNER_TEMP/cardapio-publicado.html"; then
+              echo "Publicação conferida na tentativa $tentativa."
+              exit 0
+            fi
+            sleep 5
+          done
           cmp "$RUNNER_TEMP/site-publico/cardapio/index.html" "$RUNNER_TEMP/cardapio-publicado.html"
       - name: Avisar buscadores
         if: steps.deploy.outputs.publicado == 'true'

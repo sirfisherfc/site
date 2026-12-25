@@ -28,6 +28,9 @@ class LinksFaqTest(unittest.TestCase):
             '<a href="https://wa.me/5585988544274">+55 85 98854-4274</a>.',
         )
 
+    def test_preco_nao_quebra_de_linha(self):
+        self.assertEqual(texto_com_links('Custa R$ 47 ou R$ 4,50.'), 'Custa R$&nbsp;47 ou R$&nbsp;4,50.')
+
 
 if __name__ == '__main__':
     unittest.main()

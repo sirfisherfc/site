@@ -14,6 +14,7 @@ Preços, horários e regras mudam: as páginas abaixo têm a informação atual 
 - [Sobre o Sir Fisher](https://www.sirfisher.com.br/sobre/): a casa, a unidade única, o nome antigo e a imprensa
 - [Cardápio](https://www.sirfisher.com.br/cardapio/): cardápio completo, com preços e porções
 - [Almoço executivo](https://www.sirfisher.com.br/almoco-executivo/): sete pratos individuais com preço, de R$ 31 a R$ 52, de segunda a sexta, das 10h às 14h
+- [Frutos do mar](https://www.sirfisher.com.br/frutos-do-mar/): camarão, pescada amarela e patinha de caranguejo, com fotos, porções e preços
 - [Fish and chips](https://www.sirfisher.com.br/fish-and-chips/): o prato da casa e a pescada amarela
 - [Como chegar](https://www.sirfisher.com.br/como-chegar/): a pé, de aplicativo ou de carro, e onde estacionar
 

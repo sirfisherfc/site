@@ -52,6 +52,7 @@ GRUPOS = {
         ("Comer e beber", [
             ("Cardápio", "cardapio/", "click_menu"),
             ("Almoço executivo", "almoco-executivo/", None),
+            ("Frutos do mar", "frutos-do-mar/", None),
             ("Fish and chips", "fish-and-chips/", None),
         ]),
         ("Sua visita", [

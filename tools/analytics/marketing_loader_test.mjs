@@ -2,7 +2,7 @@
 const PAGINAS = ['index.html', 'en/index.html', 'conheca/index.html', 'almoco-executivo/index.html',
   'cardapio/index.html', 'como-chegar/index.html', 'en/fish-and-chips/index.html', 'fish-and-chips/index.html',
   'guia/beira-mar/index.html', 'jardim-japones/index.html', 'por-do-sol/index.html', 'reservas/index.html',
-  'en/menu/index.html', 'sobre/index.html', 'reveillon/index.html']
+  'en/menu/index.html', 'sobre/index.html', 'reveillon/index.html', 'frutos-do-mar/index.html']
   .map((p) => '../../' + p);
 
 async function blocoMarketing(pagina) {

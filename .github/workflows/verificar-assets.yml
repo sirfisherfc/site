@@ -18,6 +18,10 @@ jobs:
           node-version: "22"
       - name: Catalogo do cardapio escrito no HTML em dia com os dados
         run: python tools/cardapio/prerenderizar.py --verificar
+      - name: Pratos e precos citados em outras paginas em dia com o cardapio
+        run: |
+          python tools/cardapio/pratos.py --verificar
+          python -B -m unittest discover -s tools/cardapio -p 'test_*.py'
       - name: Rodape comum das paginas em dia
         run: |
           python tools/rodape/sincronizar_rodape.py --verificar
@@ -28,6 +32,10 @@ jobs:
         run: python tools/seguranca/csp.py --verificar
       - name: FAQ visivel igual ao FAQPage de cada pagina
         run: python tools/faq/sincronizar_faq.py --verificar
+      - name: Titulos, canonical, sitemap, hreflang, links internos e JSON-LD
+        run: |
+          python tools/seo/verificar.py
+          python -B -m unittest discover -s tools/seo -p 'test_*.py'
       - name: Calculo e tabela do por do sol
         run: node --test tools/sol/sol_test.mjs
       - name: Links dos contatos e enderecos do FAQ

@@ -32,6 +32,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parents[2]
 PAGINAS = ["", "en/", "conheca/", "cardapio/", "en/menu/", "almoco-executivo/", "como-chegar/",
+           "frutos-do-mar/",
            "fish-and-chips/", "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/",
            "reveillon/", "eventos/", "privacidade/", "qr/", "sobre/", "jardim-japones/"]
 AXE = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"

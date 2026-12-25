@@ -83,7 +83,7 @@
 
   <!-- Fontes da primeira dobra: preload evita o texto piscar antes do swap. -->
   <link rel="preload" href="../assets/fonts/fraunces.woff2?v=7234ed860a" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/style.css?v=9cda4b1a10" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=7136b7c4a4" />
   <link rel="stylesheet" href="../assets/css/desktop.css?v=56d16fdbe3" media="(min-width: 1024px)" />
 
   <!-- "restaurant" nao existe no vocabulario Open Graph; o valor invalido cai
@@ -113,7 +113,7 @@
     "@type": "Restaurant",
     "@id": "https://www.sirfisher.com.br/#restaurante",
     "name": "Sir Fisher",
-    "url": "https://www.sirfisher.com.br/en/",
+    "url": "https://www.sirfisher.com.br/",
     "logo": "https://www.sirfisher.com.br/assets/img/logo-emblem.png",
     "image": [
       "https://www.sirfisher.com.br/assets/img/og-sir-fisher-mesa-orla-fortaleza.jpg",
@@ -142,6 +142,16 @@
     "priceRange": "$$",
     "hasMenu": "https://www.sirfisher.com.br/en/menu/",
     "acceptsReservations": "https://reservas.sirfisher.com.br/?lang=en",
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://reservas.sirfisher.com.br/?lang=en",
+        "inLanguage": "en",
+        "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]
+      },
+      "result": { "@type": "FoodEstablishmentReservation", "name": "Table booking" }
+    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -521,7 +531,7 @@
               <source type="image/webp" srcset="../assets/img/newcastle-camarao-empanado-sir-fisher-340.webp?v=3e84cfb379 340w, ../assets/img/newcastle-camarao-empanado-sir-fisher-440.webp?v=5076786506 440w, ../assets/img/newcastle-camarao-empanado-sir-fisher-660.webp?v=edae4c98a1 660w" sizes="(min-width:1024px) 260px, (max-width:500px) 46vw, 205px" />
               <img src="../assets/img/newcastle-camarao-empanado-sir-fisher-440.jpg?v=f85f279ac2" srcset="../assets/img/newcastle-camarao-empanado-sir-fisher-340.jpg?v=0c2699d28e 340w, ../assets/img/newcastle-camarao-empanado-sir-fisher-440.jpg?v=f85f279ac2 440w, ../assets/img/newcastle-camarao-empanado-sir-fisher-660.jpg?v=dcc36f51c3 660w" sizes="(min-width:1024px) 260px, (max-width:500px) 46vw, 205px" alt="Panko-breaded prawns with chips and dipping sauce, on a wooden board" width="440" height="550" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Newcastle, panko-breaded prawns</figcaption>
+            <figcaption>NewCastle, panko-breaded prawns</figcaption>
           </figure>
 
           <figure>
@@ -675,7 +685,7 @@
         <p>Service is mainly in Portuguese. The menu is available in English at <a href="https://www.sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>, the booking site works in English, and visitors can message <a href="https://wa.me/5585988544274">+55 85 98854-4274</a> on WhatsApp before arriving.</p>
 
         <h3>How much does it cost?</h3>
-        <p>Prices are in Brazilian reais and listed on the English menu at <a href="https://www.sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>. As a guide, small plates and sandwiches cost R$ 27 to R$ 60 and platters to share R$ 62 to R$ 99. The weekday set lunch runs from R$ 31 to R$ 52. A 10% service charge is added to the bill and is optional.</p>
+        <p>Prices are in Brazilian reais and listed on the English menu at <a href="https://www.sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>. As a guide, small plates and sandwiches cost R$&nbsp;27 to R$&nbsp;60 and platters to share R$&nbsp;62 to R$&nbsp;99. The weekday set lunch runs from R$&nbsp;31 to R$&nbsp;52. A 10% service charge is added to the bill and is optional.</p>
 
         <h3>Do I need to book a table?</h3>
         <p>You can book or walk in. The booking site accepts up to ten guests. For groups of 11 to 29, message the team on WhatsApp at <a href="https://wa.me/5585988544274">+55 85 98854-4274</a>. For events with 30 to 100 seated guests, request a proposal through the event configurator, which is in Portuguese. The team checks availability.</p>

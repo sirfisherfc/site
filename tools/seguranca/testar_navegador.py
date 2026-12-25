@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parents[2]
 PAGINAS = ["", "en/", "conheca/", "cardapio/", "almoco-executivo/", "como-chegar/", "fish-and-chips/",
            "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/", "reveillon/", "eventos/",
-           "privacidade/"]
+           "privacidade/", "frutos-do-mar/"]
 SEM_MARKETING = {"privacidade/"}
 SEM_PIXEL_META = {"cardapio/"}
 UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) "

@@ -38,12 +38,17 @@ CONTATOS = re.compile(
 )
 
 
-def texto_com_links(texto: str) -> str:
+def texto(s: str) -> str:
+    """Escapa e prende o cifrao ao valor, para a linha nao quebrar em "R$ / 47"."""
+    return re.sub(r"R\$ (?=\d)", "R$&nbsp;", html.escape(s, quote=False))
+
+
+def texto_com_links(resposta: str) -> str:
     """Liga endereços e contatos oficiais sem alterar o texto do FAQPage."""
     partes = []
     inicio = 0
-    for match in CONTATOS.finditer(texto):
-        partes.append(html.escape(texto[inicio:match.start()], quote=False))
+    for match in CONTATOS.finditer(resposta):
+        partes.append(texto(resposta[inicio:match.start()]))
         rotulo = match.group()
         if rotulo.startswith("contato@"):
             destino = "mailto:" + rotulo
@@ -55,7 +60,7 @@ def texto_com_links(texto: str) -> str:
         partes.append('<a href="%s">%s</a>' % (
             html.escape(destino, quote=True), html.escape(rotulo, quote=False)))
         inicio = match.end()
-    partes.append(html.escape(texto[inicio:], quote=False))
+    partes.append(texto(resposta[inicio:]))
     return "".join(partes)
 
 
@@ -69,7 +74,6 @@ def perguntas(pagina: str) -> list[tuple[str, str]] | None:
 
 
 def renderizar(itens: list[tuple[str, str]], estilo: str, ind: str, nl: str) -> str:
-    texto = lambda s: html.escape(s, quote=False)
     if estilo == "aberto":
         blocos = [f"{ind}<h3>{texto(q)}</h3>{nl}{ind}<p>{texto_com_links(a)}</p>{nl}" for q, a in itens]
         return nl + nl.join(blocos) + ind

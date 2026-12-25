@@ -32,7 +32,8 @@ spec.loader.exec_module(pagespeed)
 SITE = "https://www.sirfisher.com.br/"
 PAGINAS = {"": "Home", "cardapio/": "Cardápio", "almoco-executivo/": "Almoço executivo",
            "reservas/": "Reservas", "reveillon/": "Réveillon", "eventos/": "Eventos",
-           "fish-and-chips/": "Fish & chips", "por-do-sol/": "Pôr do sol", "como-chegar/": "Como chegar",
+           "frutos-do-mar/": "Frutos do mar", "fish-and-chips/": "Fish & chips",
+           "por-do-sol/": "Pôr do sol", "como-chegar/": "Como chegar",
            "guia/beira-mar/": "Guia Beira-Mar", "en/": "Home EN", "conheca/": "Conheça"}
 SEO_FORA = {"conheca/"}  # noindex: pagina de entrada dos anuncios
 LIMITE_DESEMPENHO = 80

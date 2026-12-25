@@ -1,6 +1,30 @@
 .editorial-brand,
 .editorial-nav { display: none; }
 .editorial-copy { display: contents; }
+.sem-quebra { white-space: nowrap; }
+.editorial-intro .hero + .board > h1:first-child { padding-top: 20px; }
+
+/* Pratos escritos por tools/cardapio/pratos.py. O cartão (ou a linha) inteiro
+   abre o prato no cardápio. */
+.menu__item, .prato { position: relative; }
+.sec :is(.menu__name, .prato__nome) { margin: 0; font-size: 1.04rem; line-height: 1.25; }
+:is(.menu__name, .prato__nome) a { text-decoration: none; }
+:is(.menu__name, .prato__nome) a::after { content: ""; position: absolute; inset: 0; }
+:is(.menu__item, .prato):hover :is(.menu__name, .prato__nome) a { text-decoration: underline; }
+.sec .pratos { margin: 18px 0 0; padding: 0; list-style: none; }
+.sec .prato {
+  display: grid; grid-template: auto 1fr / 96px minmax(0, 1fr) auto; gap: 4px 14px;
+  margin: 0; padding: 14px 0; border-top: 1px solid var(--hairline);
+}
+.prato picture { grid-row: 1 / 3; }
+.prato img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; background: var(--hairline); }
+.prato__preco { font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--on-card); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sec .prato__desc { grid-column: 2 / 4; margin: 0; font-size: 0.87rem; line-height: 1.5; }
+.sec .menu__desc { margin: 0; }
+.sec .menu + .nota { margin: 16px 0 0; }
+.dupla { margin-bottom: 14px; }
+.sec .dupla h3 { margin: 16px 0 4px; }
+.sec .dupla p { margin: 0; }
 
 @media (min-width: 700px) {
   body:has(> .shell--editorial) { --conteudo: 1120px; --calha: 32px; }
@@ -69,8 +93,13 @@
   .shell--editorial .sec > .btn { width: fit-content; }
   .shell--editorial .sec a:not(.btn) { overflow-wrap: anywhere; }
   .shell--editorial .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 20px 0; }
+  .shell--editorial .menu:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .shell--editorial .menu__body { grid-template-columns: minmax(0, 1fr) auto; }
   .shell--editorial .menu p { font-size: 0.94rem; margin: 0; }
+  .shell--editorial .actions { padding-left: 0; padding-right: 0; }
+  .shell--editorial .sec .pratos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; max-width: none; }
+  .shell--editorial .sec .prato__desc { font-size: 0.94rem; }
+  .shell--editorial .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; }
   .shell--editorial .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding: 0; margin-top: 46px; }
   .shell--editorial .links__label { grid-column: 1 / -1; }
   .shell--editorial .foot { margin-top: 48px; }
@@ -88,6 +117,7 @@
   .editorial-intro .hero { grid-column: 2; grid-row: 1; }
   .editorial-intro .hero__img { height: auto; aspect-ratio: 4 / 3; }
   .editorial-intro .board { grid-column: 1; grid-row: 1; }
+  .editorial-intro .hero + .board > h1:first-child { padding-top: 0; }
   .editorial-intro .eyebrow { margin-top: 0; }
   .editorial-intro__lead { grid-column: 1; grid-row: 1; }
   .editorial-intro--guide h1 span { white-space: nowrap; }
@@ -109,4 +139,5 @@
   .editorial-copy { display: block; }
   .shell--editorial .editorial-split > :is(.wide, .grid) { margin: 0; }
   .shell--editorial .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shell--editorial .menu:has(> :last-child:nth-child(3)) { gap: 20px; }
 }
