@@ -460,6 +460,7 @@ os agregados de reservas estao documentados em
 Os eventos de clique existentes recebem `cta_position`, definido explicitamente
 por `data-position` no HTML. Home PT/EN, Conheça e páginas de descoberta usam
 posições como `topo`, `abertura`, `pratos`, `reservas`, `visita` e `rodape`.
+O rodapé comum das páginas (`tools/rodape/sincronizar_rodape.py`) usa `rodape_site`.
 No cardápio, os links finais usam `cardapio_rodape`. Nomes de eventos, campanhas,
 carregador adiado e QR impresso permanecem os mesmos.
 

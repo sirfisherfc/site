@@ -8,7 +8,7 @@ class LinksFaqTest(unittest.TestCase):
         self.assertEqual(
             texto_com_links("Acesse reservas.sirfisher.com.br ou sirfisher.com.br/eventos/; confira."),
             'Acesse <a href="https://reservas.sirfisher.com.br">reservas.sirfisher.com.br</a> ou '
-            '<a href="https://sirfisher.com.br/eventos/">sirfisher.com.br/eventos/</a>; confira.',
+            '<a href="https://www.sirfisher.com.br/eventos/">sirfisher.com.br/eventos/</a>; confira.',
         )
 
     def test_contatos_e_seguranca(self):
@@ -24,7 +24,7 @@ class LinksFaqTest(unittest.TestCase):
         texto = 'sirfisher.com.br/cardapio/?lang=en e +55 85 98854-4274.'
         self.assertEqual(
             texto_com_links(texto),
-            '<a href="https://sirfisher.com.br/cardapio/?lang=en">sirfisher.com.br/cardapio/?lang=en</a> e '
+            '<a href="https://www.sirfisher.com.br/cardapio/?lang=en">sirfisher.com.br/cardapio/?lang=en</a> e '
             '<a href="https://wa.me/5585988544274">+55 85 98854-4274</a>.',
         )
 

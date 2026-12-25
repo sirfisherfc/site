@@ -18,6 +18,10 @@ jobs:
           node-version: "22"
       - name: Catalogo do cardapio escrito no HTML em dia com os dados
         run: python tools/cardapio/prerenderizar.py --verificar
+      - name: Rodape comum das paginas em dia
+        run: |
+          python tools/rodape/sincronizar_rodape.py --verificar
+          python -B -m unittest discover -s tools/rodape -p 'test_*.py'
       - name: Hashes ?v= em dia com o conteudo dos assets
         run: python tools/cache/versionar_assets.py --verificar
       - name: CSP com o hash de todos os scripts de cada pagina

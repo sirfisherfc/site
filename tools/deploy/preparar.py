@@ -10,7 +10,9 @@ RAIZ = Path(__file__).resolve().parents[2]
 ARQUIVOS_PUBLICOS = {
     "404.html",
     "_headers",
+    "apple-touch-icon.png",  # Endereço que o iPhone procura sem precisar de link.
     "ed1696d31429991f6623a6aca21321e9.txt",  # Chave pública do IndexNow.
+    "favicon.ico",
     "index.html",
     "llms.txt",
     "robots.txt",

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-79X2bPimU71q2aQ4XZ9D8BrO0ntJM73U+pmLy8UdKk0=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -21,11 +21,111 @@
     }
   </script>
   <title>Página não encontrada | Sir Fisher</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12293d">
+  <script>
+    // Aplica o tema escolhido nas outras páginas antes da primeira pintura.
+    try {
+      var tema = localStorage.getItem('sf-tema');
+      if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
+    } catch (e) {}
+  </script>
+  <!-- O 404 responde em qualquer endereço: todos os caminhos partem da raiz. -->
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+  <style>
+    /* Página curta: o rodapé fica no fim da janela. */
+    .shell { display: flex; flex-direction: column; }
+    .shell > main { flex: 1; width: 100%; }
+    .board { padding-top: 22px; }
+    .ingles { margin: 10px 0 0; font-size: 0.94rem; text-align: center; }
+    @media (min-width: 700px) { .board { padding-top: 0; } .actions { padding-left: 0; padding-right: 0; } }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Página não encontrada</h1>
-    <p><a href="/">Voltar para o site do Sir Fisher</a></p>
-  </main>
+
+  <div class="shell shell--editorial">
+    <header class="editorial-header">
+      <a class="editorial-brand" href="/">Sir Fisher</a>
+    </header>
+    <main>
+      <div class="editorial-intro editorial-intro--action">
+        <div class="hero">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/por-do-sol-beira-mar-fortaleza-720.avif">
+            <source type="image/webp" srcset="/assets/img/por-do-sol-beira-mar-fortaleza-720.webp">
+            <img class="hero__img" src="/assets/img/por-do-sol-beira-mar-fortaleza-720.jpg" width="720" height="480" alt="Pôr do sol na Beira-Mar de Fortaleza, visto do Sir Fisher">
+          </picture>
+        </div>
+        <div class="board">
+          <h1>Página não encontrada</h1>
+          <p class="board__sub">O endereço pode ter mudado ou ter sido digitado com erro.</p>
+        </div>
+        <div class="actions editorial-action">
+          <a class="btn btn--primary" href="/cardapio/">Ver cardápio</a>
+          <div class="btn-pair">
+            <a class="btn btn--solid" href="/reservas/">Reservar mesa</a>
+            <a class="btn btn--ghost" href="/">Página inicial</a>
+          </div>
+          <p class="ingles" lang="en">This page does not exist. <a href="/en/" hreflang="en">Go to the English site</a>.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- rodape:inicio idioma=pt -->
+    <footer class="foot">
+      <div class="foot__flag" aria-hidden="true"></div>
+      <div class="foot__grade">
+        <div class="foot__casa">
+          <p class="foot__brand"><a href="/">Sir Fisher</a></p>
+          <p class="foot__lema">Restaurante na Beira-Mar de Fortaleza</p>
+          <address>
+            Av. Beira Mar, 3421, Meireles<br />
+            Fortaleza - CE, 60165-121<br />
+            WhatsApp <a href="https://api.whatsapp.com/send?phone=5585988544274" target="_blank" rel="noopener" data-evt="click_whatsapp" data-position="rodape_site">(85) 98854-4274</a>
+          </address>
+          <p class="foot__horas">Domingo a quinta: 9h às 22h15<br />Sexta e sábado: 9h às 23h<br />Fechado em 24 e 25 de dezembro</p>
+        </div>
+        <nav class="foot__nav" aria-label="Páginas do site">
+          <div>
+            <p>Comer e beber</p>
+            <ul>
+              <li><a href="/cardapio/" data-evt="click_menu" data-position="rodape_site">Cardápio</a></li>
+              <li><a href="/almoco-executivo/">Almoço executivo</a></li>
+              <li><a href="/fish-and-chips/">Fish and chips</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>Sua visita</p>
+            <ul>
+              <li><a href="/reservas/">Reservas</a></li>
+              <li><a href="/como-chegar/">Como chegar</a></li>
+              <li><a href="/eventos/" data-evt="click_eventos" data-position="rodape_site">Eventos e grupos</a></li>
+              <li><a href="/sobre/">Sobre o Sir Fisher</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>Beira-Mar</p>
+            <ul>
+              <li><a href="/por-do-sol/">Pôr do sol hoje</a></li>
+              <li><a href="/jardim-japones/">Jardim Japonês</a></li>
+              <li><a href="/guia/beira-mar/">Guia da Beira-Mar</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>Mais</p>
+            <ul>
+              <li><a href="https://www.instagram.com/sirfisherfc" target="_blank" rel="noopener" data-evt="click_instagram" data-position="rodape_site">Instagram</a></li>
+              <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/privacidade/">Aviso de privacidade</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </footer>
+    <!-- rodape:fim -->
+  </div>
+
 </body>
 </html>

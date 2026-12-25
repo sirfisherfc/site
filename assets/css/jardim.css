@@ -95,6 +95,7 @@
 }
 
 @media (min-width: 900px) {
+  body:has(> .shell--garden) { --conteudo: 1120px; --calha: 32px; }
   body:has(> .shell--garden)::before { content: none; }
   .shell--garden { max-width: none; box-shadow: none; }
   .shell--garden > :is(main, .links) { max-width: 1184px; margin-inline: auto; }
@@ -130,7 +131,6 @@
   .garden-sticky { display: none; }
   .shell--garden .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding: 24px 32px; }
   .shell--garden .links__label { grid-column: 1 / -1; }
-  .shell--garden .foot { padding-left: 40px; padding-right: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .garden-gallery { scroll-behavior: auto; } }

@@ -35,6 +35,7 @@ jobs:
       - name: Verificar conteúdo e preparar arquivos públicos
         run: |
           python tools/cardapio/prerenderizar.py --verificar
+          python tools/rodape/sincronizar_rodape.py --verificar
           python tools/cache/versionar_assets.py --verificar
           python tools/seguranca/csp.py --verificar
           python tools/faq/sincronizar_faq.py --verificar

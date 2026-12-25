@@ -3,6 +3,7 @@
 .editorial-copy { display: contents; }
 
 @media (min-width: 700px) {
+  body:has(> .shell--editorial) { --conteudo: 1120px; --calha: 32px; }
   body:has(> .shell--editorial)::before { content: none; }
 
   .shell--editorial {

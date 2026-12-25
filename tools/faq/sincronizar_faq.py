@@ -50,7 +50,8 @@ def texto_com_links(texto: str) -> str:
         elif "98854-4274" in rotulo:
             destino = "https://wa.me/5585988544274"
         else:
-            destino = "https://" + rotulo
+            # O dominio sem www redireciona; o link ja sai no endereco final.
+            destino = "https://" + ("www." if rotulo.startswith("sirfisher") else "") + rotulo
         partes.append('<a href="%s">%s</a>' % (
             html.escape(destino, quote=True), html.escape(rotulo, quote=False)))
         inicio = match.end()

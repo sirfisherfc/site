@@ -20,6 +20,7 @@
 
   /* A coluna vira pagina inteira: o fundo desfocado da regra generica fica
      escondido atras dela, entao nem e pintado. */
+  body:has(> .shell--home) { --conteudo: 1200px; --calha: 40px; }
   body:has(> .shell--home)::before { content: none; }
 
   .shell--home {
@@ -292,7 +293,7 @@
   .shell--home .link-row__stamp { background: var(--card); }
 
   /* ---------- Rodape ---------- */
-  .shell--home .foot { margin-top: 72px; padding: 40px var(--gut) 48px; }
+  .shell--home .foot { margin-top: 72px; padding-top: 44px; }
 }
 
 @media (min-width: 1280px) {

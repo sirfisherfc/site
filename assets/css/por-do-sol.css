@@ -141,6 +141,7 @@
 }
 
 @media (min-width: 700px) {
+  .sunset-page { --conteudo: 1120px; --calha: 32px; }
   .sunset-page::before { content: none; }
   .shell--sunset { max-width: none; box-shadow: none; }
   .sunset-nav { padding-left: max(32px, calc((100% - 1120px) / 2)); padding-right: max(88px, calc((100% - 1008px) / 2)); }
@@ -160,7 +161,7 @@
   .sunset-venue__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .sunset-venue__photo { margin-top: 0; }
   .sunset-venue__copy .place { margin-top: 0; }
-  .sunset-page .foot { margin-top: 48px; padding: 30px 32px; }
+  .sunset-page .foot { margin-top: 48px; }
   .sol-lugares { grid-template-columns: 1fr 1fr; gap: 8px 40px; }
 }
 

@@ -120,9 +120,67 @@ button[disabled] { opacity:.6; cursor:wait; }
 .info-sizes div { display:grid; gap:4px; background:#fff; border:1px solid var(--event-line); border-radius:14px; padding:14px 18px; }
 .info-sizes dt { font-weight:700; }
 .info-sizes dd { margin:0; color:#33434f; }
-.event-footer { display:flex; justify-content:center; gap:24px; padding:28px 20px 48px; font-size:.82rem; color:#66747d; }
-.event-footer p { margin:0; }
-.event-footer a { color:inherit; }
+/* Rodapé comum: as cores daqui e o trecho copiado de style.css. */
+.event-page { --page-bg:#f1eadd; --card:#fbf7ef; --on-card:var(--event-ink); --on-card-soft:#4c6274; --hairline:var(--event-line); --union:#1a4f8a; --coral:var(--event-coral); --sea:#226861; --font-display:"Fraunces",serif; --conteudo:1120px; --calha:20px; }
+/* rodape:inicio */
+/* ---------- Rodapé ----------
+   O HTML é escrito por tools/rodape/sincronizar_rodape.py, que também copia
+   este trecho para eventos.css. O fundo é o da página, o mesmo da faixa
+   "Preferências de cookies" que google-ads.js põe logo depois dele. As folhas
+   das páginas largas informam a largura do conteúdo (--conteudo) e a margem
+   lateral (--calha); sem isso vale a coluna de 460px. */
+.foot {
+  container-type: inline-size;
+  margin-top: 30px;
+  padding: 28px max(var(--calha, 22px), calc((100% - var(--conteudo, 416px)) / 2)) 14px;
+  background: var(--page-bg); border-top: 1px solid var(--hairline);
+}
+.foot__flag {
+  width: 46px; height: 5px; margin: 0 0 14px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--union) 0 33%, var(--card) 33% 66%, var(--coral) 66% 100%);
+}
+.foot__brand { margin: 0; font: 600 1.35rem/1.2 var(--font-display); color: var(--on-card); }
+.foot__brand a { color: inherit; text-decoration: none; }
+.foot__lema { margin: 2px 0 0; font-size: 0.9rem; color: var(--on-card); }
+.foot address, .foot__horas {
+  margin: 12px 0 0; font-style: normal;
+  font-size: 0.9rem; line-height: 1.6; color: var(--on-card-soft);
+}
+.foot address a { color: var(--on-card); text-underline-offset: 3px; white-space: nowrap; }
+.foot__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 26px; }
+.foot__nav p { margin: 0 0 2px; font: 600 1rem/1.3 var(--font-display); color: var(--on-card); }
+.foot__nav ul { margin: 0; padding: 0; list-style: none; }
+.foot__nav a {
+  display: block; padding: 6px 0;
+  font-size: 0.92rem; line-height: 1.35; color: var(--on-card-soft); text-decoration: none;
+}
+.foot__nav a:hover { color: var(--on-card); text-decoration: underline; text-underline-offset: 3px; }
+.foot__nav a[aria-current] { color: var(--on-card); font-weight: 600; }
+.foot a:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; border-radius: 4px; }
+.foot__legal { margin: 10px 0 0; font-size: 0.86rem; color: var(--on-card-soft); }
+.foot__legal a { color: inherit; text-underline-offset: 3px; }
+
+/* Botão que google-ads.js insere no fim do body, com moldura própria. O fundo
+   e a camada cobrem a sombra do .shell. */
+body > .sf-gads-controls {
+  position: relative; z-index: 2; background: var(--page-bg);
+  padding: 0 max(var(--calha, 22px), calc((100% - var(--conteudo, 416px)) / 2)) 26px;
+  text-align: left; color: var(--on-card-soft);
+}
+body > .sf-gads-controls .sf-gads-preferences {
+  padding: 6px 0; border: 0; color: inherit; font-size: 0.86rem;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+@container (min-width: 600px) {
+  .foot__grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 48px; }
+  .foot__nav { margin-top: 0; }
+}
+@container (min-width: 900px) {
+  .foot__grade { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .foot__nav { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+/* rodape:fim */
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 @media (min-width:700px) {
   .event-hero > div { padding:56px; }
@@ -142,6 +200,5 @@ button[disabled] { opacity:.6; cursor:wait; }
   .choice-card img { width:76px; }
   .choice-card--plain { grid-template-columns:1fr; }
   .step-actions > button { flex:1; padding-inline:12px; }
-  .event-footer { flex-direction:column; align-items:center; gap:8px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }

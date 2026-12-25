@@ -80,6 +80,7 @@
   .discovery-intro h1 { font-size: 1.7rem; }
 }
 @media (min-width: 760px) {
+  body:has(> .shell--discovery) { --conteudo: 1120px; --calha: 32px; }
   body:has(> .shell--discovery)::before { content: none; }
   .shell--discovery { max-width: none; box-shadow: none; }
   .shell--discovery > main { max-width: 1184px; margin-inline: auto; }
