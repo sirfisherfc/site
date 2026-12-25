@@ -22,6 +22,10 @@
   src: url("../fonts/fraunces.woff2?v=7234ed860a") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
+/* Fonte de reserva com a largura da Fraunces; explicacao em style.css. Aqui os
+   nomes dos pratos usam peso 700, mais largo. */
+@font-face { font-family: "Reserva G"; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular"); font-weight: 100 900; size-adjust: 110%; }
+@font-face { font-family: "Reserva N"; src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif"); font-weight: 100 900; size-adjust: 103%; }
 
 :root {
   --ink: #12293d;
@@ -44,7 +48,7 @@
   --sombra: 0 1px 2px rgba(18, 41, 61, 0.06);
   --foco: #1a4f8a;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Fraunces", "Reserva G", "Reserva N", Georgia, "Times New Roman", serif;
   /* Texto corrido na fonte do sistema (Roboto, San Francisco, Segoe): zero
      download, e a primeira pintura nao espera nem troca de fonte. A
      identidade fica nos titulos em Fraunces. */

@@ -75,7 +75,7 @@
   .editorial-intro .board { padding: 0; text-align: left; }
   .editorial-intro .eyebrow { margin: 20px 0 10px; }
   .editorial-intro .board h1 {
-    max-width: 24ch;
+    max-width: 14.75em;
     margin: 0;
     font-size: clamp(2.35rem, 4vw, 3.5rem);
     line-height: 1.08;

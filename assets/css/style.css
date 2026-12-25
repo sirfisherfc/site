@@ -16,6 +16,15 @@
   src: url("../fonts/fraunces-italic.woff2?v=13cd664e0f") format("woff2");
   font-weight: 100 900; font-style: italic; font-display: swap;
 }
+/* Ate a Fraunces chegar, a serifa do aparelho ocupa a mesma largura e o titulo
+   nao muda de linha: Georgia (iPhone e computador) e Noto Serif (Android).
+   Medidas tiradas dos titulos do site; o h1 usa o corte estreito (opsz 120). */
+@font-face { font-family: "Reserva G"; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular"); font-weight: 100 900; size-adjust: 105%; }
+@font-face { font-family: "Reserva N"; src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif"); font-weight: 100 900; size-adjust: 98%; }
+@font-face { font-family: "Reserva H1 G"; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular"); font-weight: 100 900; size-adjust: 88%; }
+@font-face { font-family: "Reserva H1 G"; src: local("Georgia Italic"), local("Gelasio Italic"); font-style: italic; font-weight: 100 900; size-adjust: 83%; }
+@font-face { font-family: "Reserva H1 N"; src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif"); font-weight: 100 900; size-adjust: 83%; }
+@font-face { font-family: "Reserva H1 N"; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); font-style: italic; font-weight: 100 900; size-adjust: 81%; }
 
 :root {
   --ink: #12293d;
@@ -37,7 +46,7 @@
   --on-card-soft: var(--ink-soft);
   --hairline: rgba(18, 41, 61, 0.16);
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Fraunces", "Reserva G", "Reserva N", Georgia, "Times New Roman", serif;
   /* Texto corrido na fonte do sistema (Roboto, San Francisco, Segoe): zero
      download, e a primeira pintura nao espera nem troca de fonte. A
      identidade fica nos titulos em Fraunces. */
@@ -213,11 +222,12 @@ a { color: inherit; }
   text-transform: uppercase; color: var(--coral); margin: 14px 0 6px;
 }
 .board h1 {
-  font-family: var(--font-display);
+  font-family: "Fraunces", "Reserva H1 G", "Reserva H1 N", Georgia, serif;
   font-weight: 600;
   font-variation-settings: "opsz" 120, "WONK" 1;
   font-size: 1.6rem; line-height: 1.16; letter-spacing: -0.01em;
-  text-wrap: balance; margin: 0 auto; max-width: 20ch; color: var(--on-card);
+  text-wrap: balance; margin: 0 auto; color: var(--on-card);
+  max-width: 12.3em; /* em, nao ch: a largura nao pode mudar com a fonte de reserva */
 }
 .board h1 em { font-style: italic; color: var(--sea); }
 .board__sub {

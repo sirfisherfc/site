@@ -1,4 +1,7 @@
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2?v=7234ed860a") format("woff2"); font-display: swap; }
+/* Fonte de reserva com a largura da Fraunces; explicacao em style.css. */
+@font-face { font-family: "Reserva G"; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular"); font-weight: 100 900; size-adjust: 105%; }
+@font-face { font-family: "Reserva N"; src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif"); font-weight: 100 900; size-adjust: 98%; }
 :root { --event-ink:#12293d; --event-coral:#b64226; --event-cream:#fbf7ef; --event-line:#d9d4ca; --event-green:#28734f; --event-yellow:#9d6412; --event-red:#a63b32; }
 * { box-sizing: border-box; }
 .event-page { margin:0; background:var(--event-cream); color:var(--event-ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
@@ -12,7 +15,7 @@
 .event-hero > div { position:relative; z-index:2; padding:40px 32px; max-width:670px; }
 .event-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .event-hero__credito { position:absolute; right:14px; top:12px; z-index:3; font-size:.72rem; line-height:1; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.75); pointer-events:none; }
-.event-hero h1 { margin:4px 0 14px; font:600 clamp(2.25rem,7vw,4.7rem)/.98 "Fraunces",serif; letter-spacing:-.035em; }
+.event-hero h1 { margin:4px 0 14px; font:600 clamp(2.25rem,7vw,4.7rem)/.98 "Fraunces","Reserva G","Reserva N",serif; letter-spacing:-.035em; }
 .event-hero p { max-width:600px; font-size:clamp(1rem,2vw,1.14rem); line-height:1.6; }
 .eyebrow { margin:0; font-size:.73rem!important; font-weight:700; letter-spacing:.19em; text-transform:uppercase; color:#f7b99e; }
 .config-card,.results { max-width:980px; margin:28px auto 70px; background:#fff; border:1px solid var(--event-line); border-radius:24px; padding:clamp(20px,4vw,42px); box-shadow:0 14px 40px rgba(18,41,61,.08); }
@@ -24,7 +27,7 @@
 .event-step { display:none; margin:0; padding:0; border:0; }
 .event-step.is-active { display:block; animation:step-in .22s ease; }
 @keyframes step-in { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
-.event-step legend { padding:0; font:600 clamp(1.75rem,5vw,2.7rem)/1.08 "Fraunces",serif; }
+.event-step legend { padding:0; font:600 clamp(1.75rem,5vw,2.7rem)/1.08 "Fraunces","Reserva G","Reserva N",serif; }
 .step-help { margin:10px 0 26px; color:#5f6b74; line-height:1.55; }
 .field-grid { display:grid; gap:16px; }
 .field-grid label { display:grid; gap:8px; font-size:.88rem; font-weight:650; }
@@ -50,11 +53,11 @@ input:focus,select:focus { outline:3px solid rgba(182,66,38,.18); border-color:v
 button[disabled] { opacity:.6; cursor:wait; }
 .form-alert { margin-top:18px; padding:13px 15px; border-radius:12px; background:#fff0ed; color:#862f25; line-height:1.45; }
 .form-alert--info { padding:18px 20px; background:#f5f2eb; color:var(--event-ink); }
-.form-alert--info strong { display:block; margin-bottom:4px; font:600 1.15rem/1.25 "Fraunces",serif; }
+.form-alert--info strong { display:block; margin-bottom:4px; font:600 1.15rem/1.25 "Fraunces","Reserva G","Reserva N",serif; }
 .form-alert--info a { display:inline-flex; margin:12px 8px 0 0; padding:10px 14px; border-radius:10px; background:var(--event-ink); color:#fff; font-weight:650; text-decoration:none; }
 .form-alert--info a + a { background:transparent; color:var(--event-ink); border:1.5px solid var(--event-ink); }
 .results-head { margin-bottom:24px; }
-.results h2 { margin:6px 0 8px; font:600 clamp(2rem,5vw,3.25rem)/1 "Fraunces",serif; }
+.results h2 { margin:6px 0 8px; font:600 clamp(2rem,5vw,3.25rem)/1 "Fraunces","Reserva G","Reserva N",serif; }
 .results-head > p:last-child { color:#5f6b74; }
 .option-grid { display:grid; gap:16px; }
 .option-card { position:relative; display:flex; flex-direction:column; min-width:0; gap:14px; border:1.5px solid var(--event-line); border-radius:18px; padding:22px; background:#fff; }
@@ -63,7 +66,7 @@ button[disabled] { opacity:.6; cursor:wait; }
 .option-card.is-selected { border-color:var(--event-coral); box-shadow:0 0 0 3px rgba(182,66,38,.12); }
 .option-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
 .option-tier { font-size:.72rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; color:#b8925a; }
-.option-card h3 { margin:0; font:600 1.35rem/1.15 "Fraunces",serif; overflow-wrap:anywhere; }
+.option-card h3 { margin:0; font:600 1.35rem/1.15 "Fraunces","Reserva G","Reserva N",serif; overflow-wrap:anywhere; }
 .option-card p { margin:0; line-height:1.5; color:#596872; }
 .option-summary { font-weight:600; color:var(--event-ink)!important; }
 .option-card ul { margin:0; padding-left:18px; color:#364954; font-size:.9rem; line-height:1.5; }
@@ -73,7 +76,7 @@ button[disabled] { opacity:.6; cursor:wait; }
 .option-drinks { display:grid; gap:3px; padding:12px 14px; border-radius:12px; background:#f5f2eb; font-size:.9rem; }
 .option-duration { font-size:.85rem; }
 .option-price { display:grid; gap:2px; margin-top:auto; border-top:1px solid #e5e1da; padding-top:14px; }
-.option-price strong { font:600 clamp(1.6rem,2.4vw,2rem)/1 "Fraunces",serif; overflow-wrap:anywhere; }
+.option-price strong { font:600 clamp(1.6rem,2.4vw,2rem)/1 "Fraunces","Reserva G","Reserva N",serif; overflow-wrap:anywhere; }
 .option-price small { color:#66747d; }
 .option-price span { margin-top:4px; font-weight:650; color:var(--event-ink); }
 .option-savings { display:grid; gap:3px; margin-top:10px; padding:10px 12px; border-radius:12px; background:#e7f3ec; color:var(--event-green); }
@@ -92,20 +95,20 @@ button[disabled] { opacity:.6; cursor:wait; }
 .risk-chip--vermelho { color:var(--event-red); background:#fce6e3; }
 .select-option { width:100%; min-height:46px; border:1.5px solid var(--event-ink); border-radius:12px; background:var(--event-ink); color:#fff; font:650 .95rem -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; cursor:pointer; white-space:normal; }
 .estimate-notice { margin:0 0 22px; padding:18px 20px; border-left:4px solid #b8925a; border-radius:12px; background:#f5f2eb; color:var(--event-ink); line-height:1.5; }
-.estimate-notice > strong { display:block; font:600 1.15rem/1.3 "Fraunces",serif; }
+.estimate-notice > strong { display:block; font:600 1.15rem/1.3 "Fraunces","Reserva G","Reserva N",serif; }
 .estimate-notice ol { margin:10px 0 0; padding-left:20px; color:#475762; font-size:.92rem; }
 .estimate-notice li { margin-bottom:4px; }
 .estimate-notice p { margin:8px 0 0; font-size:.85rem; color:#66747d; }
 .estimate-note { font-size:.8rem!important; color:#66747d!important; }
 .service-note { font-size:.82rem!important; color:var(--event-green)!important; font-weight:700; }
 .contact-card,.success-card { margin-top:28px; padding:24px; border-radius:18px; background:#f5f2eb; }
-.contact-card h3,.success-card h3 { margin:0 0 6px; font:600 1.55rem/1.15 "Fraunces",serif; }
+.contact-card h3,.success-card h3 { margin:0 0 6px; font:600 1.55rem/1.15 "Fraunces","Reserva G","Reserva N",serif; }
 .contact-card > p { margin:0 0 20px; color:#5c6972; }
 .success-wa { display:inline-flex; margin-top:12px; border-radius:12px; padding:13px 17px; background:#1d9b55; color:#fff; font-weight:700; text-decoration:none; }
 .submit-button { width:100%; margin-top:22px; }
 .honeypot { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
 .event-info { max-width:980px; margin:0 auto 56px; padding:0 clamp(4px,2vw,12px); line-height:1.6; }
-.event-info h2 { margin:44px 0 12px; font:600 clamp(1.6rem,4.4vw,2.3rem)/1.1 "Fraunces",serif; letter-spacing:-.02em; }
+.event-info h2 { margin:44px 0 12px; font:600 clamp(1.6rem,4.4vw,2.3rem)/1.1 "Fraunces","Reserva G","Reserva N",serif; letter-spacing:-.02em; }
 .event-info h2:first-child { margin-top:8px; }
 .event-info h3 { margin:22px 0 6px; font-size:1.06rem; }
 .event-info p { margin:0 0 12px; color:#33434f; }
@@ -121,7 +124,7 @@ button[disabled] { opacity:.6; cursor:wait; }
 .info-sizes dt { font-weight:700; }
 .info-sizes dd { margin:0; color:#33434f; }
 /* Rodapé comum: as cores daqui e o trecho copiado de style.css. */
-.event-page { --page-bg:#f1eadd; --card:#fbf7ef; --on-card:var(--event-ink); --on-card-soft:#4c6274; --hairline:var(--event-line); --union:#1a4f8a; --coral:var(--event-coral); --sea:#226861; --font-display:"Fraunces",serif; --conteudo:1120px; --calha:20px; }
+.event-page { --page-bg:#f1eadd; --card:#fbf7ef; --on-card:var(--event-ink); --on-card-soft:#4c6274; --hairline:var(--event-line); --union:#1a4f8a; --coral:var(--event-coral); --sea:#226861; --font-display:"Fraunces","Reserva G","Reserva N",serif; --conteudo:1120px; --calha:20px; }
 /* rodape:inicio */
 /* ---------- Rodapé ----------
    O HTML é escrito por tools/rodape/sincronizar_rodape.py, que também copia

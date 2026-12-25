@@ -131,7 +131,7 @@
   .shell--home .board h1 {
     font-size: clamp(2.5rem, 3.5vw, 3.6rem);
     line-height: 1.06; letter-spacing: -0.02em;
-    max-width: 15ch; margin: 0;
+    max-width: 9.21em; margin: 0;
   }
   .shell--home .board__sub {
     margin: 20px 0 0; max-width: 38ch;
