@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-5qzEwV9ReSlkoBP9tdUG7JX9+FEVBDkHuZ3eQ3rRaI0=' 'sha256-eeYtO0jjDO8lhpJaeqhnDE31frkH/c/5dKPoY6OXMLU=' 'sha256-CtAVokKEduIlVpaTmUfFufHny+f4dXFoqq1ekiIVVoc=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-5qzEwV9ReSlkoBP9tdUG7JX9+FEVBDkHuZ3eQ3rRaI0=' 'sha256-eeYtO0jjDO8lhpJaeqhnDE31frkH/c/5dKPoY6OXMLU=' 'sha256-xquFqFKd3+Yl9FAAbyA504hqpMk2vY4m7hgzUqXt06I=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -96,7 +96,7 @@
         "name": "Dá para fazer confraternização de fim de ano?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim, em novembro e dezembro, com exceção de 24 e 25 de dezembro, quando a casa fecha, e de 31 de dezembro, quando acontece o Réveillon do Sir Fisher, com venda por mesa. Envie a simulação com antecedência para a equipe conferir a data."
+          "text": "Sim, em novembro e dezembro. Fechamos em 24 e 25 de dezembro. Em 31/12/2026, a casa recebe a festa de Réveillon e as mesas estão esgotadas. Para outras datas, envie a simulação com antecedência para a equipe conferir a disponibilidade."
         }
       },
       {
@@ -268,7 +268,7 @@
       <div class="info-grid">
         <article>
           <h3>Confraternização de fim de ano</h3>
-          <p>Para a equipe ou para os clientes da empresa, com petiscos na recepção e almoço ou jantar em travessas para compartilhar. Em dezembro, a casa fecha nos dias 24 e 25, e o dia 31 é do <a href="../reveillon/" data-evt="click_reveillon">Réveillon</a>. Envie a simulação com antecedência para a equipe conferir a data.</p>
+          <p>Para a equipe ou para os clientes da empresa, com petiscos na recepção e almoço ou jantar em travessas para compartilhar. Fechamos em 24 e 25 de dezembro. <span data-de="2026-12-23" data-ate="2027-01-01">As mesas do <a href="../reveillon/" data-evt="click_reveillon" data-position="conteudo">Réveillon de 31/12/2026</a> estão esgotadas.</span> Envie a simulação com antecedência para consultar outras datas.</p>
         </article>
         <article>
           <h3>Evento de empresa</h3>
@@ -311,7 +311,7 @@
       <p>A simulação ainda não reserva a data. A equipe confere data, espaço, cardápio e valores e envia a proposta oficial. O evento fica confirmado com o seu aceite, o contrato e o sinal.</p>
 
       <h3>Dá para fazer confraternização de fim de ano?</h3>
-      <p>Sim, em novembro e dezembro, com exceção de 24 e 25 de dezembro, quando a casa fecha, e de 31 de dezembro, quando acontece o Réveillon do Sir Fisher, com venda por mesa. Envie a simulação com antecedência para a equipe conferir a data.</p>
+      <p>Sim, em novembro e dezembro. Fechamos em 24 e 25 de dezembro. Em 31/12/2026, a casa recebe a festa de Réveillon e as mesas estão esgotadas. Para outras datas, envie a simulação com antecedência para a equipe conferir a disponibilidade.</p>
 
       <h3>Quais bebidas podem entrar no pacote?</h3>
       <p>Há quatro opções: sem bebidas incluídas; 2 águas, refrigerantes ou sucos por convidado; 3 chopes Brahma por adulto e 1 bebida sem álcool por convidado; ou 2 chopes e 1 caipirinha ou caipiroska por adulto e 1 bebida sem álcool por convidado. O que passar da quantidade incluída vai para a comanda de cada convidado.</p>
@@ -376,7 +376,7 @@
        que um bloco confiavel inserir. async=false mantem a ordem; no fim do
        body o DOM ja esta pronto, como antes com defer. -->
   <script>
-    ['../assets/js/google-ads.js?v=a233d459f7', '../assets/js/atribuicao.js?v=c71f743e62', '../assets/js/eventos.js?v=77a489239a'].forEach(function (src) {
+    ['../assets/js/google-ads.js?v=a233d459f7', '../assets/js/atribuicao.js?v=c71f743e62', '../assets/js/eventos.js?v=454b25b36f'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src;
       s.async = false;

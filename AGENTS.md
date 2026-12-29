@@ -73,6 +73,8 @@ Páginas nos dois idiomas apontam uma para a outra com `hreflang`.
 - 02/01/2027: a `/reveillon/` passa a dizer que a festa já aconteceu.
   Combinar com o proprietário o que a página será até a próxima edição e
   tirar o Réveillon da resposta sobre feriados na home, em português e inglês.
+  Rever também o FAQ de `/eventos/`, os metadados, o `llms.txt` e a campanha
+  do atalho `/virada`. A enquete de grupos e os avisos com data somem sozinhos.
 - 03/01/2027: tirar a frase sobre 1º e 2 de janeiro do FAQ (home em português
   e inglês, `/reveillon/`) e do `llms.txt`. O aviso e os horários com
   `data-ate` somem sozinhos.

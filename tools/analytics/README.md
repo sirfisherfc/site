@@ -1,5 +1,24 @@
 # Presença no Google e medição
 
+## Réveillon Sir 2027 após o fim das vendas (28/12/2026)
+
+Os atalhos `/virada` e `/virada/` levam à programação. No GA4, filtre por
+origem e mídia da sessão `instagram / social`, campanha `reveillon_sir_2027`
+e conteúdo `esgotado`. Compare as visitas a `/reveillon/` com os cliques em
+`click_reveillon_programacao`, `click_reveillon_mapa` e `click_reveillon_regras`.
+Um cliente que já tem mesa também pode consultar esses links.
+
+Para estimar o tamanho dos grupos interessados na próxima edição, conte
+os eventos `reveillon_grupo_1_2`, `reveillon_grupo_3_4`, `reveillon_grupo_5_8`
+e `reveillon_grupo_9_mais`. A enquete é opcional e aparece até 01/01/2027
+para quem permitiu publicidade. O cookie `sf_enquete_virada_2027` guarda
+apenas que houve resposta naquele navegador e expira ao fim desse dia em
+Fortaleza. A distribuição descreve quem respondeu. Uma pessoa pode usar
+outro navegador ou apagar os cookies. A enquete não cria reserva nem fila.
+
+Para testar com o envio de dados bloqueado, execute
+`python -X utf8 tools/analytics/reveillon_browser_test.py` na raiz do site.
+
 ## Campanhas e origem das reservas (16/12/2026)
 
 Nas páginas com carregamento adiado, a visita com marcador do Google Ads,

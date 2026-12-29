@@ -93,8 +93,11 @@
     if (md === '12-24' || md === '12-25') {
       return '<strong>Fechamos em 24 e 25 de dezembro.</strong> Escolha outra data para o seu evento.';
     }
+    if (date === '2026-12-31') {
+      return '<strong>As mesas do Réveillon de 31/12/2026 estão esgotadas.</strong> Escolha outra data para o seu evento.<br><a href="../reveillon/" data-evt="click_reveillon" data-position="simulador">Ver a programação do Réveillon</a>';
+    }
     if (md === '12-31') {
-      return '<strong>Em 31/12 acontece o Réveillon do Sir Fisher.</strong> Mesas e ingressos estão no site de reservas.<br><a href="https://reservas.sirfisher.com.br/reveillon.html" data-evt="click_reveillon">Ver o Réveillon</a>';
+      return '<strong>Em 31/12 a casa recebe o Réveillon do Sir Fisher.</strong> Escolha outra data para o seu evento.';
     }
     return '';
   }
@@ -272,6 +275,18 @@
     } catch (error) { measure('event_submit_error'); alertIn('contact-alert', error.message); }
     finally { button.disabled = false; button.textContent = 'Enviar para validação'; }
   });
+
+  // Mesma janela de exibição da página inicial, no fuso do restaurante.
+  try {
+    var partes = {};
+    new Intl.DateTimeFormat('en', {
+      timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date()).forEach(function (x) { partes[x.type] = x.value; });
+    var hoje = partes.year + '-' + partes.month + '-' + partes.day;
+    document.querySelectorAll('[data-de][data-ate]').forEach(function (aviso) {
+      aviso.hidden = hoje < aviso.dataset.de || hoje > aviso.dataset.ate;
+    });
+  } catch (e) { /* Sem Intl, fica o aviso com a data completa no HTML. */ }
 
   var tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
