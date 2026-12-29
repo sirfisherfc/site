@@ -2,6 +2,28 @@
 
 ## Réveillon Sir 2027 após o fim das vendas (28/12/2026)
 
+Para comparar períodos, rode o relatório uma vez por intervalo na raiz do site.
+Use o Python que já tem as dependências de `tools/analytics/requirements.txt`.
+
+```sh
+python -X utf8 tools/analytics/reveillon_report.py --start 2026-12-14 --end 2026-12-20
+python -X utf8 tools/analytics/reveillon_report.py --start 2026-12-21 --end 2026-12-27
+python -X utf8 tools/analytics/reveillon_report.py --start 2026-12-28 --end 2027-01-01
+```
+
+O comando usa a conta de serviço local com acesso de leitura ao GA4, propriedade
+`353205396`. As datas incluem os dois dias indicados, no fuso de Fortaleza.
+O GA4 calcula o total das duas páginas em uma consulta conjunta. Quem visita
+ambas pode aparecer em cada linha individual. Use o total conjunto para
+comparar visitantes e sessões. As origens aparecem por canal da sessão.
+O comando imprime só agregados no terminal.
+
+O evento antigo `click_reveillon` indicava uma ida ao mapa quando o clique
+partia da página da festa. O relatório aplica esse filtro e mostra o novo
+evento em uma linha separada. No portal, `reveillon_sold_out_view` mede a
+exibição do aviso. A medição nova começou na noite de 28/12/2026. Um bloco
+sem eventos pode indicar que faltava medição no período.
+
 Os atalhos `/virada` e `/virada/` levam à programação. No GA4, filtre por
 origem e mídia da sessão `instagram / social`, campanha `reveillon_sir_2027`
 e conteúdo `esgotado`. Compare as visitas a `/reveillon/` com os cliques em
