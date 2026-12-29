@@ -2,19 +2,15 @@
 
 ## Disponibilidade e procura pelo Réveillon Sir 2027
 
-Desde 29/12/2026, as páginas iniciais em português e inglês, Reservas,
-Como chegar, Eventos e Réveillon consultam o mesmo mapa do portal.
-O script `assets/js/mesas-reveillon.js` lê `rv_public_event` ao abrir,
-ao voltar à aba e a cada 20 segundos com a página visível. Antes de
-anunciar esgotamento, confirma as mesas oferecidas em `rv_table_state`.
-Uma mesa em negociação pode voltar a ficar livre. Se a consulta falhar,
-o cliente pode seguir o link do mapa. Mantenha os textos estáticos e
-as prévias sem contagens ou afirmações sobre a disponibilidade.
+Em 29/12/2026, o proprietário escolheu o controle manual da última mesa.
+O site indica o bistrô para duas pessoas e encaminha o cliente ao mapa,
+sem consultar a disponibilidade. A equipe controla a venda no portal.
+O mapa confere as mesas livres para a pré-reserva. Ao encerrar a oferta,
+revise os cartões da página inicial em português e inglês e a abertura de
+`/reveillon/`. Os demais links podem continuar indicando o mapa.
 
-O aviso de disponibilidade termina no início da festa, às 20h de 31/12
-em Fortaleza. Para a próxima edição, revise as datas, o identificador do
-evento, os preços e os códigos das categorias. O parâmetro `esgotado`
-identifica o Story de 28/12 e permanece igual quando uma mesa é liberada.
+O parâmetro `esgotado` identifica o Story de 28/12. Ele permanece igual
+quando uma mesa é liberada.
 
 Para comparar períodos, rode o relatório uma vez por intervalo na raiz do site.
 Use o Python que já tem as dependências de `tools/analytics/requirements.txt`.

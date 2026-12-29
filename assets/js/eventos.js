@@ -94,7 +94,7 @@
       return '<strong>Fechamos em 24 e 25 de dezembro.</strong> Escolha outra data para o seu evento.';
     }
     if (date === '2026-12-31') {
-      return '<strong>Em 31/12/2026, a casa recebe a festa de Réveillon.</strong> Escolha outra data para o seu evento.<br><span data-rv="resumo"></span> <a href="../reveillon/" data-evt="click_reveillon" data-position="simulador">Ver mesas e programação do Réveillon</a>';
+      return '<strong>Em 31/12/2026, a casa recebe a festa de Réveillon.</strong> Escolha outra data para o seu evento.<br><a href="../reveillon/" data-evt="click_reveillon" data-position="simulador">Ver mesas e programação do Réveillon</a>';
     }
     if (md === '12-31') {
       return '<strong>Em 31/12 a casa recebe o Réveillon do Sir Fisher.</strong> Escolha outra data para o seu evento.';
@@ -109,7 +109,6 @@
         measure('event_validation_blocked', { step_number: step, reason: 'closed_date' });
         var box = document.getElementById('form-alert');
         box.innerHTML = closed;
-        if (box.querySelector('[data-rv]')) document.dispatchEvent(new Event('sf-mesas-exibir'));
         box.classList.add('form-alert--info');
         box.hidden = false;
         return false;

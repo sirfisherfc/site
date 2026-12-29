@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-i9VqRD/hNbc3z37yinjWSIgi4Bu5hDmL8WnSNi+Njvk=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-kHDEkMYXmV7vEO1NV1E/x73gSmfEVUmULM8ftUnAIvM=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -86,8 +86,6 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/editorial.css?v=cd258a58b7" />
   <style>
-    .rv-tipo { display: block; font-weight: 600; }
-    .rv-tipo.livre { color: var(--sea); }
     .editorial-action .btn--primary { margin: 10px 0 8px; }
     .editorial-action .offer .offer__title { font-family: var(--font-display); font-size: 1.15rem; color: var(--on-card); margin-bottom: 5px; }
     .virada-opcoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 680px; }
@@ -121,7 +119,7 @@
   </script>
 
   <!-- Evento (Google Search Central: structured-data/event). Preços do Lote 2.
-       mesas-reveillon.js só inclui a disponibilidade após consultar o mapa. -->
+       O visitante confere a disponibilidade no mapa do portal. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -170,9 +168,9 @@
       { "@type": "PerformingGroup", "name": "Noxus Music DJ" }
     ],
     "offers": [
-      { "@type": "Offer", "sku": "lateral", "name": "Mesa lateral (valor da mesa, cobre 8 pessoas)", "price": "3200.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
-      { "@type": "Offer", "sku": "central", "name": "Mesa central (valor da mesa, cobre 4 pessoas)", "price": "1700.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
-      { "@type": "Offer", "sku": "bistro", "name": "Bistrô (valor da mesa, 2 pessoas)", "price": "900.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" }
+      { "@type": "Offer", "name": "Mesa lateral (valor da mesa, cobre 8 pessoas)", "price": "3200.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
+      { "@type": "Offer", "name": "Mesa central (valor da mesa, cobre 4 pessoas)", "price": "1700.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
+      { "@type": "Offer", "name": "Bistrô (valor da mesa, 2 pessoas)", "price": "900.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" }
     ]
   }
   </script>
@@ -184,11 +182,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "@id": "https://www.sirfisher.com.br/reveillon/#mesas-reveillon",
         "name": "Ainda tem mesa para o Réveillon 2027 no Sir Fisher?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Confira a disponibilidade no mapa em reservas.sirfisher.com.br/reveillon. Quando a equipe libera uma mesa, ela volta a aparecer no mapa."
+          "text": "Veja as mesas livres em reservas.sirfisher.com.br/reveillon. Selecione uma delas no mapa para consultar o valor e fazer a pré-reserva."
         }
       },
       {
@@ -363,17 +360,17 @@
         </div>
 
         <header class="board">
-          <p class="eyebrow" data-de="2026-12-23" data-ate="2027-01-01" data-rv="curto">Mapa das mesas</p>
+          <p class="eyebrow" data-de="2026-12-23" data-ate="2027-01-01">Bistrô para duas pessoas</p>
           <h1>Réveillon 2027 no Sir Fisher</h1>
           <p class="board__sub">Quinta-feira, <strong>31/12/2026, das 20h às&nbsp;2h</strong>, na Beira-Mar de Fortaleza, de frente para os fogos da orla.</p>
         </header>
 
         <section class="sec editorial-action">
           <div class="offer" data-de="2026-12-23" data-ate="2027-01-01">
-            <p class="offer__title" data-rv="oferta" role="status">Consulte a disponibilidade no mapa</p>
+            <p class="offer__title">Confira se o bistrô B16 está livre no mapa</p>
             <p>Veja a <a href="#a-noite" data-evt="click_reveillon_programacao" data-position="abertura">programação</a> e as <a href="#duvidas" data-evt="click_reveillon_regras" data-position="abertura">orientações para quem reservou</a>.</p>
           </div>
-          <a class="btn btn--primary" href="https://reservas.sirfisher.com.br/reveillon?sf_origin=pagina_reveillon#mapa" data-evt="click_reveillon_mapa" data-position="abertura" data-de="2026-12-23" data-ate="2027-01-01" data-rv="mapa">Ver mapa das mesas</a>
+          <a class="btn btn--primary" href="https://reservas.sirfisher.com.br/reveillon?sf_origin=pagina_reveillon#mapa" data-evt="click_reveillon_mapa" data-position="abertura" data-de="2026-12-23" data-ate="2027-01-01">Ver mapa e fazer pré-reserva</a>
           <div class="offer" data-de="2027-01-02" data-ate="2027-12-31" hidden>
             <p class="offer__title">Esta festa já aconteceu</p>
             <p>Se houver uma próxima edição, ela será anunciada nesta página.</p>
@@ -454,9 +451,9 @@
         <p>Os preços do 2º lote são <strong>por mesa</strong> e incluem um crédito de consumação para usar no cardápio durante a festa.</p>
 
         <dl class="hours">
-          <div><dt>Mesa lateral · junto à mureta, até 8 pessoas<span class="rv-tipo" data-rv-tipo="lateral"></span></dt><dd>R$&nbsp;3.200</dd></div>
-          <div><dt>Mesa central · no salão, até 4 pessoas<span class="rv-tipo" data-rv-tipo="central"></span></dt><dd>R$&nbsp;1.700</dd></div>
-          <div><dt>Bistrô · mesa alta para 2 pessoas<span class="rv-tipo" data-rv-tipo="bistro"></span></dt><dd>R$&nbsp;900</dd></div>
+          <div><dt>Mesa lateral · junto à mureta, até 8 pessoas</dt><dd>R$&nbsp;3.200</dd></div>
+          <div><dt>Mesa central · no salão, até 4 pessoas</dt><dd>R$&nbsp;1.700</dd></div>
+          <div><dt>Bistrô · mesa alta para 2 pessoas</dt><dd>R$&nbsp;900</dd></div>
           <div><dt>Cadeira extra · lateral ou central</dt><dd>R$&nbsp;400</dd></div>
         </dl>
 
@@ -470,7 +467,7 @@
         <h2>Perguntas frequentes</h2>
         <!-- faq:inicio estilo=aberto -->
         <h3>Ainda tem mesa para o Réveillon 2027 no Sir Fisher?</h3>
-        <p>Confira a disponibilidade no mapa em <a href="https://reservas.sirfisher.com.br/reveillon">reservas.sirfisher.com.br/reveillon</a>. Quando a equipe libera uma mesa, ela volta a aparecer no mapa.</p>
+        <p>Veja as mesas livres em <a href="https://reservas.sirfisher.com.br/reveillon">reservas.sirfisher.com.br/reveillon</a>. Selecione uma delas no mapa para consultar o valor e fazer a pré-reserva.</p>
 
         <h3>O valor do Réveillon é por pessoa ou por mesa?</h3>
         <p>Por mesa. No 2º lote, a lateral custa R$&nbsp;3.200 para até 8 pessoas, com R$&nbsp;800 de consumação. A central custa R$&nbsp;1.700 para até 4 pessoas, com R$&nbsp;400 de consumação. O bistrô custa R$&nbsp;900 para 2 pessoas, com R$&nbsp;200 de consumação. Cada cadeira extra custa R$&nbsp;400 e inclui R$&nbsp;100 de consumação.</p>
@@ -626,7 +623,6 @@
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
      '../assets/js/reveillon.js?v=34953cdf3c',
-     '../assets/js/mesas-reveillon.js?v=282b53db58',
      '../assets/js/atribuicao.js?v=c71f743e62',
      '../assets/js/contador-visitas.js?v=b52f8d7f9e'].forEach(function (src) {
       var s = document.createElement('script');
