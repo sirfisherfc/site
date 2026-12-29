@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-kHDEkMYXmV7vEO1NV1E/x73gSmfEVUmULM8ftUnAIvM=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-i9VqRD/hNbc3z37yinjWSIgi4Bu5hDmL8WnSNi+Njvk=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -26,8 +26,8 @@
        competir com esta. Os preços aqui são estáticos: na troca de lote ou de
        desconto do Pix, atualize o texto, o JSON-LD e o reveillon.html do
        repositório de reservas (ver reservas/docs/HANDOFF_REVEILLON.md). -->
-  <title>Réveillon 2027 em Fortaleza · Mesas esgotadas | Sir Fisher</title>
-  <meta name="description" content="Mesas esgotadas para o Réveillon do Sir Fisher em 31/12/2026, das 20h às 2h, na Beira-Mar de Fortaleza. Veja a programação e as orientações para quem reservou." />
+  <title>Réveillon 2027 na Beira-Mar de Fortaleza | Sir Fisher</title>
+  <meta name="description" content="Réveillon do Sir Fisher em 31/12/2026, das 20h às 2h, na Beira-Mar de Fortaleza. Confira a disponibilidade no mapa das mesas, os valores e a programação." />
   <link rel="canonical" href="https://www.sirfisher.com.br/reveillon/" />
 
   <meta name="robots" content="max-image-preview:large" />
@@ -86,6 +86,10 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=0b5b9f5606" />
   <link rel="stylesheet" href="../assets/css/editorial.css?v=cd258a58b7" />
   <style>
+    .rv-tipo { display: block; font-weight: 600; }
+    .rv-tipo.livre { color: var(--sea); }
+    .editorial-action .btn--primary { margin: 10px 0 8px; }
+    .editorial-action .offer .offer__title { font-family: var(--font-display); font-size: 1.15rem; color: var(--on-card); margin-bottom: 5px; }
     .virada-opcoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 680px; }
     .virada-opcoes .btn { cursor: pointer; padding: 12px 8px; min-height: 46px; border-color: var(--on-card-soft); }
     .virada-opcoes .btn:hover { background: var(--ink); color: var(--card); }
@@ -96,13 +100,13 @@
   <meta property="og:site_name" content="Sir Fisher" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://www.sirfisher.com.br/reveillon/" />
-  <meta property="og:title" content="Réveillon 2027 em Fortaleza · Mesas esgotadas | Sir Fisher" />
-  <meta property="og:description" content="Vendas encerradas para a festa de 31/12/2026, das 20h às 2h. Veja a programação e as orientações para quem reservou." />
+  <meta property="og:title" content="Réveillon 2027 na Beira-Mar de Fortaleza | Sir Fisher" />
+  <meta property="og:description" content="Confira as mesas no mapa e veja a programação do Réveillon de 31/12/2026, das 20h às 2h, na Beira-Mar de Fortaleza." />
   <meta property="og:image" content="https://www.sirfisher.com.br/assets/img/pordosol-1200.jpg" />
   <meta property="og:image:alt" content="Pôr do sol na Beira-Mar de Fortaleza, visto do Sir Fisher" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Réveillon 2027 em Fortaleza · Mesas esgotadas | Sir Fisher" />
-  <meta name="twitter:description" content="Vendas encerradas para a festa de 31/12/2026, das 20h às 2h. Veja a programação e as orientações para quem reservou." />
+  <meta name="twitter:title" content="Réveillon 2027 na Beira-Mar de Fortaleza | Sir Fisher" />
+  <meta name="twitter:description" content="Confira as mesas no mapa e veja a programação do Réveillon de 31/12/2026, das 20h às 2h, na Beira-Mar de Fortaleza." />
   <meta name="twitter:image" content="https://www.sirfisher.com.br/assets/img/pordosol-1200.jpg" />
 
   <script type="application/ld+json">
@@ -117,14 +121,13 @@
   </script>
 
   <!-- Evento (Google Search Central: structured-data/event). Preços do Lote 2.
-       Esgotado em 23/12/2026. A disponibilidade é fixa: se uma mesa voltar à
-       venda, trocar para InStock e ajustar o aviso da abertura. -->
+       mesas-reveillon.js só inclui a disponibilidade após consultar o mapa. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Réveillon 2027 no Sir Fisher",
-    "description": "Mesas esgotadas para a virada de 2026 para 2027 no Sir Fisher, na Beira-Mar de Fortaleza. A festa vai das 20h às 2h, com música ao vivo e vista para os fogos da orla.",
+    "description": "Virada de 2026 para 2027 no Sir Fisher, na Beira-Mar de Fortaleza. A festa vai das 20h às 2h, com música ao vivo e vista para os fogos da orla.",
     "startDate": "2026-12-31T20:00:00-03:00",
     "endDate": "2027-01-01T02:00:00-03:00",
     "eventStatus": "https://schema.org/EventScheduled",
@@ -167,9 +170,9 @@
       { "@type": "PerformingGroup", "name": "Noxus Music DJ" }
     ],
     "offers": [
-      { "@type": "Offer", "name": "Mesa lateral (valor da mesa, cobre 8 pessoas)", "price": "3200.00", "priceCurrency": "BRL", "availability": "https://schema.org/SoldOut", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon.html" },
-      { "@type": "Offer", "name": "Mesa central (valor da mesa, cobre 4 pessoas)", "price": "1700.00", "priceCurrency": "BRL", "availability": "https://schema.org/SoldOut", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon.html" },
-      { "@type": "Offer", "name": "Bistrô (valor da mesa, 2 pessoas)", "price": "900.00", "priceCurrency": "BRL", "availability": "https://schema.org/SoldOut", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon.html" }
+      { "@type": "Offer", "sku": "lateral", "name": "Mesa lateral (valor da mesa, cobre 8 pessoas)", "price": "3200.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
+      { "@type": "Offer", "sku": "central", "name": "Mesa central (valor da mesa, cobre 4 pessoas)", "price": "1700.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" },
+      { "@type": "Offer", "sku": "bistro", "name": "Bistrô (valor da mesa, 2 pessoas)", "price": "900.00", "priceCurrency": "BRL", "validFrom": "2026-11-17", "url": "https://reservas.sirfisher.com.br/reveillon#mapa" }
     ]
   }
   </script>
@@ -181,10 +184,11 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "@id": "https://www.sirfisher.com.br/reveillon/#mesas-reveillon",
         "name": "Ainda tem mesa para o Réveillon 2027 no Sir Fisher?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "As mesas da festa de 31/12/2026 estão esgotadas. Encerramos as vendas. Se alguma mesa for liberada, ela aparecerá no mapa do portal de reservas."
+          "text": "Confira a disponibilidade no mapa em reservas.sirfisher.com.br/reveillon. Quando a equipe libera uma mesa, ela volta a aparecer no mapa."
         }
       },
       {
@@ -192,7 +196,7 @@
         "name": "O valor do Réveillon é por pessoa ou por mesa?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Por mesa. No 2º lote, a mesa lateral custou R$ 3.200 para até 8 pessoas, com R$ 800 de consumação. A central custou R$ 1.700 para até 4 pessoas, com R$ 400 de consumação. O bistrô custou R$ 900 para 2 pessoas, com R$ 200 de consumação. Cadeira extra: R$ 400, com R$ 100 de consumação."
+          "text": "Por mesa. No 2º lote, a lateral custa R$ 3.200 para até 8 pessoas, com R$ 800 de consumação. A central custa R$ 1.700 para até 4 pessoas, com R$ 400 de consumação. O bistrô custa R$ 900 para 2 pessoas, com R$ 200 de consumação. Cada cadeira extra custa R$ 400 e inclui R$ 100 de consumação."
         }
       },
       {
@@ -216,7 +220,7 @@
         "name": "Já reservei. Como pago o saldo da mesa?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O prazo para pagar o saldo foi 20/12/2026. Se ainda falta alguma parte, fale com a equipe pelo WhatsApp (85) 98854-4274. Aceitamos Pix e cartão. O cartão é só presencial, no restaurante, e não enviamos link de pagamento."
+          "text": "O prazo original para pagar o saldo foi 20/12/2026. Para reservas após essa data ou saldos pendentes, confirme o pagamento com a equipe pelo WhatsApp (85) 98854-4274. Aceitamos Pix e cartão. O cartão é só presencial, no restaurante, e não enviamos link de pagamento."
         }
       },
       {
@@ -359,17 +363,17 @@
         </div>
 
         <header class="board">
-          <p class="eyebrow" data-de="2026-12-23" data-ate="2027-01-01">Mesas esgotadas</p>
+          <p class="eyebrow" data-de="2026-12-23" data-ate="2027-01-01" data-rv="curto">Mapa das mesas</p>
           <h1>Réveillon 2027 no Sir Fisher</h1>
-          <p class="board__sub">Quinta-feira, <strong>31/12/2026, das 20h às 2h</strong>, na Beira-Mar de Fortaleza, de frente para os fogos da orla.</p>
+          <p class="board__sub">Quinta-feira, <strong>31/12/2026, das 20h às&nbsp;2h</strong>, na Beira-Mar de Fortaleza, de frente para os fogos da orla.</p>
         </header>
 
         <section class="sec editorial-action">
           <div class="offer" data-de="2026-12-23" data-ate="2027-01-01">
-            <p class="offer__title">Vendas encerradas</p>
-            <p>Obrigado a quem vai passar a virada com a gente! Veja a <a href="#a-noite" data-evt="click_reveillon_programacao" data-position="abertura">programação</a> e as <a href="#duvidas" data-evt="click_reveillon_regras" data-position="abertura">orientações para quem reservou</a>.</p>
-            <p>Se alguma mesa for liberada, ela aparecerá no <a href="https://reservas.sirfisher.com.br/reveillon.html?sf_origin=pagina_reveillon#mapa" data-evt="click_reveillon_mapa" data-position="abertura">mapa das mesas</a>.</p>
+            <p class="offer__title" data-rv="oferta" role="status">Consulte a disponibilidade no mapa</p>
+            <p>Veja a <a href="#a-noite" data-evt="click_reveillon_programacao" data-position="abertura">programação</a> e as <a href="#duvidas" data-evt="click_reveillon_regras" data-position="abertura">orientações para quem reservou</a>.</p>
           </div>
+          <a class="btn btn--primary" href="https://reservas.sirfisher.com.br/reveillon?sf_origin=pagina_reveillon#mapa" data-evt="click_reveillon_mapa" data-position="abertura" data-de="2026-12-23" data-ate="2027-01-01" data-rv="mapa">Ver mapa das mesas</a>
           <div class="offer" data-de="2027-01-02" data-ate="2027-12-31" hidden>
             <p class="offer__title">Esta festa já aconteceu</p>
             <p>Se houver uma próxima edição, ela será anunciada nesta página.</p>
@@ -394,7 +398,7 @@
             document.addEventListener('DOMContentLoaded', conferir);
           })();
         </script>
-          <a class="btn btn--solid" href="https://reservas.sirfisher.com.br/?sf_origin=pagina_reveillon&amp;sf_cta=abertura" target="_blank" rel="noopener" data-evt="click_reservation" data-position="abertura">
+          <a class="btn btn--ghost" href="https://reservas.sirfisher.com.br/?sf_origin=pagina_reveillon&amp;sf_cta=abertura" target="_blank" rel="noopener" data-evt="click_reservation" data-position="abertura">
             Reservar mesa para outro dia
           </a>
         </section>
@@ -447,12 +451,12 @@
 
       <section class="sec" id="mesas">
         <h2>Valores desta edição</h2>
-        <p>A venda foi <strong>por mesa</strong>, com um crédito de consumação para usar no cardápio durante a noite. Estes são os valores do 2º lote, o último vendido.</p>
+        <p>Os preços do 2º lote são <strong>por mesa</strong> e incluem um crédito de consumação para usar no cardápio durante a festa.</p>
 
         <dl class="hours">
-          <div><dt>Mesa lateral · junto à mureta, até 8 pessoas</dt><dd>R$&nbsp;3.200</dd></div>
-          <div><dt>Mesa central · no salão, até 4 pessoas</dt><dd>R$&nbsp;1.700</dd></div>
-          <div><dt>Bistrô · mesa alta para 2 pessoas</dt><dd>R$&nbsp;900</dd></div>
+          <div><dt>Mesa lateral · junto à mureta, até 8 pessoas<span class="rv-tipo" data-rv-tipo="lateral"></span></dt><dd>R$&nbsp;3.200</dd></div>
+          <div><dt>Mesa central · no salão, até 4 pessoas<span class="rv-tipo" data-rv-tipo="central"></span></dt><dd>R$&nbsp;1.700</dd></div>
+          <div><dt>Bistrô · mesa alta para 2 pessoas<span class="rv-tipo" data-rv-tipo="bistro"></span></dt><dd>R$&nbsp;900</dd></div>
           <div><dt>Cadeira extra · lateral ou central</dt><dd>R$&nbsp;400</dd></div>
         </dl>
 
@@ -466,10 +470,10 @@
         <h2>Perguntas frequentes</h2>
         <!-- faq:inicio estilo=aberto -->
         <h3>Ainda tem mesa para o Réveillon 2027 no Sir Fisher?</h3>
-        <p>As mesas da festa de 31/12/2026 estão esgotadas. Encerramos as vendas. Se alguma mesa for liberada, ela aparecerá no mapa do portal de reservas.</p>
+        <p>Confira a disponibilidade no mapa em <a href="https://reservas.sirfisher.com.br/reveillon">reservas.sirfisher.com.br/reveillon</a>. Quando a equipe libera uma mesa, ela volta a aparecer no mapa.</p>
 
         <h3>O valor do Réveillon é por pessoa ou por mesa?</h3>
-        <p>Por mesa. No 2º lote, a mesa lateral custou R$&nbsp;3.200 para até 8 pessoas, com R$&nbsp;800 de consumação. A central custou R$&nbsp;1.700 para até 4 pessoas, com R$&nbsp;400 de consumação. O bistrô custou R$&nbsp;900 para 2 pessoas, com R$&nbsp;200 de consumação. Cadeira extra: R$&nbsp;400, com R$&nbsp;100 de consumação.</p>
+        <p>Por mesa. No 2º lote, a lateral custa R$&nbsp;3.200 para até 8 pessoas, com R$&nbsp;800 de consumação. A central custa R$&nbsp;1.700 para até 4 pessoas, com R$&nbsp;400 de consumação. O bistrô custa R$&nbsp;900 para 2 pessoas, com R$&nbsp;200 de consumação. Cada cadeira extra custa R$&nbsp;400 e inclui R$&nbsp;100 de consumação.</p>
 
         <h3>Dá para ver a queima de fogos do Sir Fisher?</h3>
         <p>Sim. Da nossa orla dá para ver a queima oficial do Aterro e também as de vários clubes e hotéis da Beira-Mar.</p>
@@ -478,7 +482,7 @@
         <p>Das 20h do dia 31 de dezembro de 2026 às 2h de 1º de janeiro de 2027.</p>
 
         <h3>Já reservei. Como pago o saldo da mesa?</h3>
-        <p>O prazo para pagar o saldo foi 20/12/2026. Se ainda falta alguma parte, fale com a equipe pelo WhatsApp <a href="https://wa.me/5585988544274">(85) 98854-4274</a>. Aceitamos Pix e cartão. O cartão é só presencial, no restaurante, e não enviamos link de pagamento.</p>
+        <p>O prazo original para pagar o saldo foi 20/12/2026. Para reservas após essa data ou saldos pendentes, confirme o pagamento com a equipe pelo WhatsApp <a href="https://wa.me/5585988544274">(85) 98854-4274</a>. Aceitamos Pix e cartão. O cartão é só presencial, no restaurante, e não enviamos link de pagamento.</p>
 
         <h3>Posso levar crianças?</h3>
         <p>Sim. Crianças de colo não pagam e não contam para o mínimo da mesa. Crianças até 11 anos têm R$&nbsp;100 de desconto cada.</p>
@@ -622,6 +626,7 @@
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
      '../assets/js/reveillon.js?v=34953cdf3c',
+     '../assets/js/mesas-reveillon.js?v=282b53db58',
      '../assets/js/atribuicao.js?v=c71f743e62',
      '../assets/js/contador-visitas.js?v=b52f8d7f9e'].forEach(function (src) {
       var s = document.createElement('script');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-MMHNX4cFSWUjUEI12PBoMH1fU+WG96sckxb0Ftv0UhY=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-MMHNX4cFSWUjUEI12PBoMH1fU+WG96sckxb0Ftv0UhY=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-U465Di3RgShFAfCXzRJK9YsAmtXmJBKODbvzPiuKBQs=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -255,7 +255,7 @@
           <p class="eyebrow">Av. Beira Mar 3421 &middot; Meireles</p>
           <h1>Reservar mesa no Sir Fisher</h1>
           <p class="board__sub">Você faz a reserva gratuitamente em menos de um minuto. O restaurante não exige consumo mínimo.</p>
-          <p class="board__aviso" data-de="2026-12-23" data-ate="2027-01-01">As mesas do <a href="../reveillon/" data-evt="click_reveillon" data-position="abertura">Réveillon de 31/12/2026</a> estão esgotadas.</p>
+          <p class="board__aviso" data-de="2026-12-23" data-ate="2027-01-01"><a href="../reveillon/" data-evt="click_reveillon" data-position="abertura">Veja o mapa do Réveillon de 31/12/2026</a>. <span data-rv="resumo"></span></p>
           <p class="board__aviso" data-de="2026-12-25" data-ate="2027-01-02">Em 1º e 2 de janeiro, abrimos das 9h às 23h, por ordem de chegada, sem reservas.</p>
           <script>
             // Avisos com data: so aparecem entre data-de e data-ate (dias de
@@ -443,6 +443,7 @@
        body o DOM ja esta pronto, como antes com defer. -->
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
+     '../assets/js/mesas-reveillon.js?v=282b53db58',
      '../assets/js/atribuicao.js?v=c71f743e62',
      '../assets/js/contador-visitas.js?v=b52f8d7f9e'].forEach(function (src) {
       var s = document.createElement('script');

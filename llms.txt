@@ -25,7 +25,7 @@ Preços, horários e regras mudam: as páginas abaixo têm a informação atual 
 - [Regras de reserva](https://www.sirfisher.com.br/reservas/): como funciona, tolerância e limite de horário no mesmo dia
 - [Portal de reservas](https://reservas.sirfisher.com.br/): horários disponíveis para até dez pessoas
 - [Eventos](https://www.sirfisher.com.br/eventos/): confraternizações de empresa, aniversários e eventos de 30 a 100 pessoas sentadas, com proposta da equipe
-- [Réveillon Sir 2027](https://www.sirfisher.com.br/reveillon/): mesas esgotadas e vendas encerradas para a festa de 31/12/2026, das 20h às 2h de 01/01/2027. A página traz a programação, o mapa das mesas e as orientações para quem reservou.
+- [Réveillon Sir 2027](https://www.sirfisher.com.br/reveillon/): festa de 31/12/2026, das 20h às 2h de 01/01/2027, com programação e orientações para quem reservou. Consulte a disponibilidade atual de cada mesa no [mapa do Réveillon](https://reservas.sirfisher.com.br/reveillon#mapa).
 
 ## Beira-Mar de Fortaleza
 
