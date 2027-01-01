@@ -9,7 +9,7 @@
   - links internos que levam a um arquivo e a uma ancora existentes, sem
     parametro (?lang=en divide a pagina em dois enderecos no Google);
   - <img> com alt, width e height; JSON-LD valido, com a trilha terminando na
-    propria pagina.
+    propria pagina, disponibilidade das ofertas de eventos e data dos videos.
 
 Trecho com data-ate vencido ja some sozinho para quem visita; aqui sai so um
 aviso de que o HTML pode ser limpo.
@@ -32,6 +32,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 FORA = {"tools", "_materiais", "Fotos", "node_modules", ".git", ".github", ".githooks"}
 SITE = "https://www.sirfisher.com.br/"
 TITULO, DESCRICAO = (15, 70), (70, 200)
+FORTALEZA = timezone(timedelta(hours=-3))
+DISPONIBILIDADES = ("https://schema.org/InStock", "https://schema.org/SoldOut", "https://schema.org/PreOrder")
 
 
 class Leitor(HTMLParser):
@@ -83,6 +85,46 @@ def arquivo_da(url: str) -> Path:
     """Arquivo local servido no endereco (o Cloudflare entrega index.html nas pastas)."""
     caminho = unquote(urlsplit(url).path).lstrip("/")
     return RAIZ / (caminho + "index.html" if not caminho or caminho.endswith("/") else caminho)
+
+
+def como_lista(valor) -> list:
+    return valor if isinstance(valor, list) else [valor]
+
+
+def objetos_ld(valor):
+    """Inclui itens dentro de @graph, listas e propriedades como ImageGallery.video."""
+    for item in como_lista(valor):
+        if isinstance(item, dict):
+            yield item
+            for filho in item.values():
+                if isinstance(filho, (dict, list)):
+                    yield from objetos_ld(filho)
+
+
+def data_iso(valor) -> datetime | None:
+    try:
+        return datetime.fromisoformat(valor)
+    except (TypeError, ValueError):
+        return None
+
+
+def conferir_ofertas(evento: dict) -> list[str]:
+    erros = []
+    for i, oferta in enumerate(como_lista(evento.get("offers", []))):
+        if not isinstance(oferta, dict):
+            erros.append(f"Evento com oferta inválida em offers[{i}]")
+            continue
+        # O Google admite validFrom sem disponibilidade até a abertura das vendas.
+        if "availability" not in oferta:
+            inicio = data_iso(oferta.get("validFrom"))
+            if inicio and not inicio.tzinfo:
+                inicio = inicio.replace(tzinfo=FORTALEZA)
+            if inicio and inicio > datetime.now(FORTALEZA):
+                continue
+        if oferta.get("availability") not in DISPONIBILIDADES:
+            erros.append(f"Confira offers[{i}].availability do evento. Informe a disponibilidade "
+                         "confirmada ou retire a oferta do JSON-LD.")
+    return erros
 
 
 def conferir_pagina(url: str, p: Leitor, paginas: dict[str, Leitor], sitemap: set[str]) -> list[str]:
@@ -145,9 +187,17 @@ def conferir_pagina(url: str, p: Leitor, paginas: dict[str, Leitor], sitemap: se
         except ValueError as e:
             erros.append(f"JSON-LD invalido: {e}")
             continue
-        if dado.get("@type") == "BreadcrumbList":
-            fim = dado["itemListElement"][-1].get("item", url)
-            exigir(fim == url, f"trilha termina em {fim}")
+        for item in objetos_ld(dado):
+            tipos = como_lista(item.get("@type", []))
+            if "BreadcrumbList" in tipos:
+                fim = item["itemListElement"][-1].get("item", url)
+                exigir(fim == url, f"trilha termina em {fim}")
+            if any(isinstance(t, str) and t.endswith("Event") for t in tipos):
+                erros.extend(conferir_ofertas(item))
+            if "VideoObject" in tipos:
+                data = data_iso(item.get("uploadDate"))
+                exigir(data is not None and data.tzinfo is not None,
+                       "Informe a data, a hora e o fuso da publicação do vídeo em uploadDate.")
     return erros
 
 
@@ -180,7 +230,7 @@ def main() -> int:
         for e in dict.fromkeys(lista):
             print(f"{onde.replace(SITE, '/')}: {e}", file=sys.stderr)
             total += 1
-    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    hoje = datetime.now(FORTALEZA).date().isoformat()
     for url, p in paginas.items():
         for prazo in sorted({d for d in p.prazos if d < hoje}):
             print(f"aviso: {url.replace(SITE, '/')}: trecho com prazo ate {prazo} ja venceu e pode sair do HTML")

@@ -40,6 +40,7 @@ jobs:
           python tools/cache/versionar_assets.py --verificar
           python tools/seguranca/csp.py --verificar
           python tools/faq/sincronizar_faq.py --verificar
+          python tools/seo/verificar.py
           node tools/sol/gerar.mjs --verificar
           python tools/deploy/preparar.py "$RUNNER_TEMP/site-publico"
       - name: Publicar revisão atual do site no Cloudflare Pages

@@ -73,6 +73,14 @@ Páginas nos dois idiomas apontam uma para a outra com `hreflang`.
 A página `/reveillon/` e o atalho `/virada` conservam a memória da festa.
 As fotos e o vídeo atuais são da virada para 2027. Atualize os registros,
 o texto de agradecimento, o `ImageGallery` e o `llms.txt` após cada edição.
+Em `VideoObject.uploadDate`, inclua a hora e o fuso da primeira publicação.
+
+Se a página voltar a divulgar um `Event`, confira a disponibilidade de cada
+tipo de mesa antes de incluir a oferta no JSON-LD. Use `https://schema.org/InStock`
+para venda aberta com mesa livre, `https://schema.org/SoldOut` para esgotamento
+confirmado e `https://schema.org/PreOrder` para pré-venda. Antes da abertura,
+o Google aceita `validFrom` futuro. Se a disponibilidade depender do mapa e
+a página não acompanhar as mudanças, deixe as ofertas fora do JSON-LD.
 
 Por padrão, `var edicao = null;` em `assets/js/reveillon.js`. Somente depois
 de o proprietário confirmar a festa, preencha `{ ano, confirmada: true }`.
