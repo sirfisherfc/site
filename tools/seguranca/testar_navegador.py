@@ -29,7 +29,10 @@ RAIZ = Path(__file__).resolve().parents[2]
 PAGINAS = ["", "en/", "conheca/", "cardapio/", "almoco-executivo/", "como-chegar/", "fish-and-chips/",
            "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/", "reveillon/", "eventos/",
            "privacidade/", "frutos-do-mar/"]
-SEM_MARKETING = {"privacidade/"}
+# As vagas recebem currículos por e-mail e ficam fora da medição do restaurante.
+VAGAS = {p.parent.relative_to(RAIZ).as_posix() + "/" for p in (RAIZ / "vagas").glob("*/index.html")}
+PAGINAS.extend(sorted(VAGAS))
+SEM_MARKETING = {"privacidade/"} | VAGAS
 SEM_PIXEL_META = {"cardapio/"}
 UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/155.0.0.0 Mobile Safari/537.36")
@@ -137,7 +140,10 @@ def main() -> int:
                     problemas.append("Meta nao enviou evento")
                 if not estado["oaiq"]:
                     problemas.append("atribuicao.js nao iniciou o pixel da OpenAI")
-            if pagina not in ("eventos/", "conheca/") and not vistos["contador"]:
+            if pagina in VAGAS:
+                if sdks or any(vistos.values()):
+                    problemas.append("A vaga carregou um script de publicidade ou enviou dados de navegacao")
+            elif pagina not in ("eventos/", "conheca/") and not vistos["contador"]:
                 problemas.append("contador de visitas nao rodou")
             if pagina == "cardapio/" and not estado["itens"]:
                 problemas.append("cardapio nao montou os itens")
