@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-yRPJRT2KBb/64FKNT2ToFHWZ4h0HatM0qQYfyAhFpqc=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-wbHCAaZTh2PwiSTkIJtRaRceIaUDYUa8ZyAmjrga3Yw=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-y0GHrs5AqLe4ybIh1kG/nyJMGmPhKa3/fPkb3SP6bRw=' 'sha256-yRPJRT2KBb/64FKNT2ToFHWZ4h0HatM0qQYfyAhFpqc=' 'sha256-57iLDdkEzm9d0ICF9TWyiaEo5U73xtRpv6I6HGsXQIU=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -167,8 +167,6 @@
       }
     ],
     "specialOpeningHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-24", "validThrough": "2026-12-25" },
-      { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "02:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" },
       { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "23:00", "validFrom": "2027-01-01", "validThrough": "2027-01-02" }
     ],
     "sameAs": [
@@ -236,10 +234,10 @@
       },
       {
         "@type": "Question",
-        "name": "Is Sir Fisher open at Christmas and New Year?",
+        "name": "Is Sir Fisher open at Christmas?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We close on 24 and 25 December. On 31 December 2026 we open at 9 am. Our New Year's Eve party runs from 8 pm to 2 am. See sirfisher.com.br/reveillon/ for the seating plan and programme in Portuguese. On 1 and 2 January 2027 we open from 9 am to 11 pm for walk-ins only."
+          "text": "We close on 24 and 25 December."
         }
       },
       {
@@ -434,7 +432,6 @@
         <h1>A seafront restaurant worth a stop on the Beira-Mar.</h1>
         <p class="board__sub">Fish, prawns and Brazilian dishes at tables facing the sea.</p>
         <p class="board__proof"><a href="https://maps.google.com/?cid=11176340545794629736" target="_blank" rel="noopener" data-evt="click_reviews" data-position="abertura"><strong>★</strong> Google reviews</a></p>
-        <p class="board__aviso" data-de="2026-12-24" data-ate="2026-12-25" hidden>Closed on 24 and 25 December. We reopen on the 26th at 9 am.</p>
         <p class="board__aviso" data-de="2026-12-30" data-ate="2027-01-02" hidden>On 1 and 2 January we open from 9 am to 11 pm, walk-ins only. No bookings on these days.</p>
         <script>
           // Avisos com data: so aparecem entre data-de e data-ate (dias de
@@ -454,6 +451,8 @@
             }
             conferir();
             document.addEventListener('DOMContentLoaded', conferir);
+            window.addEventListener('pageshow', conferir);
+            document.addEventListener('visibilitychange', conferir);
           })();
         </script>
       </header>
@@ -620,8 +619,7 @@
       <section class="sec sec--cta" id="booking">
         <h2>Do I need to book?</h2>
         <p>You can book or walk in. Check available times for up to ten guests on the booking site. Same-day online bookings close at 3:30 pm, Fortaleza time; after that, service is first come, first served.</p>
-        <p data-de="2026-12-23" data-ate="2027-01-01"><strong>New Year's Eve, 31 December 2026.</strong> <a href="../reveillon/" hreflang="pt-BR" data-evt="click_reveillon" data-position="reservas">View tables and programme in Portuguese</a>.</p>
-        <p data-de="2026-12-01" data-ate="2027-01-02">On 1 and 2 January 2027 we open at 9 am and seat guests in order of arrival. There are no bookings on these days.</p>
+        <p data-de="2026-12-01" data-ate="2027-01-02" hidden>On 1 and 2 January 2027 we open at 9 am and seat guests in order of arrival. There are no bookings on these days.</p>
         <p>For groups of 11 to 29, <a href="https://api.whatsapp.com/send?phone=5585988544274" target="_blank" rel="noopener" data-evt="click_whatsapp" data-position="reservas">message the team on WhatsApp</a>. For events with 30 to 100 seated guests, <a href="../eventos/">request a proposal (in Portuguese)</a>.</p>
         <p>Small and medium-sized pets are welcome.</p>
 
@@ -656,8 +654,7 @@
           <div><dt>Sunday to Thursday</dt><dd>9:00 am – 10:15 pm</dd></div>
           <div><dt>Friday and Saturday</dt><dd>9:00 am – 11:00 pm</dd></div>
           <div><dt>24 and 25 December</dt><dd>Closed</dd></div>
-          <div data-de="2026-12-01" data-ate="2027-01-01"><dt>31 December 2026</dt><dd>9:00 am – 2:00 am on 1 January</dd></div>
-          <div data-de="2026-12-01" data-ate="2027-01-02"><dt>1–2 January</dt><dd>9:00 am – 11:00 pm, walk-ins only</dd></div>
+          <div data-de="2026-12-01" data-ate="2027-01-02" hidden><dt>1–2 January</dt><dd>9:00 am – 11:00 pm, walk-ins only</dd></div>
         </dl>
         <p class="hours-note">Times are Fortaleza local time (UTC−3, no daylight saving).</p>
 
@@ -688,8 +685,8 @@
         <h3>What are the opening hours?</h3>
         <p>Every day from 9:00 am. Sunday to Thursday until 10:15 pm, Friday and Saturday until 11:00 pm.</p>
 
-        <h3>Is Sir Fisher open at Christmas and New Year?</h3>
-        <p>We close on 24 and 25 December. On 31 December 2026 we open at 9 am. Our New Year's Eve party runs from 8 pm to 2 am. See <a href="https://www.sirfisher.com.br/reveillon/">sirfisher.com.br/reveillon/</a> for the seating plan and programme in Portuguese. On 1 and 2 January 2027 we open from 9 am to 11 pm for walk-ins only.</p>
+        <h3>Is Sir Fisher open at Christmas?</h3>
+        <p>We close on 24 and 25 December.</p>
 
         <h3>Is English spoken at Sir Fisher?</h3>
         <p>Service is mainly in Portuguese. The menu is available in English at <a href="https://www.sirfisher.com.br/en/menu/">sirfisher.com.br/en/menu/</a>, the booking site works in English, and visitors can message <a href="https://wa.me/5585988544274">+55 85 98854-4274</a> on WhatsApp before arriving.</p>
@@ -713,14 +710,6 @@
 
       <nav class="links" id="more-from-sir-fisher" aria-label="More from Sir Fisher">
         <p class="links__label">More from Sir Fisher</p>
-
-        <a class="link-row link-row--coral" data-de="2026-12-23" data-ate="2027-01-01" href="../reveillon/" hreflang="pt-BR" data-evt="click_reveillon" data-position="rodape">
-          <span class="link-row__stamp">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M17.7 6.3l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-          </span>
-          <span class="link-row__label">New Year's Eve<br>High-top for 2<span class="link-row__sub">View seating plan in Portuguese</span></span>
-          <svg class="link-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
 
         <a class="link-row link-row--sea" href="../" hreflang="pt-BR" lang="pt-BR">
           <span class="link-row__stamp">
@@ -931,6 +920,7 @@
        body o DOM ja esta pronto, como antes com defer. -->
   <script>
     ['../assets/js/google-ads.js?v=a233d459f7',
+     '../assets/js/reveillon.js?v=9112b64a4b',
      '../assets/js/atribuicao.js?v=c71f743e62',
      '../assets/js/contador-visitas.js?v=b52f8d7f9e'].forEach(function (src) {
       var s = document.createElement('script');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-U+UANV4H5JgqNqY1U/LXMKNHaZk5bqiR/A8taPIEWLA=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-IUornFGS2u1KzJ0KlcNuus7/Wyt0QB8HcmwQMCzZW84=' 'sha256-LnpgWI42cQJB3LTD/RZbleeaHf5ka5sZEYljMDY9DLA=' 'sha256-y0GHrs5AqLe4ybIh1kG/nyJMGmPhKa3/fPkb3SP6bRw=' 'sha256-jfYF8858cU3x6nTN1a0mC7//98FYiSIUpJk88KtJlDY=' 'sha256-1h8BE189pQGVj1rTNgs55wZN+dOvljCN8XFgnW32YTE=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -342,7 +342,7 @@
         <p>Reservamos parte da casa e o restante funciona por ordem de chegada. Antes de sair, consulte os horários disponíveis no portal. Para o mesmo dia, as reservas encerram às 15h30. Veja as <a href="../reservas/">regras de reserva</a>.</p>
 
         <p>A casa fecha em <strong>24 e 25 de dezembro</strong>.</p>
-        <p data-de="2026-12-01" data-ate="2027-01-01">Em 31/12/2026, abrimos às 9h e seguimos até as 2h de 01/01, com a festa de Réveillon a partir das 20h. Veja o mapa e a programação do <a href="../reveillon/" data-evt="click_reveillon" data-position="visita">Réveillon 2027 na Beira-Mar de Fortaleza</a>.</p>
+        <p data-de="2027-01-01" data-ate="2027-01-02" hidden>Em 1º e 2 de janeiro de 2027, abrimos das 9h às 23h e atendemos por ordem de chegada, sem reservas.</p>
         <script>
           // Avisos com data: so aparecem entre data-de e data-ate (dias de
           // Fortaleza, inclusive). Vencido o prazo, somem sozinhos.
@@ -361,6 +361,8 @@
             }
             conferir();
             document.addEventListener('DOMContentLoaded', conferir);
+            window.addEventListener('pageshow', conferir);
+            document.addEventListener('visibilitychange', conferir);
           })();
         </script>
 

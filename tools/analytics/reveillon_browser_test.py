@@ -1,105 +1,96 @@
-"""Testa o Réveillon com os arquivos locais. Bloqueia SDKs e envios externos.
+"""Verifica as fases do Réveillon com arquivos locais, sem tráfego externo.
 
 python -X utf8 tools/analytics/reveillon_browser_test.py
 """
+import json
 from playwright.sync_api import sync_playwright
-from google_ads_browser_test import GA, SITE, commands, events, ready, route
+from google_ads_browser_test import SITE, ready, route
 
 BASE = 'https://www.sirfisher.com.br/'
-FESTA = BASE + 'reveillon/?utm_source=instagram&utm_medium=social&utm_campaign=reveillon_sir_2027&utm_content=esgotado'
+FESTA = BASE + 'reveillon/'
+AVISOS = ('', 'en/', 'reservas/', 'como-chegar/', 'conheca/')
 
 
-def testar_sem_consultas(browser):
-    """A disponibilidade fica no portal. As seis páginas só encaminham ao mapa."""
-    ctx = browser.new_context(viewport={'width': 360, 'height': 800}, timezone_id='UTC')
+def encerrado(browser):
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, timezone_id='UTC')
     route(ctx)
     page = ctx.new_page()
     erros, consultas = [], []
     page.on('pageerror', lambda e: erros.append(str(e)))
 
     def registrar(req):
-        if '/rpc/rv_' in req.url or '/rv_table_state' in req.url or 'mesas-reveillon.js' in req.url:
+        if any(termo in req.url for termo in ('/rpc/rv_', '/rv_table_state', '.mp4')):
             consultas.append(req.url.split('?')[0])
 
     page.on('request', registrar)
-    page.clock.install(time='2026-12-29T17:00:00Z')
-    for caminho in ('', 'en/', 'reservas/', 'eventos/', 'como-chegar/', 'reveillon/'):
+    page.clock.set_fixed_time('2027-01-03T02:59:59Z')
+    for caminho in (*AVISOS, 'eventos/', 'reveillon/'):
         html = (SITE / caminho / 'index.html').read_text(encoding='utf8').lower()
-        assert not any(t in html for t in ('mesas esgotadas', 'vendas encerradas', 'sold out',
-                                            'schema.org/soldout', 'schema.org/instock', 'mesas-reveillon.js'))
+        for trecho in ('bistrô para 2', 'high-top for 2', 'b16 está livre', 'ver mapa e reservar',
+                       'reservas.sirfisher.com.br/reveillon', 'enquete-virada', '"@type": "offer"'):
+            assert trecho not in html, (caminho, trecho)
         ready(page, BASE + caminho)
-        if caminho in ('', 'en/'):
-            card = page.locator('.link-row[data-evt="click_reveillon"]')
-            assert ('High-top for 2' if caminho else 'Bistrô para 2') in card.inner_text()
-        if caminho == 'reveillon/':
-            assert 'B16' in page.locator('.offer:visible').inner_text()
-            assert 'pré-reserva' in page.locator('[data-evt="click_reveillon_mapa"]').inner_text()
-        else:
-            assert page.locator('[data-evt="click_reveillon"]:visible').count()
-        page.clock.fast_forward(65000)
-        page.evaluate("""() => {
-            window.dispatchEvent(new Event('online'));
-            document.dispatchEvent(new Event('visibilitychange'));
-            window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));
-        }""")
-        page.clock.fast_forward(25000)
+        if caminho in AVISOS:
+            assert page.locator('[data-ate="2027-01-02"]:visible').count(), caminho
+        assert not page.locator('a[data-evt^="click_reveillon"]').count()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not consultas, (caminho, consultas)
+
+    assert page.locator('main img').count() == 4
+    assert page.locator('main [data-evt="click_menu"]').get_attribute('href') == '../cardapio/'
+    video = page.locator('video')
+    assert video.evaluate("v => v.controls && v.playsInline && !v.autoplay && v.preload === 'none'")
+    for largura in (320, 390, 768, 1024, 1440):
+        page.set_viewport_size({'width': largura, 'height': 900})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if largura >= 700:
+            assert page.evaluate("""() => Math.abs(document.querySelector('.album img:last-of-type')
+                .getBoundingClientRect().bottom - document.querySelector('video').getBoundingClientRect().bottom) < 2""")
+    assert not consultas
+    video.evaluate('v => v.play()')
+    page.wait_for_function("document.querySelector('video').currentTime > 0")
+    assert consultas == [BASE + 'assets/img/reveillon-2027-praia.mp4'], consultas
+    ready(page, BASE)
+    page.clock.set_fixed_time('2027-01-03T03:00:00Z')
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+    assert not page.locator('[data-ate="2027-01-02"]:visible').count()
+    for caminho in AVISOS:
+        ready(page, BASE + caminho)
+        assert not page.locator('[data-ate="2027-01-02"]:visible').count(), caminho
+
+    ready(page, BASE + 'eventos/')
+    page.locator('input[name="date"]').fill('2027-12-31')
+    page.locator('#next-button').click()
+    mensagem = page.locator('#form-alert').inner_text()
+    assert 'Escolha outra data' in mensagem and 'Réveillon' not in mensagem
     assert not erros, erros
     ctx.close()
 
 
-def testar(browser, faixa):
-    ctx = browser.new_context(viewport={'width': 375, 'height': 812}, timezone_id='UTC')
+def futura(browser):
+    # A configuração só existe na resposta interceptada por este teste.
+    ctx = browser.new_context(timezone_id='UTC')
     route(ctx)
+    script = (SITE / 'assets/js/reveillon.js').read_text(encoding='utf8')
+    config = {'ano': 2028, 'confirmada': True,
+              'vendas': '2027-10-15T09:00:00-03:00', 'corte': '2027-12-31T20:00:00-03:00'}
+    ctx.route('**/assets/js/reveillon.js*', lambda r: r.fulfill(
+        body=script.replace('var edicao = null;', 'var edicao = ' + json.dumps(config) + ';'),
+        content_type='text/javascript'))
     page = ctx.new_page()
-    page.clock.set_fixed_time('2026-12-29T01:00:00Z')
-    ready(page, FESTA)
-    assert 'Bistrô' in page.locator('.eyebrow').text_content()
-    assert page.locator('.eyebrow').bounding_box()['y'] < 500
-    assert page.locator('a[data-evt="click_reveillon_mapa"]').get_attribute('href').endswith('#mapa')
-    enquete = page.locator('#proxima-virada')
-    assert enquete.is_hidden()
-    page.locator('.sf-gads-deny').click()
-    assert enquete.is_hidden()
-    page.locator('.sf-gads-preferences').click()
-    page.locator('.sf-gads-allow').click()
-    assert enquete.is_visible()
-    assert not any(c['name'] == 'sf_enquete_virada_2027' for c in ctx.cookies())
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    for destino in ('programacao', 'regras'):
-        evento = 'click_reveillon_' + destino
-        page.locator('.offer a[data-evt="' + evento + '"]').click()
-        assert len(events(page, evento)) == 1
-    botao = enquete.locator('button[value="' + faixa + '"]')
-    botao.click()
-    botao.dispatch_event('click')
-    assert 'Obrigado!' in enquete.locator('[role="status"]').inner_text()
-    respostas = [c for c in commands(page) if c and c[0] == 'event' and c[1].startswith('reveillon_grupo_')]
-    assert respostas == [['event', 'reveillon_grupo_' + faixa, {'send_to': GA}]], respostas
-    marca = next(c for c in ctx.cookies() if c['name'] == 'sf_enquete_virada_2027')
-    assert marca['value'] == '1' and marca['secure'] and marca['path'] == '/reveillon/'
-    ready(page, FESTA)
-    assert enquete.is_hidden()
-    if faixa == '1_2':
-        ready(page, BASE + 'eventos/')
-        for ano in ('2026', '2027'):
-            page.locator('input[name="date"]').fill(ano + '-12-31')
-            page.locator('#next-button').click()
-            mensagem = page.locator('#form-alert').inner_text()
-            assert 'esgotadas' not in mensagem
-            assert ('Ver mesas e programação' in mensagem) == (ano == '2026'), mensagem
-            assert 'Escolha outra data' in mensagem
-        page.clock.set_fixed_time('2027-01-02T02:59:59Z')
+    for data, destino in [('2027-09-01T02:59:59Z', None), ('2027-09-01T03:00:00Z', '/whatsapp/'),
+                           ('2027-10-15T12:00:00Z', 'https://reservas.sirfisher.com.br/reveillon?evento=reveillon-2028#mapa'),
+                           ('2027-12-31T23:00:00Z', None)]:
+        page.clock.set_fixed_time(data)
         ready(page, FESTA)
-        assert page.locator('.eyebrow').is_visible()
-        page.clock.set_fixed_time('2027-01-02T03:00:00Z')
-        ready(page, FESTA)
-        assert page.locator('.eyebrow').is_hidden() and enquete.is_hidden()
-        assert page.locator('.offer:visible').inner_text().startswith('Esta festa já aconteceu')
-        for caminho in ('', 'en/', 'reservas/', 'eventos/'):
+        links = page.locator('#proxima a')
+        if destino:
+            assert links.get_attribute('href') == destino
+        else:
+            assert not links.count()
+        for caminho in ('', 'en/'):
             ready(page, BASE + caminho)
-            assert not page.locator('a[data-evt="click_reveillon"]:visible').count()
+            assert page.locator('a[href="/reveillon/"]').count() == int(bool(destino)), caminho
     ctx.close()
 
 
@@ -109,8 +100,7 @@ if __name__ == '__main__':
         assert [r for r in regras if r and r[0] == atalho] == [[atalho, FESTA, '302']]
     with sync_playwright() as playwright:
         navegador = playwright.chromium.launch(channel='msedge', headless=True)
-        testar_sem_consultas(navegador)
-        for grupo in ('1_2', '3_4', '5_8', '9_mais'):
-            testar(navegador, grupo)
+        encerrado(navegador)
+        futura(navegador)
         navegador.close()
-    print('OK: seis páginas sem consultas de mesas, atalhos, avisos, simulador, virada de data em Fortaleza, cliques e quatro faixas com consentimento.')
+    print('OK: sete páginas, atalhos, avisos em Fortaleza, simulador, galeria, vídeo e próximas fases.')

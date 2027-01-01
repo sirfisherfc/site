@@ -68,16 +68,31 @@ Páginas nos dois idiomas apontam uma para a outra com `hreflang`.
 - `assets/js/google-ads.js` é igual a `reservas/assets/js/google-ads.js`:
   mude os dois juntos.
 
+## Réveillon
+
+A página `/reveillon/` e o atalho `/virada` conservam a memória da festa.
+As fotos e o vídeo atuais são da virada para 2027. Atualize os registros,
+o texto de agradecimento, o `ImageGallery` e o `llms.txt` após cada edição.
+
+Por padrão, `var edicao = null;` em `assets/js/reveillon.js`. Somente depois
+de o proprietário confirmar a festa, preencha `{ ano, confirmada: true }`.
+O ano é aquele que a festa recebe. A partir de 1º de setembro do ano
+anterior, as páginas iniciais voltam a apresentar o atalho da festa e a
+página abre o WhatsApp para os interessados. A equipe recebe as mensagens
+diretamente, sem cadastro ou reserva automática.
+
+Quando o portal estiver pronto e as datas forem autorizadas, acrescente
+`vendas` e `corte` em formato ISO com fuso de Fortaleza (`-03:00`). Nesse
+intervalo o link muda para o mapa da edição `reveillon-ANO`. Confira o
+slug e os horários com o portal. No instante do corte, a página volta à
+galeria e os atalhos das páginas iniciais somem. Se a casa suspender a
+divulgação, volte a `null` e publique. Para testar os estados sem criar
+reservas, rode `python -X utf8 tools/analytics/reveillon_browser_test.py`.
+
 ## Datas para revisar
 
-- 02/01/2027: a `/reveillon/` passa a dizer que a festa já aconteceu.
-  Combinar com o proprietário o que a página será até a próxima edição e
-  tirar o Réveillon da resposta sobre feriados na home, em português e inglês.
-  Rever também o FAQ de `/eventos/`, os metadados, o `llms.txt` e a campanha
-  do atalho `/virada`. A enquete de grupos e os avisos com data somem sozinhos.
-- 03/01/2027: tirar a frase sobre 1º e 2 de janeiro do FAQ (home em português
-  e inglês, `/reveillon/`) e do `llms.txt`. O aviso e os horários com
-  `data-ate` somem sozinhos.
+- 03/01/2027: os avisos de 1º e 2 de janeiro expiram sozinhos. Em manutenção
+  posterior, retire os blocos datados e os horários especiais já vencidos.
 - 01/02/2027: acaba a pausa do "executivo em dobro". O texto dela continua
   no FAQ da home e do almoço, na faixa da oferta e no `og:description` do
   `almoco-executivo/`.

@@ -1,46 +1,53 @@
-// Enquete opcional. A marca expira ao fim de 01/01 em Fortaleza e não contém
-// a faixa escolhida. Cada faixa tem seu próprio evento no relatório do GA4.
+// Preencher apenas para uma edição confirmada. Formato e validação em AGENTS.md.
 (function () {
   'use strict';
-  var secao = document.getElementById('proxima-virada');
-  var enquete = document.getElementById('enquete-virada');
-  var fim = new Date('2027-01-02T00:00:00-03:00');
-  var marca = 'sf_enquete_virada_2027=1';
+  var edicao = null;
+  if (!edicao || edicao.confirmada !== true || !Number.isInteger(edicao.ano)) return;
 
-  function respondeu() {
-    return document.cookie.split(/;\s*/).indexOf(marca) !== -1;
-  }
+  var ano = edicao.ano;
+  var inicio = Date.parse((ano - 1) + '-09-01T00:00:00-03:00');
+  var fim = Date.parse(ano + '-01-01T00:00:00-03:00');
+  var vendas = Date.parse(edicao.vendas);
+  var corte = Date.parse(edicao.corte);
+  var mapa = vendas >= inicio && vendas < corte && corte <= fim;
+  // Um intervalo incompleto ou inválido não deve reativar a divulgação.
+  if ((edicao.vendas || edicao.corte) && !mapa) return;
+  var limite = mapa ? corte : fim;
+  var proxima = document.querySelector('#proxima');
+  var texto = proxima && proxima.textContent;
+  var chamada = document.querySelector('.links__label');
+  var en = document.documentElement.lang === 'en';
+  var link = document.createElement('a');
+  var timer;
 
   function atualizar() {
-    var autorizado = window.sfGoogleAds && window.sfGoogleAds.getChoice() === 'granted' &&
-      typeof window.gtag === 'function' && !window['ga-disable-G-F40Z5Y9QT6'];
-    try {
-      secao.hidden = !autorizado || Date.now() >= fim || !navigator.cookieEnabled ||
-        (!enquete.hidden && respondeu());
-    } catch (e) { secao.hidden = true; }
+    clearTimeout(timer);
+    var agora = Date.now();
+    link.remove();
+    if (proxima) proxima.textContent = texto;
+    if (!(agora < limite)) return;
+    var abrirMapa = mapa && agora >= vendas;
+    var alvo = agora < inicio ? inicio : mapa && agora < vendas ? vendas : limite;
+    timer = setTimeout(atualizar, Math.min(alvo - agora, 2147483647));
+    if (agora < inicio) return;
+    if (proxima) {
+      proxima.textContent = 'Réveillon ' + ano + ' confirmado. ';
+      link.href = abrirMapa ? 'https://reservas.sirfisher.com.br/reveillon?evento=reveillon-' + ano + '#mapa' : '/whatsapp/';
+      link.textContent = abrirMapa ? 'Consultar mesas no mapa' : 'Tenho interesse na festa';
+      link.dataset.evt = abrirMapa ? 'click_reveillon_mapa' : 'click_whatsapp';
+      link.dataset.position = 'abertura';
+      proxima.appendChild(link);
+    } else if (chamada) {
+      link.href = '/reveillon/';
+      link.hreflang = 'pt-BR';
+      link.className = 'link-row';
+      link.dataset.evt = 'click_reveillon';
+      link.dataset.position = 'rodape';
+      link.textContent = en ? "New Year's Eve " + (ano - 1) + ' (in Portuguese)' : 'Réveillon ' + ano + ' no Sir Fisher';
+      chamada.after(link);
+    }
   }
 
-  enquete.addEventListener('click', function (ev) {
-    var faixa = ev.target.value;
-    if (['1_2', '3_4', '5_8', '9_mais'].indexOf(faixa) === -1) return;
-    atualizar();
-    if (secao.hidden || secao.parentElement.hidden || enquete.hidden) return;
-    enquete.hidden = true;
-    var aviso = secao.querySelector('[role="status"]');
-    try {
-      var restante = Math.ceil((fim - Date.now()) / 1000);
-      document.cookie = marca + '; Path=/reveillon/; Max-Age=' + restante + '; SameSite=Lax; Secure';
-      if (respondeu()) {
-        window.gtag('event', 'reveillon_grupo_' + faixa);
-        aviso.textContent = 'Obrigado! Sua resposta ajuda a planejar a próxima edição.';
-        return;
-      }
-    } catch (e) { /* Cookies bloqueados ou medição indisponível. */ }
-    aviso.textContent = 'Não foi possível registrar a resposta neste navegador.';
-  });
-
-  window.addEventListener('sf-advertising-consent', atualizar);
-  window.addEventListener('pageshow', atualizar);
-  window.addEventListener('focus', atualizar);
   atualizar();
+  window.addEventListener('pageshow', atualizar);
 })();

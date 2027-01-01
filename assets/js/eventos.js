@@ -93,11 +93,8 @@
     if (md === '12-24' || md === '12-25') {
       return '<strong>Fechamos em 24 e 25 de dezembro.</strong> Escolha outra data para o seu evento.';
     }
-    if (date === '2026-12-31') {
-      return '<strong>Em 31/12/2026, a casa recebe a festa de Réveillon.</strong> Escolha outra data para o seu evento.<br><a href="../reveillon/" data-evt="click_reveillon" data-position="simulador">Ver mesas e programação do Réveillon</a>';
-    }
     if (md === '12-31') {
-      return '<strong>Em 31/12 a casa recebe o Réveillon do Sir Fisher.</strong> Escolha outra data para o seu evento.';
+      return '<strong>O dia 31 de dezembro está indisponível para eventos particulares.</strong> Escolha outra data para o seu evento.';
     }
     return '';
   }
@@ -276,18 +273,6 @@
     finally { button.disabled = false; button.textContent = 'Enviar para validação'; }
   });
 
-  // Mesma janela de exibição da página inicial, no fuso do restaurante.
-  try {
-    var partes = {};
-    new Intl.DateTimeFormat('en', {
-      timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).formatToParts(new Date()).forEach(function (x) { partes[x.type] = x.value; });
-    var hoje = partes.year + '-' + partes.month + '-' + partes.day;
-    document.querySelectorAll('[data-de][data-ate]').forEach(function (aviso) {
-      aviso.hidden = hoje < aviso.dataset.de || hoje > aviso.dataset.ate;
-    });
-  } catch (e) { /* Sem Intl, fica o aviso com a data completa no HTML. */ }
-
   var tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   form.elements.date.min = tomorrow.toISOString().slice(0, 10);
@@ -296,7 +281,7 @@
     var link = event.target.closest ? event.target.closest('a[data-evt]') : null;
     if (!link) return;
     var name = link.getAttribute('data-evt');
-    if (['click_reveillon', 'click_reservation', 'click_menu', 'click_whatsapp'].indexOf(name) !== -1) measure(name);
+    if (['click_reservation', 'click_menu', 'click_whatsapp'].indexOf(name) !== -1) measure(name);
   }, { passive: true });
   measure('event_form_view');
   showStep(1);
