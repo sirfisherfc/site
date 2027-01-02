@@ -30,7 +30,7 @@ PAGINAS = ["", "en/", "conheca/", "cardapio/", "almoco-executivo/", "como-chegar
            "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/", "reveillon/", "eventos/",
            "privacidade/", "frutos-do-mar/"]
 # As vagas recebem currículos por e-mail e ficam fora da medição do restaurante.
-VAGAS = {p.parent.relative_to(RAIZ).as_posix() + "/" for p in (RAIZ / "vagas").glob("*/index.html")}
+VAGAS = {p.parent.relative_to(RAIZ).as_posix() + "/" for p in (RAIZ / "vagas").rglob("index.html")}
 PAGINAS.extend(sorted(VAGAS))
 SEM_MARKETING = {"privacidade/"} | VAGAS
 SEM_PIXEL_META = {"cardapio/"}

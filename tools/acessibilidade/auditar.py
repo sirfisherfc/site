@@ -35,6 +35,7 @@ PAGINAS = ["", "en/", "conheca/", "cardapio/", "en/menu/", "almoco-executivo/", 
            "frutos-do-mar/",
            "fish-and-chips/", "en/fish-and-chips/", "guia/beira-mar/", "por-do-sol/", "reservas/",
            "reveillon/", "eventos/", "privacidade/", "qr/", "sobre/", "jardim-japones/"]
+PAGINAS.extend(sorted(p.parent.relative_to(RAIZ).as_posix() + "/" for p in (RAIZ / "vagas").rglob("index.html")))
 AXE = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"
 TELAS = {"celular": {"width": 412, "height": 915}, "desktop": {"width": 1350, "height": 900}}
 

@@ -1,0 +1,159 @@
+/* Trabalhe conosco. O tema, as fontes e os controles básicos vêm de style.css. */
+body { background: var(--card); }
+body::before { content: none; }
+.largura { width: min(1120px, 100% - 80px); margin-inline: auto; }
+svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 550; line-height: 1.1; letter-spacing: -.03em; }
+h2 { font-size: clamp(2rem, 3.35vw, 3rem); }
+p { text-wrap: pretty; }
+a { text-underline-offset: 4px; }
+::selection { background: #ffd592; color: #12293d; }
+:focus-visible, .topo .theme-toggle:focus-visible { outline: 3px solid var(--sea); outline-offset: 4px; }
+section { scroll-margin-top: 16px; }
+.topo, .marca, nav, .base { display: flex; align-items: center; }
+.topo { padding-block: 16px; border-bottom: 1px solid var(--hairline); gap: 32px; }
+.marca {
+  margin-right: auto; gap: 10px; text-decoration: none;
+  font: 600 1.45rem/1.1 var(--font-display); letter-spacing: -.035em;
+}
+.marca img { background: var(--paper); border-radius: 7px; padding: 2px; }
+nav { gap: 32px; }
+nav a { font-size: .96rem; font-weight: 550; text-decoration: none; padding-block: 8px; }
+nav a:hover { text-decoration: underline; }
+.topo .theme-toggle {
+  position: static; color: var(--on-card); background: none; opacity: 1;
+  width: 40px; height: 40px; border-color: var(--hairline);
+}
+.topo .theme-toggle:hover { background: var(--card-2); }
+.abertura { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 42px 52px; }
+.chamada { padding-right: 40px; }
+h1 {
+  font-family: "Fraunces", "Reserva H1 G", "Reserva H1 N", Georgia, serif;
+  font-size: clamp(3.4rem, 6.4vw, 5.7rem); line-height: .99; font-weight: 530;
+  font-variation-settings: "opsz" 120; letter-spacing: -.04em;
+}
+h1 em { display: block; color: var(--coral); font-weight: 500; }
+.chamada p { max-width: 38ch; font-size: clamp(1.065rem, 1.6vw, 1.28rem); line-height: 1.45; margin-top: 25px; }
+.endereco { display: inline-flex; align-items: center; gap: 7px; color: var(--sea); font-weight: 600; margin-top: 15px; }
+.servico { position: relative; }
+.servico picture { display: block; overflow: hidden; border-radius: 50% 50% 16px 16px / 25% 25% 16px 16px; }
+.servico img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+.ondas {
+  position: absolute; right: 21px; bottom: 16px; width: 74px; height: 38px;
+  stroke: #fff3d8; stroke-width: 4.5;
+}
+.oportunidades { padding-block: 36px 56px; border-top: 1px solid var(--hairline); }
+.posto {
+  display: grid; grid-template-columns: 1fr 1fr max-content; gap: 0 30px;
+  align-items: start; margin-top: 26px;
+}
+h3 { font-size: clamp(1.65rem, 2.4vw, 2.05rem); }
+.contrato { color: var(--on-card-soft); margin-top: 10px; }
+.condicoes p + p { margin-top: 4px; }
+.condicoes strong { font-size: 1.1rem; }
+.btn { width: fit-content; padding: 13px 24px; box-shadow: none; gap: 18px; border-radius: 12px; }
+.posto .btn { margin-top: 5px; }
+details { grid-column: 1 / -1; margin-top: 5px; }
+summary {
+  display: flex; align-items: center; gap: 9px; width: fit-content;
+  padding-block: 10px; cursor: pointer; font-weight: 600; color: var(--sea); list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+details[open] summary svg { transform: rotate(180deg); }
+details ul {
+  columns: 2; column-gap: 52px; margin: 6px 0 0; padding: 16px 36px;
+  border: 1px solid var(--hairline); border-radius: 12px;
+}
+details li { break-inside: avoid; padding: 5px 0; }
+details li::marker { color: var(--sea); }
+.banco { background: #112e3a; color: #fff3dd; }
+.envio { display: grid; grid-template-columns: 1fr 1fr; padding-block: 58px; }
+.envio h2 { margin-bottom: 22px; }
+.envio > div:first-child { padding-right: 50px; }
+.envio p { max-width: 40ch; font-size: 1.08rem; }
+.envio p + p { margin-top: 13px; }
+.envio strong { color: #ffca7e; font-weight: 650; }
+.candidatura { width: 100%; max-width: 480px; justify-self: end; }
+.candidatura label { display: block; font-weight: 600; margin-bottom: 8px; }
+.candidatura select {
+  border: 1px solid #86a5a9; border-radius: 10px; width: 100%; padding: 12px;
+  color: inherit; background: #173b48; cursor: pointer; font: inherit;
+}
+.candidatura p { font-size: 1rem; margin: 14px 0 18px; max-width: none; color: #e0e6de; }
+.candidatura .btn { background: #f8bf6a; color: #12293d; width: 100%; gap: 10px; }
+.candidatura .btn:hover { background: #ffcf89; }
+.candidatura :focus-visible { outline-color: #ffcf89; }
+.contato { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 12px; margin-top: 12px; }
+.contato span { overflow-wrap: anywhere; user-select: all; }
+.contato button {
+  cursor: pointer; padding: 8px 0; color: inherit; background: transparent; border: 0;
+  font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}
+.contato button:hover, #aviso { color: #ffca7e; }
+#aviso { display: block; font-size: .92rem; min-height: 1.5em; }
+.base { justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 24px; }
+.base nav { flex-wrap: wrap; gap: 4px 24px; }
+.base nav a, .base small { font-size: .9rem; color: var(--on-card-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes entrada { from { transform: translateY(8px); opacity: .65; } }
+  @keyframes mar { from { clip-path: inset(0 100% 0 0); } }
+  [data-enter] { animation: entrada .6s cubic-bezier(.16,1,.3,1); }
+  .ondas { animation: mar .65s .18s ease-out backwards; }
+  .servico img { transition: transform .45s ease-out; }
+  .servico picture:hover img { transform: scale(1.025); }
+  .btn svg, summary svg { transition: transform .2s ease-out; }
+  .btn:hover svg { transform: translateX(3px); }
+}
+@media (max-width: 979px) {
+  .posto { grid-template-columns: 1fr max-content; row-gap: 12px; }
+  .posto .btn { grid-row: 1; grid-column: 2; }
+  .condicoes { grid-column: 1 / -1; }
+  details { margin-top: 0; }
+  .chamada { padding-right: 24px; }
+  .servico img { aspect-ratio: 1.18; }
+  .ondas { width: 54px; right: 14px; bottom: 8px; }
+}
+@media (max-width: 759px) {
+  .largura { width: calc(100% - 40px); }
+  .topo { padding-block: 11px; gap: 14px; }
+  .marca { gap: 6px; font-size: 1.15rem; }
+  .marca img { width: 34px; height: 36px; }
+  .topo nav a { font-size: .875rem; }
+  .topo nav a:first-child { display: none; }
+  .topo .theme-toggle { width: 36px; height: 36px; }
+  .abertura { grid-template-columns: auto; gap: 24px; padding: 26px 0 32px; }
+  .chamada { padding-right: 0; }
+  h1 { font-size: clamp(2.9rem, 13vw, 4rem); }
+  h1 em { white-space: nowrap; }
+  .chamada p { font-size: 1.03rem; margin-top: 14px; }
+  .endereco { font-size: .95rem; margin-top: 10px; }
+  .servico img { aspect-ratio: 2.22; object-position: 50% 55%; }
+  .ondas { right: 10px; width: 44px; bottom: 4px; }
+  .servico picture { border-radius: 50% 50% 12px 12px / 21% 21% 12px 12px; }
+  .oportunidades { padding-block: 23px 32px; }
+  .posto { margin-top: 20px; gap: 12px; }
+  .envio { grid-template-columns: 1fr; gap: 26px; padding-block: 36px 20px; }
+  .envio > div:first-child { padding: 0; }
+  .envio h2 { margin-bottom: 14px; }
+  .envio p { font-size: 1rem; max-width: none; }
+  .candidatura { max-width: none; }
+  details ul { columns: 1; padding: 12px 13px 12px 30px; }
+}
+@media (max-width: 599px) {
+  .posto { display: flex; flex-direction: column; align-items: stretch; }
+  .posto .btn { width: 100%; }
+  .contrato { margin-top: 6px; }
+  .condicoes strong { font-size: 1rem; }
+  .base nav { gap: 0 16px; }
+  .base nav a { font-size: .86rem; }
+}
+@media (max-width: 359px) {
+  .topo { gap: 9px; }
+  .marca img { display: none; }
+  .candidatura .btn { padding-inline: 8px; }
+}

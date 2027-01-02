@@ -82,6 +82,11 @@
     .editorial-brand { display: flex; align-items: center; gap: 10px; }
     .editorial-brand img { background: #f6ecd9; border-radius: 6px; padding: 3px; }
     .editorial-header .theme-toggle { position: static; background: var(--card-2); color: var(--on-card); border-color: var(--hairline); opacity: 1; }
+    .todas-vagas { font-size: .92rem; text-underline-offset: 4px; }
+    @media (max-width: 759px) {
+      .editorial-header { flex-wrap: wrap; gap: 8px; }
+      .todas-vagas { font-size: .87rem; }
+    }
     .board { text-align: left; }
     .board h1 { margin: 0; max-width: none; font-size: clamp(1.85rem, 8vw, 2.4rem); }
     .board h1 span { display: block; margin-top: 6px; font: 500 1.1rem/1.3 var(--font-ui); color: var(--on-card-soft); }
@@ -129,7 +134,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Sir Fisher", "item": "https://www.sirfisher.com.br/"},
-      {"@type": "ListItem", "position": 2, "name": "Sobre o Sir Fisher", "item": "https://www.sirfisher.com.br/sobre/"},
+      {"@type": "ListItem", "position": 2, "name": "Trabalhe conosco", "item": "https://www.sirfisher.com.br/vagas/"},
       {"@type": "ListItem", "position": 3, "name": "Auxiliar de Cozinha", "item": "https://www.sirfisher.com.br/vagas/auxiliar-de-cozinha/"}
     ]
   }
@@ -172,6 +177,7 @@
   <div class="shell shell--editorial">
     <header class="editorial-header">
       <a class="editorial-brand" href="../../"><img src="../../assets/img/logo-emblem-64.webp?v=17e34c8835" alt="" width="36" height="38" />Sir Fisher</a>
+      <a class="todas-vagas" href="../">Todas as vagas</a>
       <nav class="editorial-nav" aria-label="Nesta página">
         <a href="#atividades">Atividades</a>
         <a href="#beneficios">Benefícios</a>
@@ -255,7 +261,7 @@
 
     <footer class="foot">
       <div class="foot__flag" aria-hidden="true"></div>
-      <a href="../../sobre/">Sobre o Sir Fisher</a> · <a href="../../como-chegar/">Como chegar</a>
+      <a href="../">Todas as vagas</a> · <a href="../../sobre/">Sobre o Sir Fisher</a> · <a href="../../como-chegar/">Como chegar</a>
     </footer>
   </div>
 </body>
