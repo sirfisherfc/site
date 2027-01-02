@@ -42,6 +42,7 @@ INSTAGRAM = "https://www.instagram.com/sirfisherfc"
 # As reservas so reconhecem algumas posicoes de botao (sf_cta); "conteudo" e a generica.
 RESERVAR_EN = "https://reservas.sirfisher.com.br/?lang=en&sf_cta=conteudo"
 MAPA = "https://maps.google.com/?cid=11176340545794629736"
+VAGA = "vagas/auxiliar-de-cozinha/"
 
 # Pagina em portugues -> versao em ingles. Quem nao esta aqui leva a home.
 TRADUCAO = {"": "en/", "fish-and-chips/": "en/fish-and-chips/", "cardapio/": "en/menu/"}
@@ -67,6 +68,7 @@ GRUPOS = {
             ("Guia da Beira-Mar", "guia/beira-mar/", None),
         ]),
         ("Mais", [
+            ("Trabalhe conosco", VAGA, None),
             ("Instagram", INSTAGRAM, "click_instagram"),
             ("English", "TRADUCAO", None),
             ("Aviso de privacidade", "privacidade/", None),
@@ -88,6 +90,7 @@ GRUPOS = {
             ("Weekday set lunch", "almoco-executivo/", None),
         ]),
         ("More", [
+            ("Join our team (in Portuguese)", VAGA, None),
             ("Instagram", INSTAGRAM, "click_instagram"),
             ("Português", "TRADUCAO", None),
             ("Privacy notice (in Portuguese)", "privacidade/", None),
