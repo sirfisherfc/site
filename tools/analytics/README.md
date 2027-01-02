@@ -18,6 +18,10 @@ https://www.sirfisher.com.br/vagas/auxiliar-de-cozinha/?utm_source=doit&utm_medi
 ```
 
 Use `referral` para portais, `social` para redes e `email` para e-mail.
+Para distinguir os dois portais de nomes parecidos, use `portalvagas` em
+`portalvagas.com` e `portal_de_vagas` em `portaldevagas.com`. Use `conekta_x`
+na Conekta X e `infochance` no Infochance.
+
 Antes de usar uma origem ou função nova, inclua o identificador público
 na lista de `assets/js/vagas-analytics.js`. Mantenha os links internos e
 os endereços canônicos sem parâmetros. Confira o destino como candidato

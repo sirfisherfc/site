@@ -9,8 +9,8 @@
     'catho', 'infojobs', 'empregare', 'senac_ce', 'ifce', 'abrasel_ce', 'betavagas',
     'grupos_doit', 'unifametro', 'unifor', 'abrasel_vagas', 'anuncy', 'visagio',
     'arroba_empregos', 'contratadoaki', 'alo_vagas', 'anivagas', 'portal_de_vagas',
-    'radar_de_empregos', 'vagas_na_regiao', 'vagasjobs', 'whatsapp', 'instagram',
-    'facebook', 'linkedin'
+    'radar_de_empregos', 'vagas_na_regiao', 'vagasjobs', 'conekta_x', 'portalvagas',
+    'infochance', 'whatsapp', 'instagram', 'facebook', 'linkedin'
   ];
   var pagina = document.querySelector('link[rel="canonical"]').href;
   var origem = document.referrer ? new URL(document.referrer).origin : '';
