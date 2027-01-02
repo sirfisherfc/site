@@ -121,6 +121,8 @@ def main() -> int:
                 for tema in ("light", "dark"):
                     ctx = navegador.new_context(viewport=viewport, color_scheme=tema, locale="pt-BR",
                                                 is_mobile=tela == "celular", has_touch=tela == "celular")
+                    if pagina.startswith("vagas/"):
+                        ctx.route("https://www.googletagmanager.com/**", lambda route: route.fulfill(body=""))
                     page = ctx.new_page()
                     page.goto(base + pagina, wait_until="load")
                     page.wait_for_timeout(300)

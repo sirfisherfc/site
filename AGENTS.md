@@ -68,6 +68,15 @@ Páginas nos dois idiomas apontam uma para a outra com `hreflang`.
 - `assets/js/google-ads.js` é igual a `reservas/assets/js/google-ads.js`:
   mude os dois juntos.
 
+## Recrutamento
+
+Antes de anunciar, confira os [links dos portais](tools/analytics/README.md#recrutamento).
+Use o endereço da vaga na candidatura e o da página geral para divulgação
+de várias funções. Só os links publicados fora do site recebem UTMs.
+Ao criar uma vaga, mantenha o carregador de `assets/js/vagas-analytics.js`
+e a política `strict-origin`. Essas páginas usam apenas o GA4. Ao encerrar,
+preserve `/vagas/` e os links dos rodapés.
+
 ## Réveillon
 
 A página `/reveillon/` e o atalho `/virada` conservam a memória da festa.

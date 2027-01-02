@@ -1,5 +1,43 @@
 # Presença no Google e medição
 
+## Recrutamento
+
+Use um link por portal nos campos externos que aceitam o site da empresa.
+Escolha a página que corresponde à ação do candidato.
+
+| Campo | Caminho no site | `utm_content` |
+| --- | --- | --- |
+| Candidatura a Auxiliar de Cozinha | `/vagas/auxiliar-de-cozinha/` | `auxiliar_de_cozinha` |
+| Todas as vagas | `/vagas/` | `vagas` |
+| Perfil institucional | `/` | `perfil` |
+
+Exemplo para o botão de candidatura do Doit, quando o portal permitir.
+
+```text
+https://www.sirfisher.com.br/vagas/auxiliar-de-cozinha/?utm_source=doit&utm_medium=referral&utm_campaign=recrutamento&utm_content=auxiliar_de_cozinha
+```
+
+Use `referral` para portais, `social` para redes e `email` para e-mail.
+Antes de usar uma origem ou função nova, inclua o identificador público
+na lista de `assets/js/vagas-analytics.js`. Mantenha os links internos e
+os endereços canônicos sem parâmetros. Confira o destino como candidato
+depois da aprovação. Se o portal retirar a campanha, registre essa limitação.
+
+Nas páginas de vagas, o GA4 recebe a URL canônica, a origem do site de
+referência e os quatro campos da campanha quando o conjunto é válido.
+No GA4, filtre a campanha da sessão por `recrutamento` e compare origem
+e mídia da sessão com as visualizações e o evento `clique_curriculo`.
+Esse evento mede a tentativa de abrir o e-mail. Conte os currículos
+recebidos na caixa de entrada ou no painel do portal.
+
+O teste abaixo intercepta as requisições para verificar o conteúdo sem
+registrar tráfego nos relatórios. Use `SITE_BASE=https://www.sirfisher.com.br/`
+para conferir a publicação.
+
+```sh
+python -X utf8 tools/seguranca/testar_navegador.py vagas/ vagas/auxiliar-de-cozinha/
+```
+
 ## Disponibilidade e procura pelo Réveillon Sir 2027
 
 Em 29/12/2026, o proprietário escolheu o controle manual da última mesa.

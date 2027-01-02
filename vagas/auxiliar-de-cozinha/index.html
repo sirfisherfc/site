@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-MVquD7Q6KlNYmkRQOtpmqAm0vImzbiHuUqCnuW72iPA=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -24,6 +24,7 @@
   <title>Auxiliar de Cozinha | Meireles, Fortaleza/CE</title>
   <meta name="description" content="Vaga CLT no Sir Fisher, no Meireles, em Fortaleza. R$ 1.800,00 fixos por mês + bonificação. Escala 5x2 com duas folgas seguidas. Envio de currículo por e-mail." />
   <link rel="canonical" href="https://www.sirfisher.com.br/vagas/auxiliar-de-cozinha/" />
+  <meta name="referrer" content="strict-origin" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#12293d" />
 
@@ -261,8 +262,15 @@
 
     <footer class="foot">
       <div class="foot__flag" aria-hidden="true"></div>
-      <a href="../">Todas as vagas</a> · <a href="../../sobre/">Sobre o Sir Fisher</a> · <a href="../../como-chegar/">Como chegar</a>
+      <a href="../">Todas as vagas</a> · <a href="../../sobre/">Sobre o Sir Fisher</a> · <a href="../../como-chegar/">Como chegar</a> · <a href="../../privacidade/">Privacidade</a>
     </footer>
   </div>
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      s.src = '../../assets/js/vagas-analytics.js?v=8f090879c2';
+      document.head.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

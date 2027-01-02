@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Seguranca: CSP com hash dos scripts desta pagina e Trusted Types.
        Gerado por tools/seguranca/csp.py no pre-commit; nao edite a mao. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-tqyP+goCqzuijrYAx/ozXkAyykRphWUbafw2oN0nq/s=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-VZdynsabwrvsOuNv47v29NtyywCo8aX5fxtUMKSw6Ko=' 'sha256-fE2hRnhd0CyWOsDyVSrEDSnLIuGPj1Qw4YyMzDTuNWc=' 'sha256-tqyP+goCqzuijrYAx/ozXkAyykRphWUbafw2oN0nq/s=' 'sha256-mYLKLC6Zu+bHJvlt3zAd8t6CB8DXObSnOQ1HgrM0vF0=' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'" />
   <script>
     // Trusted Types: politica padrao do site (tools/seguranca/csp.py).
     if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -24,6 +24,7 @@
   <title>Trabalhe conosco | Vagas no Sir Fisher em Fortaleza</title>
   <meta name="description" content="Confira as vagas abertas no Sir Fisher, na Beira Mar de Fortaleza. Veja os benefícios e saiba como enviar currículo para a cozinha, o salão e outras áreas." />
   <link rel="canonical" href="https://www.sirfisher.com.br/vagas/" />
+  <meta name="referrer" content="strict-origin" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#12293d" />
 
@@ -236,6 +237,13 @@
           aviso.textContent = 'Selecione o endereço acima e copie o e-mail.';
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      s.src = '../assets/js/vagas-analytics.js?v=8f090879c2';
+      document.head.appendChild(s);
     })();
   </script>
 </body>
